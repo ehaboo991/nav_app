@@ -2,8 +2,10 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'campus_map_screen.dart' show findMapBuildingByName;
 import 'college_data.dart';
 import 'notification.dart'; // 👈 جديد
 
@@ -268,4 +270,25 @@ class Walk {
     if (pa == null || pb == null) return null;
     return _minutes(pa, pb);
   }
+
+  /// وقت المشي بين مكانين من إحداثيات GPS الحقيقية (kMutahBuildings) بالاسم.
+  /// null إذا أحد الاسمين مش موجود بالخريطة (مثل كلية الشريعة).
+  static int? betweenNames(String a, String b) {
+    final ba = findMapBuildingByName(a);
+    final bb = findMapBuildingByName(b);
+    if (ba == null || bb == null) return null;
+    if (identical(ba, bb)) return 2;
+    final meters = const Distance().as(
+          LengthUnit.Meter,
+          ba['point'] as LatLng,
+          bb['point'] as LatLng,
+        ) *
+        _detour;
+    return math.max(1, (meters / _metersPerMin).ceil());
+  }
+
+  /// بين محاضرتين: بالاسم أولاً (دقيق)، وإذا مش ممكن بالرقم القديم.
+  static int? betweenLectures(Lecture a, Lecture b) =>
+      betweenNames(a.buildingName, b.buildingName) ??
+      between(a.building, b.building);
 }

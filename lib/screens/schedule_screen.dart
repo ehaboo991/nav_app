@@ -272,7 +272,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     String? warning;
     if (prev != null) {
       final gap = l.startMin - prev.endMin;
-      final walk = Walk.between(prev.building, l.building);
+      final walk = Walk.betweenLectures(prev, l);
       if (walk != null && walk > gap) {
         warning = 'الفرق بين المحاضرتين $gap د والمشي بياخد ~$walk د، اطلع بدري';
       }

@@ -12,16 +12,31 @@ class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _ready = false;
 
-  /// الوقت قبل المحاضرة اللي بيجي فيه التذكير (بالدقائق)
-  static const int reminderMinutes = 15;
+  static const String _enabledKey = 'notifications_enabled';
 
-  static const _prefKey = 'lecture_notifications_enabled';
-
-  /// حالة التنبيهات (الشاشة بتسمع عليه)
+  /// مفتاح تشغيل/إيقاف التنبيهات (بتسمع عليه شاشة حسابي)
   static final ValueNotifier<bool> enabledNotifier = ValueNotifier<bool>(true);
 
-  /// آخر جدول انبعت، عشان نقدر نعيد الجدولة لما يتغير الخيار
-  static List<Lecture> _lastLectures = [];
+  /// بيشغّل/بيطفي التنبيهات وبيحفظ الاختيار
+  static Future<void> setEnabled(bool value) async {
+    enabledNotifier.value = value;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_enabledKey, value);
+    } catch (_) {}
+    if (value) {
+      await rescheduleAll(ScheduleStore.lectures.value);
+    } else if (_ready) {
+      try {
+        await _plugin.cancelAll();
+      } catch (e) {
+        debugPrint('Notification cancel failed: $e');
+      }
+    }
+  }
+
+  /// هامش أمان بالدقائق فوق وقت المشي (تأخير بالدرج، زحمة، إلخ)
+  static const int leaveBuffer = 5;
 
   static const _details = NotificationDetails(
     android: AndroidNotificationDetails(
@@ -37,10 +52,10 @@ class NotificationService {
   static Future<void> init() async {
     if (_ready) return;
     try {
-      // تحميل اختيار المستخدم المحفوظ
       final prefs = await SharedPreferences.getInstance();
-      enabledNotifier.value = prefs.getBool(_prefKey) ?? true;
-
+      enabledNotifier.value = prefs.getBool(_enabledKey) ?? true;
+    } catch (_) {}
+    try {
       tzdata.initializeTimeZones();
       tz.setLocalLocation(tz.getLocation('Asia/Amman'));
 
@@ -67,28 +82,6 @@ class NotificationService {
     }
   }
 
-  /// تفعيل / إلغاء تنبيهات المحاضرات
-  static Future<void> setEnabled(bool value) async {
-    enabledNotifier.value = value;
-
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefKey, value);
-
-      if (value && _ready) {
-        // نتأكد إن الصلاحيات لسا موجودة
-        await _plugin
-            .resolvePlatformSpecificImplementation<
-                AndroidFlutterLocalNotificationsPlugin>()
-            ?.requestNotificationsPermission();
-      }
-    } catch (e) {
-      debugPrint('Notification setEnabled failed: $e');
-    }
-
-    await rescheduleAll(_lastLectures);
-  }
-
   /// أقرب وقت جاي (بعد الآن) لهذا اليوم والدقيقة
   static tz.TZDateTime _next(int weekday, int minuteOfDay) {
     final now = tz.TZDateTime.now(tz.local);
@@ -108,35 +101,59 @@ class NotificationService {
 
   /// بيلغي كل الإشعارات القديمة وبيجدول من جديد حسب الجدول الحالي
   static Future<void> rescheduleAll(List<Lecture> lectures) async {
-    _lastLectures = lectures; // نحفظ الجدول دايماً
     if (!_ready) return;
     try {
       await _plugin.cancelAll();
-
-      // إذا التنبيهات مطفية، بنكتفي بالإلغاء
       if (!enabledNotifier.value) return;
 
-      var id = 0;
+      // نرتب محاضرات كل يوم عشان نعرف المحاضرة السابقة (من وين الطالب جاي)
+      final byDay = <int, List<Lecture>>{};
       for (final l in lectures) {
-        final place = l.place;
+        byDay.putIfAbsent(l.weekday, () => []).add(l);
+      }
+      for (final d in byDay.values) {
+        d.sort((a, b) => a.startMin.compareTo(b.startMin));
+      }
 
-        // تذكير قبل المحاضرة
-        if (l.startMin >= reminderMinutes) {
+      var id = 0;
+      for (final day in byDay.values) {
+        for (var i = 0; i < day.length; i++) {
+          final l = day[i];
+          final prev = i > 0 ? day[i - 1] : null;
+          final place = l.place;
+
+          // وقت المشي الحقيقي: من مبنى المحاضرة السابقة، أو تقدير عام
+          final walk = (prev != null ? Walk.betweenLectures(prev, l) : null) ??
+              Walk.defaultMinutes;
+          final lead = walk + leaveBuffer;
+
+          var leaveAt = l.startMin - lead;
+          var tight = false;
+          // ما بنحكي "اطلع" والطالب لسا بمحاضرته السابقة
+          if (prev != null && leaveAt < prev.endMin) {
+            leaveAt = prev.endMin;
+            tight = true;
+          }
+
+          if (leaveAt >= 0 && leaveAt < l.startMin) {
+            final left = l.startMin - leaveAt;
+            await _schedule(
+              id: id++,
+              title: tight ? 'خلصت؟ اطلع على طول 🏃' : 'اطلع هلأ 🚶',
+              body: '${l.course} بعد $left دقيقة • '
+                  'المشي حوالي $walk د • $place',
+              when: _next(l.weekday, leaveAt),
+            );
+          }
+
+          // عند بداية المحاضرة
           await _schedule(
             id: id++,
-            title: 'محاضرتك قربت ⏰',
-            body: '${l.course} بتبدأ بعد $reminderMinutes دقيقة • $place',
-            when: _next(l.weekday, l.startMin - reminderMinutes),
+            title: 'المحاضرة بلشت 📚',
+            body: '${l.course} • $place',
+            when: _next(l.weekday, l.startMin),
           );
         }
-
-        // عند بداية المحاضرة
-        await _schedule(
-          id: id++,
-          title: 'المحاضرة بلشت 📚',
-          body: '${l.course} • $place',
-          when: _next(l.weekday, l.startMin),
-        );
       }
     } catch (e) {
       debugPrint('Notification scheduling failed: $e');

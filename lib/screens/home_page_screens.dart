@@ -571,7 +571,7 @@ class _HomePageScreenState extends State<HomePageScreen> {
                         child: Icon(
                           Icons.map_outlined,
                           size: 80,
-                          color: aquaFoam.withAlpha(90),
+                          color: const Color(0xFF96FCDF).withAlpha(90),
                         ),
                       ),
                     ),
@@ -895,7 +895,7 @@ class _HomePageScreenState extends State<HomePageScreen> {
         return Icon(item.icon, size: 28, color: cyberTeal);
       }
 
-      return Column(
+      return Column(  
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

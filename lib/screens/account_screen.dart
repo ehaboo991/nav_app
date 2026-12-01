@@ -125,7 +125,7 @@ class _AccountScreenState extends State<AccountScreen> {
                         : Icons.notifications_off_outlined,
                     title: 'تنبيهات المحاضرات',
                     subtitle: enabled
-                        ? 'تذكير قبل المحاضرة بـ ${NotificationService.reminderMinutes} دقيقة وعند بدايتها'
+                        ? 'تنبيه "اطلع هلأ" حسب وقت المشي وعند بداية المحاضرة'
                         : 'التنبيهات متوقفة',
                     onTap: () => NotificationService.setEnabled(!enabled),
                     trailing: Switch(
