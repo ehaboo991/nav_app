@@ -1,0 +1,44 @@
+name: nav_app
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  curved_navigation_bar: ^1.0.6
+  animated_theme_switcher: ^2.0.10
+  cupertino_icons: ^1.0.8
+  
+  # الخرائط والموقع (النسخ الأحدث)
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  geolocator: ^14.1.2
+  permission_handler: ^11.3.1
+  http: ^1.2.0
+
+  flutter_animate: ^4.5.2
+  cached_network_image: ^4.0.6
+  shared_preferences: ^2.3.2
+
+  # إشعارات المحاضرات
+  flutter_local_notifications: ^19.0.0
+  timezone: ^0.10.0
+
+dev_dependencies: 
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - image/
+    - assets/data/all_colleges.json
+    - assets/maps/
+    - image/it_floors/

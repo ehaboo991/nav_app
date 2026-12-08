@@ -1,0 +1,2378 @@
+{
+  "colleges": [
+    {
+      "source_file": "tarb.dart",
+      "page_class": "EducationCollegeDetailsPage",
+      "image": "image/tarb.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "استراحة",
+              "icon": "weekend_rounded"
+            },
+            {
+              "title": "قاعات",
+              "icon": "meeting_room_rounded",
+              "note": "دبلوم عالي",
+              "halls": [
+                "100",
+                "101",
+                "102",
+                "103",
+                "104",
+                "105",
+                "107",
+                "109",
+                "110",
+                "111"
+              ]
+            },
+            {
+              "title": "قاعة 106 (لاب)",
+              "icon": "computer_rounded",
+              "halls": [
+                "106"
+              ]
+            },
+            {
+              "title": "حمام طلاب",
+              "icon": "wc_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "قسم علم النفس",
+              "icon": "psychology_rounded"
+            },
+            {
+              "title": "قسم المناهج",
+              "icon": "menu_book_rounded"
+            },
+            {
+              "title": "عمادة الكلية",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "أكاديمية الحضارات العالمية",
+              "icon": "public_rounded"
+            },
+            {
+              "title": "Smart Room",
+              "icon": "smart_display_rounded"
+            },
+            {
+              "title": "حمام للإناث",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "لاب ابن الهيثم للمكفوفين",
+              "icon": "accessible_rounded"
+            },
+            {
+              "title": "لاب البوتاس الحاسوب التعليمي",
+              "icon": "computer_rounded"
+            },
+            {
+              "title": "غرفة مدرسين لطلاب الدبلوم",
+              "icon": "groups_rounded"
+            },
+            {
+              "title": "قاعة اجتماعات",
+              "icon": "meeting_room_rounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "buisness.dart",
+      "page_class": "BusinessCollegeDetailsPage",
+      "image": "image/buisness.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "مكاتب أعضاء هيئة التدريس",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "مكتب رئيس قسم تكنولوجيا وذكاء الأعمال",
+              "icon": "insights_rounded"
+            },
+            {
+              "title": "قاعة الدكتور أيمن محمود المعايطة",
+              "icon": "meeting_room_rounded",
+              "halls": [
+                "110"
+              ]
+            },
+            {
+              "title": "مختبر الأعمال (3)",
+              "icon": "computer_rounded"
+            },
+            {
+              "title": "مختبر الأعمال (2)",
+              "icon": "computer_rounded"
+            },
+            {
+              "title": "مختبر الأعمال (1)",
+              "icon": "computer_rounded"
+            },
+            {
+              "title": "غرفة محاكاة التداول الإلكتروني",
+              "icon": "show_chart_rounded",
+              "note": "بورصة عمان"
+            },
+            {
+              "title": "مكتب عميد الكلية",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "قاعة اجتماعات الكلية",
+              "icon": "groups_rounded"
+            },
+            {
+              "title": "مكتب نائب العميد",
+              "icon": "person_rounded"
+            },
+            {
+              "title": "ديوان الكلية",
+              "icon": "assignment_rounded"
+            },
+            {
+              "title": "استراحة",
+              "icon": "weekend_rounded"
+            },
+            {
+              "title": "مدرجات الأعمال",
+              "icon": "event_seat_rounded",
+              "note": "مدرج 1 - مدرج 2 - مدرج 3"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "مكتب رئيس قسم اقتصاديات المال والأعمال",
+              "icon": "account_balance_wallet_rounded"
+            },
+            {
+              "title": "مكتب رئيس قسم الإدارة العامة",
+              "icon": "apartment_rounded"
+            },
+            {
+              "title": "قاعات",
+              "icon": "meeting_room_rounded",
+              "note": "من 207 إلى 218",
+              "halls": [
+                "207",
+                "208",
+                "209",
+                "210",
+                "211",
+                "212",
+                "213",
+                "214",
+                "215",
+                "216",
+                "217",
+                "218"
+              ]
+            },
+            {
+              "title": "حمام طالبات",
+              "icon": "wc_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "icon": "looks_3_rounded",
+          "places": [
+            {
+              "title": "مكتب رئيس قسم إدارة الأعمال",
+              "icon": "business_center_rounded"
+            },
+            {
+              "title": "مكتب رئيس قسم التسويق",
+              "icon": "campaign_rounded"
+            },
+            {
+              "title": "مكتب رئيس قسم المحاسبة",
+              "icon": "calculate_rounded"
+            },
+            {
+              "title": "مكتب رئيس قسم العلوم المالية والمصرفية",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "قاعات",
+              "icon": "meeting_room_rounded",
+              "halls": [
+                "310",
+                "315",
+                "316",
+                "317",
+                "319",
+                "320"
+              ]
+            },
+            {
+              "title": "حمام طلاب",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "حمام طالبات",
+              "icon": "wc_rounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "dent.dart",
+      "page_class": "DentistryCollegeDetailsPage",
+      "image": "image/dent.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "قاعات التدريس",
+              "icon": "meeting_room_rounded",
+              "note": "من 1 إلى 6",
+              "halls": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ]
+            },
+            {
+              "title": "مكتبة الكلية",
+              "icon": "local_library_rounded"
+            },
+            {
+              "title": "حمام طلاب",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "حمام طالبات",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "حمام ذوي الاحتياجات الخاصة (ذكور)",
+              "icon": "accessible_rounded"
+            },
+            {
+              "title": "حمام ذوي الاحتياجات الخاصة (إناث)",
+              "icon": "accessible_rounded"
+            },
+            {
+              "title": "مستودع",
+              "icon": "inventory_2_rounded"
+            },
+            {
+              "title": "مستودع طبي",
+              "icon": "medical_services_rounded"
+            },
+            {
+              "title": "مستودع",
+              "icon": "inventory_2_rounded"
+            },
+            {
+              "title": "غرفة التدفئة",
+              "icon": "whatshot_rounded"
+            },
+            {
+              "title": "أمن الكلية",
+              "icon": "security_rounded"
+            },
+            {
+              "title": "بوفيه",
+              "icon": "local_cafe_rounded"
+            },
+            {
+              "title": "مصلى طالبات",
+              "icon": "self_improvement_rounded"
+            },
+            {
+              "title": "استراحة أعضاء هيئة التدريس",
+              "icon": "weekend_rounded"
+            },
+            {
+              "title": "شعبة اللوازم",
+              "icon": "assignment_rounded"
+            },
+            {
+              "title": "مصعد",
+              "icon": "elevator_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "مختبر التشريح",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أمراض الفم والأسنان",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "مختبر مواد طب الأسنان",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر الفم والأسنان",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "حمام موظفات",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "مختبر المعالجة التحفظية والمعالجة اللبية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر علم الأمراض والأنسجة العام",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "حمام الموظفين",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "مختبر الاستعاضات السنية الثابتة",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر اللثة والعناية بالأسنان",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر علم وظائف الأعضاء ومختبر الكيمياء الحيوية والوراثية الجزيئية",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "مختبر تشريح الأسنان الوصفي والأطباق",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر الأحياء الدقيقة",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "مختبر الاستعاضات السنية المتحركة",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "حمام الموظفين",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "مدرج الكلية",
+              "icon": "event_seat_rounded"
+            },
+            {
+              "title": "مختبر طب أسنان الأطفال وتقويم الأسنان",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "حمام الموظفين",
+              "icon": "wc_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "icon": "looks_3_rounded",
+          "places": [
+            {
+              "title": "قاعة الاجتماعات",
+              "icon": "groups_rounded"
+            },
+            {
+              "title": "أعضاء هيئة التدريس",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "القاعة المحوسبة",
+              "icon": "computer_rounded"
+            },
+            {
+              "title": "أعضاء هيئة التدريس",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "قاعة المؤتمرات",
+              "icon": "co_present_rounded"
+            },
+            {
+              "title": "الديوان",
+              "icon": "assignment_rounded"
+            },
+            {
+              "title": "عمادة الكلية",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "عميد الكلية",
+              "icon": "person_rounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "lit.dart",
+      "page_class": "ArtsCollegeDetailsPage",
+      "image": "image/lit.jpg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "places": [
+            {
+              "title": "قاعة عرار"
+            },
+            {
+              "title": "قاعة المتنبي"
+            },
+            {
+              "title": "قاعة الدكتور سامح"
+            },
+            {
+              "title": "مختبر الآداب"
+            },
+            {
+              "title": "قاعة ترجمة تدريس"
+            },
+            {
+              "title": "مدرج 5"
+            },
+            {
+              "title": "مدرج 6"
+            },
+            {
+              "title": "قاعة 128"
+            },
+            {
+              "title": "قاعة 127"
+            },
+            {
+              "title": "قاعة 126"
+            },
+            {
+              "title": "قاعة 119"
+            },
+            {
+              "title": "قاعة 118"
+            },
+            {
+              "title": "مصلى"
+            },
+            {
+              "title": "حمام الطالبات"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "places": [
+            {
+              "title": "قاعة 244"
+            },
+            {
+              "title": "قاعة 219"
+            },
+            {
+              "title": "النادي الأدبي"
+            },
+            {
+              "title": "مصلى الطلاب"
+            },
+            {
+              "title": "قاعة 226"
+            },
+            {
+              "title": "قاعة 237"
+            },
+            {
+              "title": "قاعة 238"
+            },
+            {
+              "title": "قاعة 202"
+            },
+            {
+              "title": "قاعة 203"
+            },
+            {
+              "title": "قاعة 205"
+            },
+            {
+              "title": "قاعة 209"
+            },
+            {
+              "title": "قاعة 243"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "places": [
+            {
+              "title": "قاعة 344"
+            },
+            {
+              "title": "قاعة 320"
+            },
+            {
+              "title": "قاعة 349"
+            },
+            {
+              "title": "مصلى الطالبات"
+            },
+            {
+              "title": "قاعة 334"
+            },
+            {
+              "title": "قاعة 336"
+            },
+            {
+              "title": "قاعة 339"
+            },
+            {
+              "title": "قاعة 303"
+            },
+            {
+              "title": "قاعة 304"
+            },
+            {
+              "title": "قاعة 305"
+            },
+            {
+              "title": "قاعة 306"
+            },
+            {
+              "title": "قاعة 311"
+            },
+            {
+              "title": "قاعة 313"
+            },
+            {
+              "title": "حمام الطالبات"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "medicine.dart",
+      "page_class": "MedicineCollegeDetailsPage",
+      "image": "image/medicine.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "places": [
+            {
+              "title": "حمام الطلاب"
+            },
+            {
+              "title": "مخرج"
+            },
+            {
+              "title": "الأمن الجامعي"
+            },
+            {
+              "title": "قاعة تدريسية ط1"
+            },
+            {
+              "title": "قاعة تدريسية ط102"
+            },
+            {
+              "title": "كافتيريا"
+            },
+            {
+              "title": "مصلى الطلاب"
+            },
+            {
+              "title": "المدرج الأخضر"
+            },
+            {
+              "title": "المدرج الأزرق"
+            },
+            {
+              "title": "الصيدلية الافتراضية"
+            },
+            {
+              "title": "مراقب القاعات"
+            },
+            {
+              "title": "مكتبة الطلبة"
+            },
+            {
+              "title": "قاعة تدريسية ط105"
+            },
+            {
+              "title": "مدخل"
+            },
+            {
+              "title": "استراحة الطلبة"
+            },
+            {
+              "title": "قاعة تدريسية ط103"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "places": [
+            {
+              "title": "أعضاء هيئة التدريس"
+            },
+            {
+              "title": "عمادة كلية الطب"
+            },
+            {
+              "title": "الديوان ونائب الديوان"
+            },
+            {
+              "title": "قاعة الدراسات العليا"
+            },
+            {
+              "title": "المدير الإداري"
+            },
+            {
+              "title": "مساعد العميد لشؤون الطلبة والامتحانات"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "places": [
+            {
+              "title": "مختبر الكائنات الدقيقة والمناعة"
+            },
+            {
+              "title": "مختبر الباثولوجي"
+            },
+            {
+              "title": "مختبر فسيولوجيا"
+            },
+            {
+              "title": "مختبر علم الأمراض"
+            },
+            {
+              "title": "المختبر السريري لعلم وظائف الأعضاء والأدوية"
+            },
+            {
+              "title": "مختبر الكيمياء والأحياء الجزيئية"
+            },
+            {
+              "title": "مختبر الكيمياء الحيوية والأحياء الجزيئية"
+            },
+            {
+              "title": "مختبر الأحياء الدقيقة"
+            },
+            {
+              "title": "مصلى الطالبات"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الرابع",
+          "places": [
+            {
+              "title": "أعضاء هيئة التدريس"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "pharm(1).dart",
+      "page_class": "PharmacyCollegeDetailsPage",
+      "image": "image/pharm.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "قاعات تدريسية",
+              "icon": "meeting_room_rounded",
+              "note": "من 101 إلى 108",
+              "halls": [
+                "101",
+                "102",
+                "103",
+                "104",
+                "105",
+                "106",
+                "107",
+                "108"
+              ]
+            },
+            {
+              "title": "نائب عميد الكلية",
+              "icon": "person_rounded"
+            },
+            {
+              "title": "رئيس الديوان",
+              "icon": "assignment_rounded"
+            },
+            {
+              "title": "عميد الكلية",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "القاعة المحوسبة",
+              "icon": "computer_rounded"
+            },
+            {
+              "title": "مساعد العميد",
+              "icon": "person_outline_rounded"
+            },
+            {
+              "title": "حمام الطالبات",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "رئيس القسم",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "مشرف القاعات",
+              "icon": "supervisor_account_rounded"
+            },
+            {
+              "title": "حمام الطلاب",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "غرفة التصوير",
+              "icon": "camera_alt_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "حمام موظفات",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "الصيدلية الافتراضية",
+              "icon": "local_pharmacy_rounded"
+            },
+            {
+              "title": "رئيس قسم الصيدلة السريرية",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "المدير الإداري",
+              "icon": "manage_accounts_rounded"
+            },
+            {
+              "title": "قاعة نقابة صيادلة الأردن",
+              "icon": "groups_rounded"
+            },
+            {
+              "title": "مصلى للرجال",
+              "icon": "self_improvement_rounded"
+            },
+            {
+              "title": "شعبة ضمان الجودة",
+              "icon": "verified_rounded"
+            },
+            {
+              "title": "نائب العميد",
+              "icon": "person_rounded"
+            },
+            {
+              "title": "الديوان",
+              "icon": "assignment_rounded"
+            },
+            {
+              "title": "عميد الكلية",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "مدرج الأحمر 1",
+              "icon": "event_seat_rounded"
+            },
+            {
+              "title": "مدرج الأحمر 2",
+              "icon": "event_seat_rounded"
+            },
+            {
+              "title": "مركز قسم الصيدلة / قسم علم التجميل",
+              "icon": "spa_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "icon": "looks_3_rounded",
+          "places": [
+            {
+              "title": "مختبر الصيدلة الصناعية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر الصيدلانيات والتقنية الصيدلانية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "حمام طالبات",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "مختبر",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر الأحياء الدقيقة والتقنية الحيوية",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "مختبر علم الأدوية وعلم الكيمياء الحيوية",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "Microbiology",
+              "icon": "biotech_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الرابع",
+          "icon": "looks_4_rounded",
+          "places": [
+            {
+              "title": "مركز الأبحاث",
+              "icon": "apartment_rounded"
+            },
+            {
+              "title": "مختبر أبحاث 1",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث 2",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث 3",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث 4",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث 5",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث 6",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث 7",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "حمام طالبات",
+              "icon": "wc_rounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "science1.dart",
+      "page_class": "ScienceCollege1DetailsPage",
+      "image": "image/science1.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "places": [
+            {
+              "title": "مكتب رئيس قسم الفيزياء د. أسامة الكساسبة"
+            },
+            {
+              "title": "مكاتب أعضاء هيئة التدريس"
+            },
+            {
+              "title": "مختبر فيزياء عملية متوسطة"
+            },
+            {
+              "title": "مكتب رئيس الديوان"
+            },
+            {
+              "title": "شعبة ضبط الجودة"
+            },
+            {
+              "title": "مكتب نائب العميد"
+            },
+            {
+              "title": "مختبر أبحاث مغناطيسية"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "places": [
+            {
+              "title": "قاعة فيزياء 1"
+            },
+            {
+              "title": "قاعة فيزياء 2"
+            },
+            {
+              "title": "قاعة فيزياء 3"
+            },
+            {
+              "title": "قاعة فيزياء 4"
+            },
+            {
+              "title": "قاعة فيزياء 5"
+            },
+            {
+              "title": "حمام طالبات"
+            },
+            {
+              "title": "حمام طلاب"
+            },
+            {
+              "title": "الديوان"
+            },
+            {
+              "title": "قاعة فيزياء 6"
+            },
+            {
+              "title": "قاعة 231"
+            },
+            {
+              "title": "قاعة 232"
+            },
+            {
+              "title": "قاعة 233"
+            },
+            {
+              "title": "قاعة 234"
+            },
+            {
+              "title": "Research Lab (قاعة 7)"
+            },
+            {
+              "title": "مصلى للطالبات"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "places": [
+            {
+              "title": "مكتب رئيسة قسم الرياضيات د. رابعة المعايطة"
+            },
+            {
+              "title": "مختبر الرياضيات"
+            },
+            {
+              "title": "قاعة الماجستير"
+            },
+            {
+              "title": "مختبر إحصاء"
+            },
+            {
+              "title": "مختبر إلكترونيات"
+            },
+            {
+              "title": "مختبر البصريات"
+            },
+            {
+              "title": "مختبر الفيزياء التطبيقية (فيزياء عامة عملية 2)"
+            },
+            {
+              "title": "حمام طلاب"
+            },
+            {
+              "title": "حمام طالبات"
+            },
+            {
+              "title": "قاعة رياضيات (336)"
+            },
+            {
+              "title": "قاعة رياضيات (331)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "science2 .dart",
+      "page_class": "ScienceCollege2DetailsPage",
+      "image": "image/science21.jpeg",
+      "floors": [
+        {
+          "name": "الأرضي",
+          "icon": "home_work_rounded",
+          "places": [
+            {
+              "title": "مختبر الكيمياء التحليلية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر NMR",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبرات الكيمياء العامة",
+              "icon": "science_rounded",
+              "halls": [
+                "105",
+                "106"
+              ]
+            },
+            {
+              "title": "مختبرات الأحياء العامة",
+              "icon": "biotech_rounded",
+              "halls": [
+                "105",
+                "106"
+              ]
+            },
+            {
+              "title": "مختبر أبحاث الأحياء 1",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "مختبر أبحاث الأحياء 2",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "مختبر الطرق الآلي",
+              "icon": "precision_manufacturing_rounded"
+            },
+            {
+              "title": "مكاتب أعضاء هيئة التدريس",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "مكاتب المشرفين",
+              "icon": "supervisor_account_rounded"
+            },
+            {
+              "title": "المصاعد والدرج",
+              "icon": "elevator_rounded"
+            },
+            {
+              "title": "المخرج الجانبي",
+              "icon": "exit_to_app_rounded",
+              "note": "مخرج"
+            }
+          ]
+        },
+        {
+          "name": "الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "البوابة الرئيسية",
+              "icon": "door_front_door_rounded",
+              "note": "المدخل الرئيسي للمبنى"
+            },
+            {
+              "title": "قاعات تدريس",
+              "icon": "school_rounded",
+              "halls": [
+                "202",
+                "204"
+              ]
+            },
+            {
+              "title": "مختبر الكيمياء الحيوية",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "مختبر فسيولوجيا الحيوان",
+              "icon": "pets_rounded"
+            },
+            {
+              "title": "مختبر علم النبات",
+              "icon": "eco_rounded"
+            },
+            {
+              "title": "مختبر الأحياء الدقيقة",
+              "icon": "biotech_rounded"
+            },
+            {
+              "title": "قسم العلوم الطبية والمخبرية",
+              "icon": "local_hospital_rounded"
+            },
+            {
+              "title": "قسم العلوم الحياتية",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "مكاتب أعضاء هيئة التدريس",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "مكاتب المشرفين",
+              "icon": "supervisor_account_rounded"
+            },
+            {
+              "title": "المصاعد والدرج",
+              "icon": "elevator_rounded"
+            },
+            {
+              "title": "مخرج",
+              "icon": "exit_to_app_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "قاعات تدريس",
+              "icon": "school_rounded",
+              "halls": [
+                "303",
+                "305",
+                "326"
+              ]
+            },
+            {
+              "title": "قاعة دراسات عليا",
+              "icon": "menu_book_rounded",
+              "halls": [
+                "329"
+              ]
+            },
+            {
+              "title": "مختبرات أبحاث الأحياء",
+              "icon": "biotech_rounded",
+              "note": "مختبر أبحاث الأحياء 3 و 4 و 5",
+              "halls": [
+                "3",
+                "4",
+                "5"
+              ]
+            },
+            {
+              "title": "مختبر أبحاث الكيمياء غير العضوية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث الكيمياء الفيزيائية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر الكيمياء الفيزيائية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مكاتب أعضاء هيئة التدريس",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "مكاتب المشرفين",
+              "icon": "supervisor_account_rounded"
+            },
+            {
+              "title": "المصاعد والدرج",
+              "icon": "elevator_rounded"
+            },
+            {
+              "title": "مخرج",
+              "icon": "exit_to_app_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الثالث",
+          "icon": "looks_3_rounded",
+          "places": [
+            {
+              "title": "قاعات تدريس",
+              "icon": "school_rounded",
+              "halls": [
+                "403",
+                "406"
+              ]
+            },
+            {
+              "title": "قاعة دراسات عليا",
+              "icon": "menu_book_rounded",
+              "halls": [
+                "426"
+              ]
+            },
+            {
+              "title": "قسم الكيمياء",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "مختبر الكيمياء العضوية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر الكيمياء غير العضوية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث الكيمياء العضوية 1",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر الكيمياء العضوية 2",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث الكيمياء غير العضوية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "مختبر أبحاث الكيمياء الكهربائية والتحليلية",
+              "icon": "bolt_rounded"
+            },
+            {
+              "title": "مكاتب أعضاء هيئة التدريس",
+              "icon": "badge_rounded"
+            },
+            {
+              "title": "مكاتب المشرفين",
+              "icon": "supervisor_account_rounded"
+            },
+            {
+              "title": "المصاعد والدرج",
+              "icon": "elevator_rounded"
+            },
+            {
+              "title": "مخرج",
+              "icon": "exit_to_app_rounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "sh_hq.dart",
+      "page_class": "ShariaLawCollegeDetailsPage",
+      "image": "image/sh_hq.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "استراحة",
+              "icon": "weekend_rounded"
+            },
+            {
+              "title": "قاعات",
+              "icon": "meeting_room_rounded",
+              "note": "دبلوم عالي",
+              "halls": [
+                "100",
+                "101",
+                "102",
+                "103",
+                "104",
+                "105",
+                "107",
+                "109",
+                "110",
+                "111"
+              ]
+            },
+            {
+              "title": "قاعة 106 (لاب)",
+              "icon": "computer_rounded",
+              "halls": [
+                "106"
+              ]
+            },
+            {
+              "title": "حمام طلاب",
+              "icon": "wc_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "قسم علم النفس",
+              "icon": "psychology_rounded"
+            },
+            {
+              "title": "قسم المناهج",
+              "icon": "menu_book_rounded"
+            },
+            {
+              "title": "عمادة الكلية",
+              "icon": "account_balance_rounded"
+            },
+            {
+              "title": "أكاديمية الحضارات العالمية",
+              "icon": "public_rounded"
+            },
+            {
+              "title": "Smart Room",
+              "icon": "smart_display_rounded"
+            },
+            {
+              "title": "حمام للإناث",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "لاب ابن الهيثم للمكفوفين",
+              "icon": "accessible_rounded"
+            },
+            {
+              "title": "لاب البوتاس الحاسوب التعليمي",
+              "icon": "computer_rounded"
+            },
+            {
+              "title": "غرفة مدرسين لطلاب الدبلوم",
+              "icon": "groups_rounded"
+            },
+            {
+              "title": "قاعة اجتماعات",
+              "icon": "meeting_room_rounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "sport.dart",
+      "page_class": "SportCollegeDetailsPage",
+      "image": "image/sport.jpeg",
+      "sections": [
+        {
+          "tab": "خارج الكلية",
+          "heading": "خارج مبنى الكلية",
+          "groups": [
+            {
+              "label": "",
+              "places": [
+                "ملعب خالد بن الوليد (برا الكلية)",
+                "مسبح (برا الكلية)"
+              ]
+            }
+          ]
+        },
+        {
+          "tab": "الطابق الأرضي",
+          "heading": "الطابق الأرضي",
+          "groups": [
+            {
+              "label": "يمين البوابة",
+              "places": [
+                "الأمن الجامعي",
+                "ديوان",
+                "غرفة تصوير",
+                "رئيس قسم التأهيل الرياضي",
+                "صالة جمباز",
+                "مدرج",
+                "غرفة غيار الطالبات",
+                "صالة إيقاع",
+                "قاعة امتحانات",
+                "مستودع الأدوات الرياضية"
+              ]
+            },
+            {
+              "label": "يسار البوابة",
+              "places": [
+                "مكتب العميد",
+                "مكتب نائب العميد",
+                "مختبر الفسيولوجيا",
+                "غرفة غيار الطلاب",
+                "صالة التنس",
+                "ملاعب السكواش",
+                "الصالة الرياضية"
+              ]
+            }
+          ]
+        },
+        {
+          "tab": "الطابق الأول",
+          "heading": "الطابق الأول",
+          "groups": [
+            {
+              "label": "",
+              "places": [
+                "مختبر الحاسوب",
+                "قاعة 101",
+                "قاعة 102",
+                "قاعة 103",
+                "قاعة 104",
+                "قاعة 105",
+                "قاعة 106",
+                "قاعة 107"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "engineering_screen.dart",
+      "page_class": "EngineeringCollegeDetailsPage",
+      "image": "image/engineering.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "استراحة طلبة",
+              "icon": "weekend_rounded"
+            },
+            {
+              "title": "قاعات",
+              "icon": "meeting_room_rounded",
+              "note": "لفة وحدة",
+              "halls": [
+                "2",
+                "4",
+                "6",
+                "8",
+                "10",
+                "16",
+                "17"
+              ]
+            },
+            {
+              "title": "قاعات",
+              "icon": "meeting_room_rounded",
+              "halls": [
+                "1",
+                "3",
+                "5",
+                "7",
+                "9",
+                "10"
+              ]
+            },
+            {
+              "title": "قاعات",
+              "icon": "meeting_room_rounded",
+              "halls": [
+                "9",
+                "11",
+                "12",
+                "13",
+                "15"
+              ]
+            },
+            {
+              "title": "لاب حاسوب",
+              "icon": "laptop_mac_rounded",
+              "note": "مشترك مع ط2"
+            },
+            {
+              "title": "حمامات طالبات",
+              "icon": "wc_rounded",
+              "note": "موجود حمامين"
+            },
+            {
+              "title": "حمام طلاب",
+              "icon": "wc_rounded"
+            },
+            {
+              "title": "Exit",
+              "icon": "exit_to_app_rounded",
+              "note": "مخرج"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "JEA Study Zone",
+              "icon": "menu_book_rounded",
+              "note": "منطقة دراسة"
+            },
+            {
+              "title": "قسم الهندسة الكهربائية",
+              "icon": "electrical_services_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "icon": "looks_3_rounded",
+          "places": [
+            {
+              "title": "قسم هندسة الحاسوب",
+              "icon": "memory_rounded"
+            },
+            {
+              "title": "قسم الهندسة الكيميائية",
+              "icon": "science_rounded"
+            },
+            {
+              "title": "قسم الهندسة الميكانيكية",
+              "icon": "precision_manufacturing_rounded"
+            },
+            {
+              "title": "قاعات",
+              "icon": "meeting_room_rounded",
+              "halls": [
+                "17",
+                "18"
+              ]
+            },
+            {
+              "title": "مصلى للبنات",
+              "icon": "mosque_rounded"
+            },
+            {
+              "title": "مصلى للذكور",
+              "icon": "mosque_rounded"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "it_college_screen.dart",
+      "page_class": "ItCollegeDetailsPage",
+      "image": "image/it .png",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "alt": "الارضي",
+          "places": [
+            {
+              "title": "it-smart 101",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "it-smart 102",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "it-smart 103",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "it-smart 104",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "it-smart 201",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "it-smart 202",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "it-smart 203",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "قاعة الدراسات العليا 1",
+              "icon": "school_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "مختبر العوامل البشرية",
+              "icon": "accessibility_new_rounded",
+              "type": "مختبر"
+            },
+            {
+              "title": "مختبر هندسة النظم الصناعية",
+              "icon": "precision_manufacturing_rounded",
+              "type": "مختبر"
+            },
+            {
+              "title": "System Control",
+              "icon": "settings_input_component_rounded",
+              "type": "Control Room"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "icon": "looks_3_rounded",
+          "places": [
+            {
+              "title": "it-lab 01",
+              "icon": "computer_rounded",
+              "type": "مختبر"
+            },
+            {
+              "title": "it-lab 02",
+              "icon": "computer_rounded",
+              "type": "مختبر"
+            },
+            {
+              "title": "it-lab 03",
+              "icon": "computer_rounded",
+              "type": "مختبر"
+            },
+            {
+              "title": "it-lab 04",
+              "icon": "computer_rounded",
+              "type": "مختبر"
+            },
+            {
+              "title": "it-lab 05",
+              "icon": "computer_rounded",
+              "type": "مختبر"
+            },
+            {
+              "title": "it-smart 01",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "it-smart 02",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "it-smart 03",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            },
+            {
+              "title": "it-smart 04",
+              "icon": "meeting_room_rounded",
+              "type": "قاعة"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الرابع",
+          "icon": "looks_4_rounded",
+          "places": [
+            {
+              "title": "مكتب عميد الكلية",
+              "icon": "account_balance_rounded",
+              "note": "د. أحمد الحسنات",
+              "type": "مكاتب"
+            },
+            {
+              "title": "مكاتب رؤساء الاقسام",
+              "icon": "badge_rounded",
+              "note": "د. حمزة عيال سلمان (علم الحاسوب) - د. أسماء النوايسة (علم البيانات وهندسة البرمجيات)",
+              "type": "مكاتب"
+            },
+            {
+              "title": "مكاتب اعضاء هيئة التدريس",
+              "icon": "groups_rounded",
+              "type": "مكاتب"
+            },
+            {
+              "title": "ديوان الكلية",
+              "icon": "assignment_rounded",
+              "type": "مكاتب"
+            },
+            {
+              "title": "المصلى",
+              "icon": "mosque_rounded",
+              "type": "خدمات"
+            },
+            {
+              "title": "WC بجانب المصلى",
+              "icon": "wc_rounded",
+              "type": "خدمات"
+            },
+            {
+              "title": "مختبر الامن السيبراني",
+              "icon": "security_rounded",
+              "type": "مختبر"
+            },
+            {
+              "title": "مركز أبحاث وتطوير الذكاء الاصطناعي",
+              "icon": "psychology_rounded",
+              "type": "مختبر"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "other_places_screen.dart",
+      "page_class": "OldComplexDetailsPage",
+      "nameAr": "مجمع الشريف الحسين بن علي (المجمع القديم)",
+      "nameEn": "Sharif Al-Hussein Bin Ali Complex (Old Complex)",
+      "image": "image/old complex2.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "قاعات التدريس",
+              "icon": "class_rounded",
+              "halls": [
+                "120",
+                "121",
+                "122",
+                "123",
+                "126"
+              ]
+            },
+            {
+              "title": "مدرج 4",
+              "icon": "event_seat_rounded"
+            },
+            {
+              "title": "يسار البوابة الرئيسية",
+              "icon": "west_rounded",
+              "note": "قسم خاص بأعضاء هيئة التدريس والمراقبين",
+              "items": [
+                "قاعة تمكين المرأة",
+                "مكتب موظفي الريادة والابتكار",
+                "مكتب رئيس فرع مراقبي القاعات"
+              ]
+            },
+            {
+              "title": "يمين البوابة الرئيسية",
+              "icon": "east_rounded",
+              "note": "مركز الريادة والابتكار، ويحتوي على:",
+              "items": [
+                "قاعة للطلاب",
+                "معرض تقني",
+                "قاعة اجتماعات"
+              ]
+            },
+            {
+              "title": "المرافق",
+              "icon": "wc_rounded",
+              "items": [
+                "دورات مياه للجميع (WC for all)",
+                "كافتيريا صغيرة"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "كلية العلوم التربوية",
+              "icon": "construction_rounded",
+              "note": "الدبلوم العالي — قيد الإنشاء"
+            },
+            {
+              "title": "قاعات التدريس",
+              "icon": "class_rounded",
+              "note": "لم يتم تحديدها بعد"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "other_places_screen.dart",
+      "page_class": "KindiComplexDetailsPage",
+      "nameAr": "مجمع الكندي",
+      "nameEn": "Al-Kindi Complex",
+      "image": "image/alkindi.jpeg",
+      "floors": [
+        {
+          "name": "الطابق الأول",
+          "icon": "looks_one_rounded",
+          "places": [
+            {
+              "title": "قاعات التدريس",
+              "icon": "class_rounded",
+              "halls": [
+                "101",
+                "102",
+                "103",
+                "104",
+                "105",
+                "106"
+              ]
+            },
+            {
+              "title": "المدرجات",
+              "icon": "event_seat_rounded",
+              "items": [
+                "مدرج الخوارزمي",
+                "مدرج"
+              ]
+            },
+            {
+              "title": "قاعة متعددة الأغراض 1",
+              "icon": "groups_rounded"
+            },
+            {
+              "title": "مكتب الأمن الجامعي",
+              "icon": "security_rounded"
+            },
+            {
+              "title": "المرافق",
+              "icon": "wc_rounded",
+              "items": [
+                "حمام طلاب",
+                "حمام طالبات"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "icon": "looks_two_rounded",
+          "places": [
+            {
+              "title": "قاعات التدريس",
+              "icon": "class_rounded",
+              "halls": [
+                "201",
+                "202",
+                "203",
+                "205",
+                "206",
+                "207",
+                "208",
+                "209"
+              ]
+            },
+            {
+              "title": "مدرج",
+              "icon": "event_seat_rounded"
+            },
+            {
+              "title": "قاعة متعددة الأغراض 2",
+              "icon": "groups_rounded"
+            },
+            {
+              "title": "المرافق",
+              "icon": "wc_rounded",
+              "items": [
+                "حمام طالبات",
+                "حمام طلاب (1)",
+                "حمام طلاب (2)"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "icon": "looks_3_rounded",
+          "places": [
+            {
+              "title": "قاعات التدريس",
+              "icon": "class_rounded",
+              "halls": [
+                "203",
+                "205",
+                "206",
+                "207",
+                "208",
+                "209",
+                "210"
+              ]
+            },
+            {
+              "title": "قاعة Modeling Room",
+              "icon": "view_in_ar_rounded"
+            },
+            {
+              "title": "المختبرات",
+              "icon": "computer_rounded",
+              "items": [
+                "Lab B – 211",
+                "Lab A – 212"
+              ]
+            },
+            {
+              "title": "Studio 1A – 203",
+              "icon": "draw_rounded"
+            },
+            {
+              "title": "قسم العمارة (Architecture Department)",
+              "icon": "architecture_rounded",
+              "items": [
+                "200 – مكتب القسم (Department Office)",
+                "201 – مكتب أعضاء هيئة التدريس (Faculty Office)",
+                "202 – مكتب أعضاء هيئة التدريس (Faculty Office)"
+              ]
+            },
+            {
+              "title": "المرافق",
+              "icon": "wc_rounded",
+              "items": [
+                "حمام طلاب (1)",
+                "حمام طلاب (2)",
+                "حمام طلاب (3)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_file": "other_places_screen.dart",
+      "page_class": "LibraryDetailsPage",
+      "nameAr": "مكتبة الجامعة",
+      "nameEn": "University Library",
+      "image": "image/lib.jpeg",
+      "note": "المعلومات مأخوذة من لوحة وحدة المكتبة. حقل direction هو اتجاه السهم المكتوب على اللوحة.",
+      "floors": [
+        {
+          "name": "الطابق الأرضي",
+          "places": [
+            {
+              "title": "الرسائل الجامعية والمجموعات الخاصة",
+              "titleEn": "Dissertations & Special Collection",
+              "icon": "school_rounded"
+            },
+            {
+              "title": "القاعة الهاشمية",
+              "titleEn": "The Hashemite Hall",
+              "icon": "meeting_room_rounded"
+            },
+            {
+              "title": "الإهداء والتبادل",
+              "titleEn": "Gift & Exchange",
+              "icon": "card_giftcard_rounded"
+            },
+            {
+              "title": "الأرشفة والمواد المصغرة",
+              "titleEn": "Archiving and Microfilms",
+              "icon": "archive_rounded"
+            },
+            {
+              "title": "التصوير الفوتستاتي",
+              "titleEn": "Photostatic Copying",
+              "icon": "print_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الأول",
+          "places": [
+            {
+              "title": "الإدارة",
+              "titleEn": "Administration",
+              "icon": "admin_panel_settings_rounded",
+              "direction": "يسار"
+            },
+            {
+              "title": "الإعارة",
+              "titleEn": "Circulation Desk",
+              "icon": "swap_horiz_rounded",
+              "direction": "يمين"
+            },
+            {
+              "title": "التزويد",
+              "titleEn": "Acquisition",
+              "icon": "add_shopping_cart_rounded",
+              "direction": "يمين"
+            },
+            {
+              "title": "الفهرسة والتصنيف",
+              "titleEn": "Cataloguing & Classification",
+              "icon": "category_rounded",
+              "direction": "يمين"
+            },
+            {
+              "title": "التجليد والترميم",
+              "titleEn": "Binding and Restoration",
+              "icon": "build_rounded",
+              "direction": "يمين"
+            },
+            {
+              "title": "الكتب العامة العربية",
+              "titleEn": "General Collection of Arabic Books",
+              "icon": "menu_book_rounded"
+            },
+            {
+              "title": "مكتبة المناهج الجامعية",
+              "titleEn": "University Curriculum Library",
+              "icon": "auto_stories_rounded",
+              "direction": "يسار"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثاني",
+          "places": [
+            {
+              "title": "الكتب العامة العربية",
+              "titleEn": "General Collection of Arabic Books",
+              "icon": "menu_book_rounded"
+            },
+            {
+              "title": "الكتب العامة الأجنبية",
+              "titleEn": "General Collection of Foreign Books",
+              "icon": "language_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الثالث",
+          "places": [
+            {
+              "title": "الدوريات العربية والأجنبية",
+              "titleEn": "Arabic & Foreign Periodicals",
+              "icon": "newspaper_rounded"
+            },
+            {
+              "title": "المكتبة الإلكترونية",
+              "titleEn": "Digital Library",
+              "icon": "devices_rounded"
+            },
+            {
+              "title": "مختبر الحاسوب",
+              "titleEn": "Computer Lab",
+              "icon": "desktop_windows_rounded"
+            }
+          ]
+        },
+        {
+          "name": "الطابق الرابع",
+          "places": [
+            {
+              "title": "المراجع العربية والأجنبية",
+              "titleEn": "Arabic and Foreign References",
+              "icon": "bookmarks_rounded"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "other_places": {
+    "source_file": "other_places_screen.dart",
+    "page_class": "OtherPlacesScreen",
+    "titleAr": "أماكن أخرى",
+    "tabs": [
+      {
+        "index": 0,
+        "label": "الصالات",
+        "icon": "meeting_room_rounded",
+        "list": "halls"
+      },
+      {
+        "index": 1,
+        "label": "المجمعات",
+        "icon": "business_rounded",
+        "list": "complexes"
+      },
+      {
+        "index": 2,
+        "label": "المكتبة",
+        "icon": "local_library_rounded",
+        "list": "library"
+      }
+    ],
+    "halls": [
+      {
+        "nameAr": "الصالة الهاشمية",
+        "nameEn": "Hashemite Hall",
+        "image": "image/hashimate.jpeg",
+        "icon": "meeting_room_rounded",
+        "hasDetails": false
+      },
+      {
+        "nameAr": "الصالة الأموية",
+        "nameEn": "Umayyad Hall",
+        "image": "image/amoiah.jpeg",
+        "icon": "meeting_room_rounded",
+        "hasDetails": false
+      },
+      {
+        "nameAr": "الصالة العباسية",
+        "nameEn": "Abbasid Hall",
+        "image": "image/abbasid_hall.jpeg",
+        "icon": "meeting_room_rounded",
+        "hasDetails": false
+      }
+    ],
+    "complexes": [
+      {
+        "nameAr": "مجمع الشريف الحسين بن علي (المجمع القديم)",
+        "nameEn": "Sharif Al-Hussein Bin Ali Complex (Old Complex)",
+        "image": "image/old complex2.jpeg",
+        "icon": "business_rounded",
+        "hasDetails": true,
+        "details_page_class": "OldComplexDetailsPage",
+        "floors": [
+          {
+            "name": "الطابق الأول",
+            "icon": "looks_one_rounded",
+            "places": [
+              {
+                "title": "قاعات التدريس",
+                "icon": "class_rounded",
+                "halls": [
+                  "120",
+                  "121",
+                  "122",
+                  "123",
+                  "126"
+                ]
+              },
+              {
+                "title": "مدرج 4",
+                "icon": "event_seat_rounded"
+              },
+              {
+                "title": "يسار البوابة الرئيسية",
+                "icon": "west_rounded",
+                "note": "قسم خاص بأعضاء هيئة التدريس والمراقبين",
+                "items": [
+                  "قاعة تمكين المرأة",
+                  "مكتب موظفي الريادة والابتكار",
+                  "مكتب رئيس فرع مراقبي القاعات"
+                ]
+              },
+              {
+                "title": "يمين البوابة الرئيسية",
+                "icon": "east_rounded",
+                "note": "مركز الريادة والابتكار، ويحتوي على:",
+                "items": [
+                  "قاعة للطلاب",
+                  "معرض تقني",
+                  "قاعة اجتماعات"
+                ]
+              },
+              {
+                "title": "المرافق",
+                "icon": "wc_rounded",
+                "items": [
+                  "دورات مياه للجميع (WC for all)",
+                  "كافتيريا صغيرة"
+                ]
+              }
+            ],
+            "nameEn": "First Floor"
+          },
+          {
+            "name": "الطابق الثاني",
+            "icon": "looks_two_rounded",
+            "places": [
+              {
+                "title": "كلية العلوم التربوية",
+                "icon": "construction_rounded",
+                "note": "الدبلوم العالي — قيد الإنشاء"
+              },
+              {
+                "title": "قاعات التدريس",
+                "icon": "class_rounded",
+                "note": "لم يتم تحديدها بعد"
+              }
+            ],
+            "nameEn": "Second Floor"
+          }
+        ]
+      },
+      {
+        "nameAr": "مجمع الكندي",
+        "nameEn": "Al-Kindi Complex",
+        "image": "image/alkindi.jpeg",
+        "icon": "business_rounded",
+        "hasDetails": true,
+        "details_page_class": "KindiComplexDetailsPage",
+        "floors": [
+          {
+            "name": "الطابق الأول",
+            "icon": "looks_one_rounded",
+            "places": [
+              {
+                "title": "قاعات التدريس",
+                "icon": "class_rounded",
+                "halls": [
+                  "101",
+                  "102",
+                  "103",
+                  "104",
+                  "105",
+                  "106"
+                ]
+              },
+              {
+                "title": "المدرجات",
+                "icon": "event_seat_rounded",
+                "items": [
+                  "مدرج الخوارزمي",
+                  "مدرج"
+                ]
+              },
+              {
+                "title": "قاعة متعددة الأغراض 1",
+                "icon": "groups_rounded"
+              },
+              {
+                "title": "مكتب الأمن الجامعي",
+                "icon": "security_rounded"
+              },
+              {
+                "title": "المرافق",
+                "icon": "wc_rounded",
+                "items": [
+                  "حمام طلاب",
+                  "حمام طالبات"
+                ]
+              }
+            ],
+            "nameEn": "First Floor"
+          },
+          {
+            "name": "الطابق الثاني",
+            "icon": "looks_two_rounded",
+            "places": [
+              {
+                "title": "قاعات التدريس",
+                "icon": "class_rounded",
+                "halls": [
+                  "201",
+                  "202",
+                  "203",
+                  "205",
+                  "206",
+                  "207",
+                  "208",
+                  "209"
+                ]
+              },
+              {
+                "title": "مدرج",
+                "icon": "event_seat_rounded"
+              },
+              {
+                "title": "قاعة متعددة الأغراض 2",
+                "icon": "groups_rounded"
+              },
+              {
+                "title": "المرافق",
+                "icon": "wc_rounded",
+                "items": [
+                  "حمام طالبات",
+                  "حمام طلاب (1)",
+                  "حمام طلاب (2)"
+                ]
+              }
+            ],
+            "nameEn": "Second Floor"
+          },
+          {
+            "name": "الطابق الثالث",
+            "icon": "looks_3_rounded",
+            "places": [
+              {
+                "title": "قاعات التدريس",
+                "icon": "class_rounded",
+                "halls": [
+                  "203",
+                  "205",
+                  "206",
+                  "207",
+                  "208",
+                  "209",
+                  "210"
+                ]
+              },
+              {
+                "title": "قاعة Modeling Room",
+                "icon": "view_in_ar_rounded"
+              },
+              {
+                "title": "المختبرات",
+                "icon": "computer_rounded",
+                "items": [
+                  "Lab B – 211",
+                  "Lab A – 212"
+                ]
+              },
+              {
+                "title": "Studio 1A – 203",
+                "icon": "draw_rounded"
+              },
+              {
+                "title": "قسم العمارة (Architecture Department)",
+                "icon": "architecture_rounded",
+                "items": [
+                  "200 – مكتب القسم (Department Office)",
+                  "201 – مكتب أعضاء هيئة التدريس (Faculty Office)",
+                  "202 – مكتب أعضاء هيئة التدريس (Faculty Office)"
+                ]
+              },
+              {
+                "title": "المرافق",
+                "icon": "wc_rounded",
+                "items": [
+                  "حمام طلاب (1)",
+                  "حمام طلاب (2)",
+                  "حمام طلاب (3)"
+                ]
+              }
+            ],
+            "nameEn": "Third Floor"
+          }
+        ]
+      },
+      {
+        "nameAr": "مجمع الشهيد",
+        "nameEn": "Al-Shaheed Complex",
+        "image": "image/shaheed.jpeg",
+        "icon": "business_rounded",
+        "hasDetails": false
+      }
+    ],
+    "library": {
+      "nameAr": "مكتبة الجامعة",
+      "nameEn": "University Library",
+      "image": "image/lib.jpeg",
+      "icon": "local_library_rounded",
+      "hasDetails": false,
+      "details_page_class": "LibraryDetailsPage",
+      "sectionTitleAr": "وحدة المكتبة",
+      "sectionSubtitle": "الطوابق والأقسام  •  Floors & Sections"
+    }
+  }
+}
