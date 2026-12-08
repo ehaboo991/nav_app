@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'app_pallete.dart';
 import 'college_data.dart';
 import 'home_page_screens.dart' show cyberTeal, aquaFoam;
-import 'map_viewer_screen.dart';
 import 'schedule_data.dart';
 
 class ScheduleScreen extends StatefulWidget {
@@ -21,18 +20,6 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
     super.initState();
     final wd = DateTime.now().weekday;
     _day = kStudyDays.contains(wd) ? wd : DateTime.sunday;
-  }
-
-  void _navigate(Lecture l) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => MapViewerScreen(
-          destination: l.buildingName,
-          buildingNumber: l.building,
-        ),
-      ),
-    );
   }
 
   Future<void> _openEditor({Lecture? edit}) async {
@@ -358,11 +345,19 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                 ),
                 Column(
                   children: [
-                    IconButton(
-                      tooltip: 'وصّلني',
-                      visualDensity: VisualDensity.compact,
-                      onPressed: () => _navigate(l),
-                      icon: Icon(Icons.navigation_rounded, color: p.title),
+                    // 👈 جديد: زر تشغيل/إيقاف تنبيهات هالمحاضرة (بدل أيقونة الملاحة)
+                    Tooltip(
+                      message: l.notify ? 'إيقاف التنبيهات' : 'تشغيل التنبيهات',
+                      child: Switch(
+                        value: l.notify,
+                        onChanged: (v) => ScheduleStore.setNotify(l.id, v),
+                        activeTrackColor: p.actionBg,
+                        activeThumbColor: p.title,
+                        inactiveTrackColor: p.surface,
+                        inactiveThumbColor: p.sub,
+                        trackOutlineColor: WidgetStatePropertyAll(p.border),
+                        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
                     ),
                     PopupMenuButton<String>(
                       tooltip: 'خيارات',
@@ -509,6 +504,7 @@ class _LectureEditorSheetState extends State<_LectureEditorSheet> {
         weekday: sortedDays[i],
         startMin: _start,
         endMin: _end,
+        notify: widget.edit?.notify ?? true, // 👈 جديد
       ));
     }
 

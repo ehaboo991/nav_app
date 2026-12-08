@@ -122,6 +122,10 @@ class NotificationService {
           final prev = i > 0 ? day[i - 1] : null;
           final place = l.place;
 
+          // 👈 جديد: إذا الطالب طفّى تنبيهات هالمحاضرة منتخطاها
+          // (بنضل نحسب وقت المشي من المحاضرة السابقة حتى لو هي مطفية)
+          if (!l.notify) continue;
+
           // وقت المشي الحقيقي: من مبنى المحاضرة السابقة، أو تقدير عام
           final walk = (prev != null ? Walk.betweenLectures(prev, l) : null) ??
               Walk.defaultMinutes;

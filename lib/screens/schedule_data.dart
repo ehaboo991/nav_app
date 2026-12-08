@@ -62,6 +62,7 @@ class Lecture {
   final int weekday; // DateTime.weekday
   final int startMin; // دقائق من منتصف الليل
   final int endMin;
+  final bool notify; // 👈 جديد: تنبيهات هالمحاضرة شغالة؟
 
   const Lecture({
     required this.id,
@@ -72,7 +73,20 @@ class Lecture {
     required this.weekday,
     required this.startMin,
     required this.endMin,
+    this.notify = true, // 👈 افتراضياً شغالة
   });
+
+  Lecture copyWith({bool? notify}) => Lecture(
+        id: id,
+        course: course,
+        room: room,
+        buildingName: buildingName,
+        building: building,
+        weekday: weekday,
+        startMin: startMin,
+        endMin: endMin,
+        notify: notify ?? this.notify,
+      );
 
   String get place => room.isEmpty ? buildingName : '$room • $buildingName';
 
@@ -85,6 +99,7 @@ class Lecture {
         'weekday': weekday,
         'startMin': startMin,
         'endMin': endMin,
+        'notify': notify, // 👈
       };
 
   factory Lecture.fromJson(Map<String, dynamic> j) => Lecture(
@@ -96,6 +111,7 @@ class Lecture {
         weekday: (j['weekday'] as num).toInt(),
         startMin: (j['startMin'] as num).toInt(),
         endMin: (j['endMin'] as num).toInt(),
+        notify: (j['notify'] as bool?) ?? true, // 👈 المحاضرات القديمة بتضل شغالة
       );
 }
 
@@ -157,6 +173,15 @@ class ScheduleStore {
   static Future<void> remove(String id) async {
     lectures.value = lectures.value.where((l) => l.id != id).toList();
     await _save();
+  }
+
+  /// 👈 جديد: تشغيل/إيقاف تنبيهات محاضرة وحدة
+  static Future<void> setNotify(String id, bool value) async {
+    lectures.value = [
+      for (final o in lectures.value)
+        o.id == id ? o.copyWith(notify: value) : o,
+    ];
+    await _save(); // بيعيد جدولة الإشعارات تلقائياً
   }
 
   /// محاضرات يوم معيّن مرتبة حسب الوقت

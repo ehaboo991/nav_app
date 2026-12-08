@@ -1,4 +1,6 @@
+import 'dart:convert'; // قراءة ملف الـ JSON
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_animate/flutter_animate.dart'; // حركة الظهور واحد ورا الثاني
 import 'college_data.dart';
 import 'favourite_screen.dart';
@@ -63,6 +65,23 @@ const List<String> _hiddenKeywords = [
 
 enum _Sort { normal, name }
 
+/// مسار ملف الداتا (لازم يكون مضاف بـ pubspec.yaml تحت assets)
+const String _dataAsset = 'assets/data/all_colleges.json';
+
+/// مكان واحد (قاعة، مختبر، مكتب...) جوا كلية، مأخوذ من ملف الـ JSON.
+class _PlaceEntry {
+  /// اسم المكان كما بيظهر على الكرت
+  final String text;
+
+  /// الطابق / القسم
+  final String floor;
+
+  /// نص إضافي للبحث فقط (ملاحظات، أسماء دكاترة...)
+  final String extra;
+
+  const _PlaceEntry(this.text, this.floor, [this.extra = '']);
+}
+
 class CollegesScreen extends StatefulWidget {
   const CollegesScreen({super.key});
 
@@ -75,6 +94,80 @@ class _CollegesScreenState extends State<CollegesScreen> {
   String _query = '';
   _Sort _sort = _Sort.normal;
   bool _grid = true;
+
+  /// فهرس الأماكن: مفتاحه page_class لكل كلية (بيتحمّل من الـ JSON)
+  Map<String, List<_PlaceEntry>> _places = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPlaces();
+  }
+
+  Future<void> _loadPlaces() async {
+    try {
+      final raw = await rootBundle.loadString(_dataAsset);
+      final data = jsonDecode(raw);
+      final map = <String, List<_PlaceEntry>>{};
+      for (final c in (data['colleges'] as List)) {
+        final key = c['page_class'];
+        if (key is String) map[key] = _entriesOf(c);
+      }
+      if (!mounted) return;
+      setState(() => _places = map);
+    } catch (e) {
+      debugPrint('Failed to load places index from $_dataAsset: $e');
+    }
+  }
+
+  /// بيحوّل بيانات كلية من الـ JSON لقائمة أماكن قابلة للبحث.
+  List<_PlaceEntry> _entriesOf(dynamic c) {
+    final out = <_PlaceEntry>[];
+    final seen = <String>{};
+    void add(String text, String floor, [String extra = '']) {
+      if (seen.add('$text|$floor|$extra')) {
+        out.add(_PlaceEntry(text, floor, extra));
+      }
+    }
+
+    final rangeNote = RegExp(r'^من \d+ إلى \d+$');
+    final floors = c['floors'];
+
+    if (floors is List) {
+      for (final fl in floors) {
+        final f = '${fl['name']}';
+        for (final p in (fl['places'] as List)) {
+          final t = '${p['title']}';
+          final note = '${p['note'] ?? ''}';
+          final type = '${p['type'] ?? ''}';
+          var extra = rangeNote.hasMatch(note) ? '' : note;
+          if (type.isNotEmpty) extra = '$extra $type'.trim();
+          add(t, f, extra);
+
+          for (final h in (p['halls'] as List? ?? const [])) {
+            final hall = '$h';
+            if (t.startsWith('قاعات')) {
+              add('قاعة $hall', f);
+            } else if (!t.contains(hall)) {
+              add('$t $hall', f);
+            }
+          }
+        }
+      }
+    } else if (c['sections'] is List) {
+      // كلية الرياضة: تابات ومجموعات بدل طوابق
+      for (final s in (c['sections'] as List)) {
+        for (final g in (s['groups'] as List)) {
+          final label = '${g['label'] ?? ''}';
+          final f = label.isEmpty ? '${s['tab']}' : '${s['tab']} – $label';
+          for (final pl in (g['places'] as List)) {
+            add('$pl', f);
+          }
+        }
+      }
+    }
+    return out;
+  }
 
   @override
   void dispose() {
@@ -97,14 +190,20 @@ class _CollegesScreenState extends State<CollegesScreen> {
 
   // ---------- دمج الشريعة والحقوق بكرت واحد (نفس المبنى) ----------
 
-  /// توحيد الحروف العربية (همزات، ة/ه، ى/ي، تشكيل، تطويل، مسافات).
-  String _norm(String s) => s
-      .replaceAll(RegExp(r'[\u064B-\u0652\u0640]'), '')
-      .replaceAll(RegExp(r'[أإآ]'), 'ا')
-      .replaceAll('ة', 'ه')
-      .replaceAll('ى', 'ي')
-      .replaceAll(RegExp(r'\s+'), ' ')
-      .trim();
+  /// توحيد الحروف العربية (همزات، ة/ه، ى/ي، تشكيل، تطويل، مسافات)
+  /// وتحويل الأرقام العربية (٠-٩) لإنجليزية.
+  String _norm(String s) {
+    var r = s
+        .replaceAll(RegExp(r'[\u064B-\u0652\u0640]'), '')
+        .replaceAll(RegExp(r'[أإآ]'), 'ا')
+        .replaceAll('ة', 'ه')
+        .replaceAll('ى', 'ي');
+    const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+    for (int i = 0; i < arabicDigits.length; i++) {
+      r = r.replaceAll(arabicDigits[i], '$i');
+    }
+    return r.replaceAll(RegExp(r'\s+'), ' ').trim();
+  }
 
   bool _isSharia(College c) => _norm(c.nameAr).contains('الشريعه');
 
@@ -136,6 +235,88 @@ class _CollegesScreenState extends State<CollegesScreen> {
     return _norm(b.toString()).toLowerCase();
   }
 
+  // ---------- البحث عن قاعة / مكان جوا الكليات ----------
+
+  /// بيرجّع مفتاح فهرس الأماكن (اسم صفحة تفاصيل الكلية) للكلية،
+  /// بنفس ترتيب الشروط المستخدم بـ _openCollege.
+  String? _pageKey(College c) {
+    final name = c.nameAr
+        .replaceAll('٢', '2')
+        .replaceAll('١', '1')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+
+    if (name == 'كلية تكنولوجيا المعلومات') return 'ItCollegeDetailsPage';
+    if (name == 'كلية الهندسة') return 'EngineeringCollegeDetailsPage';
+    if (name.contains('الرياضة') || name.contains('الرياضه')) {
+      return 'SportCollegeDetailsPage';
+    }
+    if (name.contains('الأعمال') || name.contains('الاعمال')) {
+      return 'BusinessCollegeDetailsPage';
+    }
+    if (name.contains('العلوم') && name.contains('2')) {
+      return 'ScienceCollege2DetailsPage';
+    }
+    if (name.contains('العلوم') && name.contains('1')) {
+      return 'ScienceCollege1DetailsPage';
+    }
+    if (name.contains('الصيدلة') || name.contains('الصيدله')) {
+      return 'PharmacyCollegeDetailsPage';
+    }
+    if (name
+        .replaceAll('أ', 'ا')
+        .replaceAll('إ', 'ا')
+        .replaceAll('آ', 'ا')
+        .contains('الاسنان')) {
+      return 'DentistryCollegeDetailsPage';
+    }
+    if (name.contains('الطب')) return 'MedicineCollegeDetailsPage';
+    if (name
+        .replaceAll('آ', 'ا')
+        .replaceAll('أ', 'ا')
+        .contains('الاداب')) {
+      return 'ArtsCollegeDetailsPage';
+    }
+    if (name.contains('التربية') ||
+        name.contains('التربيه') ||
+        name.contains('العلوم التربوية') ||
+        name.contains('العلوم التربويه')) {
+      return 'EducationCollegeDetailsPage';
+    }
+    if (_isSharia(c)) return 'ShariaLawCollegeDetailsPage';
+    return null;
+  }
+
+  /// كل كلمة بالبحث لازم تتوفر بالنص. الأرقام بتطابق بداية رقم القاعة
+  /// (يعني "10" بتجيب 100 و 101 و 105... بس مش 210).
+  bool _matchesTokens(String text, List<String> tokens) {
+    final nums =
+        RegExp(r'\d+').allMatches(text).map((m) => m.group(0)!).toList();
+    final digitsOnly = RegExp(r'^\d+$');
+    return tokens.every((t) {
+      if (digitsOnly.hasMatch(t)) return nums.any((n) => n.startsWith(t));
+      return text.contains(t);
+    });
+  }
+
+  /// الأماكن (قاعات، مختبرات، مكاتب...) داخل الكلية اللي بتطابق نص البحث.
+  List<_PlaceEntry> _placeHits(College c) {
+    final q = _norm(_query).toLowerCase();
+    if (q.isEmpty) return const [];
+    final key = _pageKey(c);
+    if (key == null) return const [];
+    final entries = _places[key];
+    if (entries == null) return const [];
+
+    final tokens = q.split(' ').where((t) => t.isNotEmpty).toList();
+    final hits = <_PlaceEntry>[];
+    for (final e in entries) {
+      final text = _norm('${e.text} ${e.extra}').toLowerCase();
+      if (_matchesTokens(text, tokens)) hits.add(e);
+    }
+    return hits;
+  }
+
   /// الكليات بعد استبعاد المخفية ودمج الحقوق مع الشريعة.
   List<College> get _visible => colleges
       .where((c) =>
@@ -148,7 +329,9 @@ class _CollegesScreenState extends State<CollegesScreen> {
     var list = q.isEmpty
         ? List<College>.of(_visible)
         : _visible.where((c) {
-            return _searchText(c).contains(q) || c.building.toString() == q;
+            return _searchText(c).contains(q) ||
+                c.building.toString() == q ||
+                _placeHits(c).isNotEmpty;
           }).toList();
 
     switch (_sort) {
@@ -456,7 +639,7 @@ class _CollegesScreenState extends State<CollegesScreen> {
                 textInputAction: TextInputAction.search,
                 onChanged: (v) => setState(() => _query = v),
                 decoration: InputDecoration(
-                  hintText: 'ابحث باسم الكلية أو رقم المبنى...',
+                  hintText: 'ابحث عن كلية أو قاعة أو مكان...',
                   hintStyle: TextStyle(color: _sub, fontSize: 14),
                   prefixIcon: Icon(Icons.search_rounded, color: _title),
                   suffixIcon: _query.isEmpty
@@ -752,6 +935,49 @@ class _CollegesScreenState extends State<CollegesScreen> {
         ),
       );
 
+  // ====================== نص أسفل الكرت (تصفح / المكان المطابق) ======================
+  /// لما يكون في بحث وفي مكان مطابق جوا الكلية، بيظهر اسم المكان والطابق
+  /// بدل "تصفح تفاصيل الكلية". وإذا في أكثر من مكان بيظهر (+N).
+  Widget _cardHint(College c, {required double fontSize, int maxLines = 1}) {
+    final hits = _placeHits(c);
+
+    if (hits.isEmpty) {
+      return Text(
+        'تصفح تفاصيل الكلية',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          color: _title,
+          fontSize: fontSize,
+          fontWeight: FontWeight.w700,
+        ),
+      );
+    }
+
+    final first = hits.first;
+    final more = hits.length > 1 ? '  (+${hits.length - 1})' : '';
+
+    return Row(
+      children: [
+        Icon(Icons.place_rounded, size: fontSize + 2, color: _title),
+        const SizedBox(width: 4),
+        Expanded(
+          child: Text(
+            '${first.text} • ${first.floor}$more',
+            maxLines: maxLines,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: _title,
+              fontSize: fontSize,
+              height: 1.2,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   // ====================== كرت الشبكة ======================
   Widget _gridCard(College c, int i) {
     return Container(
@@ -816,15 +1042,10 @@ class _CollegesScreenState extends State<CollegesScreen> {
                       const Spacer(),
                       Row(
                         children: [
-                          Text(
-                            'تصفح تفاصيل الكلية',
-                            style: TextStyle(
-                              color: _title,
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                            ),
+                          Expanded(
+                            child: _cardHint(c, fontSize: 12, maxLines: 2),
                           ),
-                          const Spacer(),
+                          const SizedBox(width: 6),
                           Container(
                             width: 28,
                             height: 28,
@@ -902,14 +1123,7 @@ class _CollegesScreenState extends State<CollegesScreen> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        'تصفح تفاصيل الكلية',
-                        style: TextStyle(
-                          color: _title,
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                      _cardHint(c, fontSize: 12.5, maxLines: 2),
                     ],
                   ),
                 ),
@@ -941,7 +1155,7 @@ class _CollegesScreenState extends State<CollegesScreen> {
           Icon(Icons.search_off_rounded, size: 64, color: _sub),
           const SizedBox(height: 12),
           Text(
-            'ما لقينا كلية بهالاسم',
+            'ما لقينا كلية أو مكان بهالاسم',
             style: TextStyle(
               color: _title,
               fontSize: 17,
@@ -950,12 +1164,11 @@ class _CollegesScreenState extends State<CollegesScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'جرّب كلمة ثانية أو رقم المبنى',
+            'جرّب كلمة ثانية أو رقم القاعة',
             style: TextStyle(color: _sub, fontSize: 13),
           ),
         ],
       ),
     );
-  }                                                 
-}   
-                         
+  }
+}
