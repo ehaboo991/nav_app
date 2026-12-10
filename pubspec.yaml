@@ -40,3 +40,5 @@ flutter:
   assets:
     - image/
     - assets/data/all_colleges.json
+    - assets/maps/
+    - image/it_floors/

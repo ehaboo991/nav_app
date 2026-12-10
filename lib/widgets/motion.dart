@@ -1,3 +1,6 @@
+
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 /// ============ 1) انتقال الشاشات (fade + slide + scale خفيف) ============
@@ -49,7 +52,7 @@ class FadeSlideIn extends StatefulWidget {
   final Widget child;
   final Duration delay;
   final Duration duration;
-  final Offset offset; // نقطة البداية (نسبة من حجم العنصر)
+  final Offset offset;
 
   const FadeSlideIn({
     super.key,
@@ -67,19 +70,30 @@ class _FadeSlideInState extends State<FadeSlideIn>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c =
       AnimationController(vsync: this, duration: widget.duration);
+
   late final Animation<double> _curve =
       CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
+
+  Timer? _delayTimer;
 
   @override
   void initState() {
     super.initState();
-    Future.delayed(widget.delay, () {
-      if (mounted) _c.forward();
-    });
+
+    if (widget.delay == Duration.zero) {
+      _c.forward();
+    } else {
+      _delayTimer = Timer(widget.delay, () {
+        if (mounted) {
+          _c.forward();
+        }
+      });
+    }
   }
 
   @override
   void dispose() {
+    _delayTimer?.cancel();
     _c.dispose();
     super.dispose();
   }
@@ -89,8 +103,10 @@ class _FadeSlideInState extends State<FadeSlideIn>
     return FadeTransition(
       opacity: _curve,
       child: SlideTransition(
-        position: Tween<Offset>(begin: widget.offset, end: Offset.zero)
-            .animate(_curve),
+        position: Tween<Offset>(
+          begin: widget.offset,
+          end: Offset.zero,
+        ).animate(_curve),
         child: widget.child,
       ),
     );
