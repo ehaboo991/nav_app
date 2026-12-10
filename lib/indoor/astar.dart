@@ -2,7 +2,7 @@
 
 import 'indoor_models.dart';
 
-/// ╪│╪▒╪╣╪⌐ ╪º┘ä┘à╪┤┘è ╪º┘ä┘ä┘è ╪¿┘å╪¡╪│╪¿ ┘ü┘è┘ç╪º ╪º┘ä┘ê┘é╪¬ (┘à╪¬╪▒/╪½╪º┘å┘è╪⌐)
+/// سرعة المشي اللي بنحسب فيها الوقت (متر/ثانية)
 const double kWalkingSpeed = 1.2;
 
 enum StepKind { start, walk, turnLeft, turnRight, up, down, arrive }
@@ -11,7 +11,7 @@ class RouteStep {
   final StepKind kind;
   final String text;
 
-  /// ╪º┘ä╪╖╪º╪¿┘é ╪º┘ä┘ä┘è ╪¿╪¬╪╡┘è╪▒ ┘ü┘è┘ç ╪º┘ä╪«╪╖┘ê╪⌐ (╪╣╪┤╪º┘å ┘å┘ü╪¬╪¡┘ç ┘ä┘à╪º ╪º┘ä┘à╪│╪¬╪«╪»┘à ┘è╪╢╪║╪╖ ╪╣┘ä┘è┘ç╪º)
+  /// الطابق اللي بتصير فيه الخطوة (عشان نفتحه لما المستخدم يضغط عليها)
   final int floor;
 
   const RouteStep(this.kind, this.text, this.floor);
@@ -24,7 +24,7 @@ class IndoorRoute {
   final IndoorMap map;
   final List<IndoorNode> nodes;
 
-  /// ┘à╪¼┘à┘ê╪╣ ╪¬┘â┘ä┘ü╪⌐ ╪º┘ä╪¡┘ê╪º┘ü (╪º┘ä┘à╪¬╪▒ + ╪¬┘â┘ä┘ü╪⌐ ╪º┘ä╪»╪▒╪¼)
+  /// مجموع تكلفة الحواف (المتر + تكلفة الدرج)
   final double distance;
 
   IndoorRoute(this.map, this.nodes, this.distance);
@@ -34,7 +34,7 @@ class IndoorRoute {
 
   Duration get eta => Duration(seconds: (distance / kWalkingSpeed).round());
 
-  /// ╪º┘ä╪╖┘ê╪º╪¿┘é ╪º┘ä┘ä┘è ╪¿┘è┘à╪▒ ┘ü┘è┘ç╪º ╪º┘ä┘à╪│╪º╪▒ ╪¿╪º┘ä╪¬╪▒╪¬┘è╪¿
+  /// الطوابق اللي بيمر فيها المسار بالترتيب
   List<int> get floors {
     final out = <int>[];
     for (final n in nodes) {
@@ -43,7 +43,7 @@ class IndoorRoute {
     return out;
   }
 
-  /// ╪ú╪¼╪▓╪º╪í ╪º┘ä┘à╪│╪º╪▒ ╪╣┘ä┘ë ╪╖╪º╪¿┘é ┘à╪╣┘è┘æ┘å (┘â┘ä ╪¼╪▓╪í = ┘å┘é╪º╪╖ ┘à╪¬╪¬╪º┘ä┘è╪⌐ ╪╣┘ä┘ë ┘å┘ü╪│ ╪º┘ä╪╖╪º╪¿┘é)
+  /// أجزاء المسار على طابق معيّن (كل جزء = نقاط متتالية على نفس الطابق)
   List<List<IndoorNode>> segmentsOn(int level) {
     final out = <List<IndoorNode>>[];
     List<IndoorNode>? cur;
@@ -59,17 +59,17 @@ class IndoorRoute {
     return out;
   }
 
-  /// ╪¬╪╣┘ä┘è┘à╪º╪¬ ┘å╪╡┘è╪⌐ ╪«╪╖┘ê╪⌐ ╪¿╪«╪╖┘ê╪⌐
+  /// تعليمات نصية خطوة بخطوة
   List<RouteStep> steps({double turnDegrees = 40}) {
     final out = <RouteStep>[
       RouteStep(StepKind.start,
-          '╪º╪¿╪»╪ú ┘à┘å ${start.name} (${map.floor(start.floor).name})', start.floor),
+          'ابدأ من ${start.name} (${map.floor(start.floor).name})', start.floor),
     ];
     double walked = 0;
 
     void flushWalk(int floor) {
       if (walked >= 1) {
-        out.add(RouteStep(StepKind.walk, '╪º┘à╪┤┘É ${walked.round()} ┘à', floor));
+        out.add(RouteStep(StepKind.walk, 'امشِ ${walked.round()} م', floor));
       }
       walked = 0;
     }
@@ -81,7 +81,7 @@ class IndoorRoute {
         flushWalk(a.floor);
         final up = b.floor > a.floor;
         final byElevator = a.type == 'elevator';
-        // ┘å╪¼┘à╪╣ ┘â┘à ╪╖╪º╪¿┘é ┘ê╪▒╪º ╪¿╪╣╪╢ ╪¿┘å┘ü╪│ ╪º┘ä╪º╪¬╪¼╪º┘ç ╪¿╪«╪╖┘ê╪⌐ ┘ê╪¡╪»╪⌐
+        // نجمع كم طابق ورا بعض بنفس الاتجاه بخطوة وحدة
         int j = i;
         while (j + 1 < nodes.length &&
             nodes[j + 1].floor != nodes[j].floor &&
@@ -92,8 +92,8 @@ class IndoorRoute {
         out.add(RouteStep(
           up ? StepKind.up : StepKind.down,
           byElevator
-              ? '╪«╪░ ╪º┘ä┘à╪╡╪╣╪» ┘ä┘Ç $target'
-              : (up ? '╪º╪╖┘ä╪╣ ╪╣┘ä┘ë ╪º┘ä╪»╪▒╪¼ ┘ä┘Ç $target' : '╪º┘å╪▓┘ä ╪╣┘ä┘ë ╪º┘ä╪»╪▒╪¼ ┘ä┘Ç $target'),
+              ? 'خذ المصعد لـ $target'
+              : (up ? 'اطلع على الدرج لـ $target' : 'انزل على الدرج لـ $target'),
           nodes[j].floor,
         ));
         i = j;
@@ -102,28 +102,28 @@ class IndoorRoute {
 
       walked += _edgeCost(a, b);
 
-      // ╪º┘å╪╣╪╖╪º┘ü╪ƒ (╪¿╪│ ╪Ñ╪░╪º ┘ü┘è ┘å┘é╪╖╪⌐ ╪¿╪╣╪»┘ç╪º ╪╣┘ä┘ë ┘å┘ü╪│ ╪º┘ä╪╖╪º╪¿┘é)
+      // انعطاف؟ (بس إذا في نقطة بعدها على نفس الطابق)
       if (i + 1 < nodes.length && nodes[i + 1].floor == b.floor) {
         final turn = _turn(a, b, nodes[i + 1], turnDegrees);
         if (turn != null) {
           flushWalk(b.floor);
           out.add(RouteStep(
             turn,
-            turn == StepKind.turnRight ? '╪º┘å╪╣╪╖┘ü ┘è┘à┘è┘å╪º┘ï' : '╪º┘å╪╣╪╖┘ü ┘è╪│╪º╪▒╪º┘ï',
+            turn == StepKind.turnRight ? 'انعطف يميناً' : 'انعطف يساراً',
             b.floor,
           ));
         }
       }
     }
     flushWalk(goal.floor);
-    out.add(RouteStep(StepKind.arrive, '┘ê╪╡┘ä╪¬: ${goal.name}', goal.floor));
+    out.add(RouteStep(StepKind.arrive, 'وصلت: ${goal.name}', goal.floor));
     return out;
   }
 
   double _edgeCost(IndoorNode a, IndoorNode b) =>
       a.edges.firstWhere((e) => e.to == b.id).distance;
 
-  /// ┘è┘à┘è┘å ╪ú┘ê ┘è╪│╪º╪▒ ╪¡╪│╪¿ ╪º╪¬╪¼╪º┘ç ╪º┘ä┘à╪┤┘è (╪º┘ä╪╡┘ê╪▒╪⌐: y ┘ä╪¬╪¡╪¬)
+  /// يمين أو يسار حسب اتجاه المشي (الصورة: y لتحت)
   StepKind? _turn(IndoorNode a, IndoorNode b, IndoorNode c, double minDeg) {
     final f = map.floor(b.floor);
     final v1x = (b.x - a.x) * f.imageWidth, v1y = (b.y - a.y) * f.imageHeight;
@@ -132,7 +132,7 @@ class IndoorRoute {
     if (l1 == 0 || l2 == 0) return null;
     final cos = ((v1x * v2x + v1y * v2y) / (l1 * l2)).clamp(-1.0, 1.0);
     final minCos = math.cos(minDeg * math.pi / 180);
-    if (cos > minCos) return null; // ╪¬┘é╪▒┘è╪¿╪º┘ï ╪»╪║╪▒┘è
+    if (cos > minCos) return null; // تقريباً دغري
     final cross = v1x * v2y - v1y * v2x;
     return cross > 0 ? StepKind.turnRight : StepKind.turnLeft;
   }
@@ -140,12 +140,12 @@ class IndoorRoute {
   static double _len(double x, double y) => math.sqrt(x * x + y * y);
 }
 
-/// ╪ú┘é╪╡╪▒ ┘à╪│╪º╪▒ ╪¿┘è┘å ┘å┘é╪╖╪¬┘è┘å ╪¿╪«┘ê╪º╪▒╪▓┘à┘è╪⌐ A*.
-/// ╪¿╪¬╪▒╪¼╪╣ null ╪Ñ╪░╪º ┘à╪º ┘ü┘è ╪╖╪▒┘è┘é.
+/// أقصر مسار بين نقطتين بخوارزمية A*.
+/// بترجع null إذا ما في طريق.
 ///
-/// ╪º┘ä╪¬┘é╪»┘è╪▒ (heuristic): ╪╣┘ä┘ë ┘å┘ü╪│ ╪º┘ä╪╖╪º╪¿┘é ╪º┘ä┘à╪│╪º┘ü╪⌐ ╪º┘ä┘à╪│╪¬┘é┘è┘à╪⌐ ├ù 0.9╪î
-/// ┘ê╪╣┘ä┘ë ╪╖┘ê╪º╪¿┘é ┘à╪«╪¬┘ä┘ü╪⌐ ╪╣╪»╪» ╪º┘ä╪╖┘ê╪º╪¿┘é ├ù ╪ú┘é┘ä ╪¬┘â┘ä┘ü╪⌐ ╪»╪▒╪¼.
-/// ╪º┘ä╪º╪½┘å┘è┘å ╪ú┘é┘ä ┘à┘å ╪º┘ä╪¬┘â┘ä┘ü╪⌐ ╪º┘ä╪¡┘é┘è┘é┘è╪⌐╪î ┘ü╪º┘ä┘à╪│╪º╪▒ ╪»╪º┘è┘à╪º┘ï ╪º┘ä╪ú┘é╪╡╪▒.
+/// التقدير (heuristic): على نفس الطابق المسافة المستقيمة × 0.9،
+/// وعلى طوابق مختلفة عدد الطوابق × أقل تكلفة درج.
+/// الاثنين أقل من التكلفة الحقيقية، فالمسار دايماً الأقصر.
 IndoorRoute? findRoute(
   IndoorMap map,
   String startId,
@@ -170,7 +170,7 @@ IndoorRoute? findRoute(
 
   while (open.isNotEmpty) {
     final id = open.pop();
-    if (!closed.add(id)) continue; // ┘à┘â╪▒╪▒ ╪¿╪º┘ä╪╖╪º╪¿┘ê╪▒
+    if (!closed.add(id)) continue; // مكرر بالطابور
     if (id == goalId) break;
 
     final node = map.nodes[id]!;
@@ -203,7 +203,7 @@ IndoorRoute? findRoute(
   return IndoorRoute(map, path.reversed.toList(), g[goalId]!);
 }
 
-/// ╪╖╪º╪¿┘ê╪▒ ╪ú┘ê┘ä┘ê┘è╪⌐ ╪¿╪│┘è╪╖ (binary heap) ╪╣╪┤╪º┘å ┘à╪º ┘å╪╢┘è┘ü package
+/// طابور أولوية بسيط (binary heap) عشان ما نضيف package
 class _MinHeap {
   final List<String> _ids = [];
   final List<double> _keys = [];

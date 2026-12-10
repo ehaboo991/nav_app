@@ -1,7 +1,7 @@
 ﻿import 'dart:convert';
 import 'dart:math' as math;
 
-/// ╪ú┘å┘ê╪º╪╣ ╪º┘ä╪╣┘é╪» ╪º┘ä┘ä┘è ╪¿╪¬┘å┘ü╪╣ ╪¬┘â┘ê┘å ╪¿╪»╪º┘è╪⌐ ╪ú┘ê ┘ê╪¼┘ç╪⌐ (┘à╪┤ ┘à┘à╪▒╪º╪¬ ┘ê┘ä╪º ╪»╪▒╪¼)
+/// أنواع العقد اللي بتنفع تكون بداية أو وجهة (مش ممرات ولا درج)
 const Set<String> kDestinationTypes = {
   'room',
   'lab',
@@ -10,15 +10,15 @@ const Set<String> kDestinationTypes = {
   'service',
 };
 
-/// ╪¿╪¬┘ê╪¡┘æ╪» ╪º┘ä┘å╪╡ ┘ä┘ä╪¿╪¡╪½: ╪¡╪▒┘ê┘ü ╪╡╪║┘è╪▒╪⌐╪î ╪¿╪»┘ê┘å ┘à╪│╪º┘ü╪º╪¬ ╪ú┘ê ╪┤╪▒╪╖╪º╪¬╪î ┘ê╪¬┘ê╪¡┘è╪» ╪º┘ä┘ç┘à╪▓╪º╪¬ ┘ê╪º┘ä╪¬╪º╪í ╪º┘ä┘à╪▒╪¿┘ê╪╖╪⌐
+/// بتوحّد النص للبحث: حروف صغيرة، بدون مسافات أو شرطات، وتوحيد الهمزات والتاء المربوطة
 String normalizeArabic(String s) => s
     .toLowerCase()
     .replaceAll(RegExp(r'[\s\-_]+'), '')
-    .replaceAll(RegExp('[╪ú╪Ñ╪ó]'), '╪º')
-    .replaceAll('╪⌐', '┘ç')
-    .replaceAll('┘ë', '┘è');
+    .replaceAll(RegExp('[أإآ]'), 'ا')
+    .replaceAll('ة', 'ه')
+    .replaceAll('ى', 'ي');
 
-/// ╪ú┘ê┘ä ╪▒┘é┘à ╪¿╪º┘ä╪º╪│┘à: "┘é╪º╪╣┘ç 203" ΓåÆ 203 ╪î "it-lab 01" ΓåÆ 1
+/// أول رقم بالاسم: "قاعه 203" → 203 ، "it-lab 01" → 1
 int? numberIn(String s) {
   final m = RegExp(r'\d+').firstMatch(s);
   return m == null ? null : int.parse(m.group(0)!);
@@ -29,7 +29,7 @@ class IndoorFloor {
   final int level;
   final String name;
 
-  /// ┘à╪│╪º╪▒ ╪╡┘ê╪▒╪⌐ ╪º┘ä┘à╪«╪╖╪╖ ╪¿╪º┘ä┘Ç assets (┘à┘à┘â┘å ╪¬┘â┘ê┘å null)
+  /// مسار صورة المخطط بالـ assets (ممكن تكون null)
   final String? image;
   final double imageWidth;
   final double imageHeight;
@@ -61,7 +61,7 @@ class IndoorFloor {
 class IndoorEdge {
   final String to;
 
-  /// ╪¿╪º┘ä┘à╪¬╪▒ (╪ú┘ê "┘à╪¬╪▒ ┘à┘â╪º┘ü╪ª" ┘ä┘ä╪»╪▒╪¼ ┘ê╪º┘ä┘à╪╡╪╣╪»)
+  /// بالمتر (أو "متر مكافئ" للدرج والمصعد)
   final double distance;
 
   const IndoorEdge(this.to, this.distance);
@@ -78,11 +78,11 @@ class IndoorNode {
   /// room | lab | office | entrance | corridor | stairs | elevator ...
   final String type;
 
-  /// ┘à┘â╪º┘å ╪º┘ä┘å┘é╪╖╪⌐ ╪╣┘ä┘ë ╪╡┘ê╪▒╪⌐ ╪º┘ä╪╖╪º╪¿┘é ┘â┘å╪│╪¿╪⌐ ┘à┘å 0 ┘ä┘Ç 1
+  /// مكان النقطة على صورة الطابق كنسبة من 0 لـ 1
   final double x;
   final double y;
 
-  /// ╪º┘ä╪»╪▒╪¼ ┘å┘ü╪│┘ç ╪¿┘â┘ä ╪º┘ä╪╖┘ê╪º╪¿┘é ╪Ñ┘ä┘ç ┘å┘ü╪│ ╪º┘ä┘Ç group
+  /// الدرج نفسه بكل الطوابق إله نفس الـ group
   final String? group;
   final List<IndoorEdge> edges;
 
@@ -120,10 +120,10 @@ class IndoorNode {
 
 class IndoorMap {
   final String buildingName;
-  final List<IndoorFloor> floors; // ┘à╪▒╪¬╪¿╪⌐ ╪¡╪│╪¿ level
+  final List<IndoorFloor> floors; // مرتبة حسب level
   final Map<String, IndoorNode> nodes;
 
-  /// ╪ú┘é┘ä ╪¬┘â┘ä┘ü╪⌐ ┘ä┘ä╪º┘å╪¬┘é╪º┘ä ╪╖╪º╪¿┘é ┘ê╪º╪¡╪» (╪¿┘å╪│╪¬╪«╪»┘à┘ç╪º ╪¿╪¬┘é╪»┘è╪▒ A*)
+  /// أقل تكلفة للانتقال طابق واحد (بنستخدمها بتقدير A*)
   final double minFloorLinkCost;
 
   IndoorMap._(this.buildingName, this.floors, this.nodes, this.minFloorLinkCost);
@@ -156,7 +156,7 @@ class IndoorMap {
   Iterable<IndoorNode> nodesOn(int level) =>
       nodes.values.where((n) => n.floor == level);
 
-  /// ┘â┘ä ╪º┘ä╪ú┘à╪º┘â┘å ╪º┘ä┘ä┘è ╪¿╪¬┘å┘ü╪╣ ┘ê╪¼┘ç╪⌐╪î ┘à╪▒╪¬╪¿╪⌐: ╪º┘ä╪╖╪º╪¿┘é ╪½┘à ╪º┘ä┘å┘ê╪╣ ╪½┘à ╪º┘ä╪▒┘é┘à
+  /// كل الأماكن اللي بتنفع وجهة، مرتبة: الطابق ثم النوع ثم الرقم
   List<IndoorNode> get destinations {
     const order = ['entrance', 'room', 'lab', 'office', 'service'];
     final list = nodes.values.where((n) => n.isDestination).toList();
@@ -172,7 +172,7 @@ class IndoorMap {
     return list;
   }
 
-  /// ╪¿╪¡╪½ ╪¿╪º┘ä╪º╪│┘à ╪ú┘ê ╪º┘ä╪▒┘é┘à ╪ú┘ê ╪º╪│┘à ╪º┘ä╪╖╪º╪¿┘é
+  /// بحث بالاسم أو الرقم أو اسم الطابق
   List<IndoorNode> search(String query) {
     final q = normalizeArabic(query);
     if (q.isEmpty) return destinations;
@@ -183,9 +183,9 @@ class IndoorMap {
         .toList();
   }
 
-  /// ╪¿╪¬┘ä╪º┘é┘è ╪º┘ä╪╣┘é╪»╪⌐ ╪º┘ä┘à┘é╪º╪¿┘ä╪⌐ ┘ä╪º╪│┘à ┘é╪º╪╣╪⌐ ┘à┘å ╪¿╪º┘é┘è ╪º┘ä╪¬╪╖╪¿┘è┘é.
-  /// ╪ú┘ê┘ä ╪Ñ╪┤┘è ╪¬╪╖╪º╪¿┘é ┘â╪º┘à┘ä ╪¿╪º┘ä╪º╪│┘à╪î ╪¿╪╣╪»┘è┘å ┘å┘ü╪│ ╪º┘ä╪▒┘é┘à ┘ê┘å┘ü╪│ ╪º┘ä┘å┘ê╪╣
-  /// (┘à╪½┘ä╪º┘ï "it-smart 101" ΓåÉ "┘é╪º╪╣┘ç 101" ╪î "it-lab 01" ΓåÉ "┘à╪«╪¬╪¿╪▒ 1").
+  /// بتلاقي العقدة المقابلة لاسم قاعة من باقي التطبيق.
+  /// أول إشي تطابق كامل بالاسم، بعدين نفس الرقم ونفس النوع
+  /// (مثلاً "it-smart 101" ← "قاعه 101" ، "it-lab 01" ← "مختبر 1").
   IndoorNode? findByName(String name) {
     final q = normalizeArabic(name);
     for (final n in destinations) {
@@ -195,9 +195,9 @@ class IndoorMap {
     final number = numberIn(name);
     if (number == null) return null;
     final lower = name.toLowerCase();
-    final type = (lower.contains('lab') || name.contains('┘à╪«╪¬╪¿╪▒'))
+    final type = (lower.contains('lab') || name.contains('مختبر'))
         ? 'lab'
-        : (lower.contains('office') || name.contains('┘à┘â╪¬╪¿'))
+        : (lower.contains('office') || name.contains('مكتب'))
             ? 'office'
             : 'room';
 
@@ -207,7 +207,7 @@ class IndoorMap {
     return matches.length == 1 ? matches.first : null;
   }
 
-  /// ╪º┘ä┘à╪│╪º┘ü╪⌐ ╪º┘ä╪ú┘ü┘é┘è╪⌐ ╪¿╪º┘ä┘à╪¬╪▒ ╪¿┘è┘å ┘å┘é╪╖╪¬┘è┘å ╪╣┘ä┘ë ┘å┘ü╪│ ╪º┘ä╪╖╪º╪¿┘é
+  /// المسافة الأفقية بالمتر بين نقطتين على نفس الطابق
   double planarMeters(IndoorNode a, IndoorNode b) {
     final f = floor(a.floor);
     final dx = (a.x - b.x) * f.imageWidth * f.metersPerPixel;

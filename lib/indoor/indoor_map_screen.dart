@@ -10,12 +10,12 @@ const Color _routeBlue = Color(0xFF1A73E8);
 const Color _startGreen = Color(0xFF1E9E5A);
 const Color _goalRed = Color(0xFFE5484D);
 
-/// ┘à┘ä┘ü ╪«╪▒┘è╪╖╪⌐ ┘â┘ä┘è╪⌐ IT (┘ä╪º╪▓┘à ┘è┘â┘ê┘å ┘à╪╢╪º┘ü ╪¿┘Ç pubspec.yaml ╪¬╪¡╪¬ assets)
+/// ملف خريطة كلية IT (لازم يكون مضاف بـ pubspec.yaml تحت assets)
 const String kItMapAsset = 'assets/maps/it_college.json';
 
 Future<IndoorMap>? _itMapCache;
 
-/// ╪¿╪¬╪¡┘à┘æ┘ä ╪º┘ä╪«╪▒┘è╪╖╪⌐ ┘à╪▒╪⌐ ┘ê╪¡╪»╪⌐ ┘ê╪¿╪¬╪«╪▓┘å┘ç╪º
+/// بتحمّل الخريطة مرة وحدة وبتخزنها
 Future<IndoorMap> loadItMap() => _itMapCache ??=
     rootBundle.loadString(kItMapAsset).then(IndoorMap.fromJsonString);
 
@@ -57,15 +57,15 @@ IconData _iconForStep(StepKind k) {
   }
 }
 
-/// ╪┤╪º╪┤╪⌐ ╪º┘ä┘à┘ä╪º╪¡╪⌐ ╪»╪º╪«┘ä ┘â┘ä┘è╪⌐ IT
+/// شاشة الملاحة داخل كلية IT
 class IndoorMapScreen extends StatefulWidget {
-  /// ╪º╪│┘à ╪º┘ä┘ê╪¼┘ç╪⌐ ┘à┘å ╪¿╪º┘é┘è ╪º┘ä╪¬╪╖╪¿┘è┘é (┘à╪½┘ä╪º┘ï "it-smart 203")
+  /// اسم الوجهة من باقي التطبيق (مثلاً "it-smart 203")
   final String? destinationName;
 
-  /// ╪ú┘ê id ╪º┘ä╪╣┘é╪»╪⌐ ┘à╪¿╪º╪┤╪▒╪⌐ ┘à┘å ╪º┘ä┘Ç JSON (┘à╪½┘ä╪º┘ï "n3")
+  /// أو id العقدة مباشرة من الـ JSON (مثلاً "n3")
   final String? destinationId;
 
-  /// ┘å┘é╪╖╪⌐ ╪º┘ä╪¿╪»╪º┘è╪⌐╪¢ ╪Ñ╪░╪º null ╪¿┘å╪¿┘ä╪┤ ┘à┘å ╪ú┘ê┘ä ┘à╪»╪«┘ä
+  /// نقطة البداية؛ إذا null بنبلش من أول مدخل
   final String? startId;
 
   const IndoorMapScreen({
@@ -144,7 +144,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       _recompute();
 
       if (widget.destinationName != null && goal == null) {
-        _toast('"${widget.destinationName}" ┘à╪┤ ┘à┘ê╪¼┘ê╪»╪⌐ ╪╣┘ä┘ë ╪º┘ä╪«╪▒┘è╪╖╪⌐ ┘ä╪│╪º╪î ╪º╪«╪¬╪º╪▒ ╪º┘ä┘ê╪¼┘ç╪⌐ ┘è╪»┘ê┘è╪º┘ï');
+        _toast('"${widget.destinationName}" مش موجودة على الخريطة لسا، اختار الوجهة يدوياً');
       }
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -164,7 +164,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       _viewer.value = Matrix4.identity();
     });
     if (route == null) {
-      _toast('┘à╪º ┘ü┘è ╪╖╪▒┘è┘é ╪¿┘è┘å ╪º┘ä┘å┘é╪╖╪¬┘è┘å');
+      _toast('ما في طريق بين النقطتين');
     } else {
       _draw.forward(from: 0);
     }
@@ -188,7 +188,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
     });
   }
 
-  // ====================== ╪º╪«╪¬┘è╪º╪▒ ╪º┘ä┘å┘é╪º╪╖ ======================
+  // ====================== اختيار النقاط ======================
   Future<void> _pick({required bool isStart}) async {
     final map = _map;
     if (map == null) return;
@@ -203,7 +203,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         textDirection: TextDirection.rtl,
         child: _NodePickerSheet(
           map: map,
-          title: isStart ? '┘à┘å ┘ê┘è┘å ╪¿╪¬╪¿┘ä╪┤╪ƒ' : '┘ê┘è┘å ╪▒╪º┘è╪¡╪ƒ',
+          title: isStart ? 'من وين بتبلش؟' : 'وين رايح؟',
           titleColor: _title,
           subColor: _sub,
         ),
@@ -229,7 +229,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
     _recompute();
   }
 
-  /// ╪╢╪║╪╖╪⌐ ╪╣┘ä┘ë ╪º┘ä╪«╪▒┘è╪╖╪⌐: ╪Ñ╪░╪º ┘é╪▒┘è╪¿╪⌐ ┘à┘å ┘é╪º╪╣╪⌐ ╪¿┘å╪╣╪▒╪╢ ╪«┘è╪º╪▒╪º╪¬
+  /// ضغطة على الخريطة: إذا قريبة من قاعة بنعرض خيارات
   void _onMapTap(Offset local, Size size) {
     final map = _map;
     if (map == null) return;
@@ -243,7 +243,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         best = n;
       }
     }
-    // ╪º┘ä┘à╪│╪º┘ü╪⌐ ╪¿╪Ñ╪¡╪»╪º╪½┘è╪º╪¬ ╪º┘ä╪╡┘ê╪▒╪⌐ ┘é╪¿┘ä ╪º┘ä╪▓┘ê┘à╪¢ ┘å┘é╪│┘à┘ç╪º ╪╣┘ä┘ë ╪º┘ä╪▓┘ê┘à ╪╣╪┤╪º┘å ╪¬╪╢┘ä ┘à╪▒┘è╪¡╪⌐
+    // المسافة بإحداثيات الصورة قبل الزوم؛ نقسمها على الزوم عشان تضل مريحة
     final scale = _viewer.value.getMaxScaleOnAxis();
     if (best == null || bestD > 28 / scale) return;
     final node = best;
@@ -270,7 +270,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
               ),
               ListTile(
                 leading: const Icon(Icons.flag_rounded, color: _goalRed),
-                title: Text('╪▒┘ê╪¡ ┘ä┘ç┘ê┘å', style: TextStyle(color: _title)),
+                title: Text('روح لهون', style: TextStyle(color: _title)),
                 onTap: () {
                   Navigator.pop(ctx);
                   setState(() => _goal = node);
@@ -280,7 +280,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
               ListTile(
                 leading:
                     const Icon(Icons.trip_origin_rounded, color: _startGreen),
-                title: Text('╪ú┘å╪º ┘ç┘ê┘å (╪º╪¿╪»╪ú ┘à┘å ┘ç┘ê┘å)',
+                title: Text('أنا هون (ابدأ من هون)',
                     style: TextStyle(color: _title)),
                 onTap: () {
                   Navigator.pop(ctx);
@@ -296,7 +296,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
     );
   }
 
-  // ====================== ╪º┘ä╪¿┘å╪º╪í ======================
+  // ====================== البناء ======================
   @override
   Widget build(BuildContext context) {
     return Directionality(
@@ -306,7 +306,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         appBar: AppBar(
           backgroundColor: _cyberTeal,
           foregroundColor: _aquaFoam,
-          title: const Text('╪º┘ä┘à┘ä╪º╪¡╪⌐ ╪»╪º╪«┘ä ╪º┘ä┘â┘ä┘è╪⌐',
+          title: const Text('الملاحة داخل الكلية',
               style: TextStyle(fontWeight: FontWeight.w800)),
         ),
         body: _body(),
@@ -320,8 +320,8 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Text(
-            '┘à╪º ┘é╪»╪▒┘å╪º ┘å╪¡┘à┘æ┘ä ╪º┘ä╪«╪▒┘è╪╖╪⌐:\n$_error\n\n'
-            '╪¬╪ú┘â╪» ╪Ñ┘å┘ç $kItMapAsset ┘à╪╢╪º┘ü ╪¿┘Ç pubspec.yaml',
+            'ما قدرنا نحمّل الخريطة:\n$_error\n\n'
+            'تأكد إنه $kItMapAsset مضاف بـ pubspec.yaml',
             textAlign: TextAlign.center,
             style: TextStyle(color: _title),
           ),
@@ -358,7 +358,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
                   style: TextStyle(color: _sub, fontSize: 13)),
               Expanded(
                 child: Text(
-                  n?.name ?? '╪º╪«╪¬╪º╪▒ΓÇª',
+                  n?.name ?? 'اختار…',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: _title,
@@ -386,14 +386,14 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
           Expanded(
             child: Column(
               children: [
-                field('┘à┘å', _start, _startGreen, () => _pick(isStart: true)),
+                field('من', _start, _startGreen, () => _pick(isStart: true)),
                 Divider(height: 1, color: _border),
-                field('╪Ñ┘ä┘ë', _goal, _goalRed, () => _pick(isStart: false)),
+                field('إلى', _goal, _goalRed, () => _pick(isStart: false)),
               ],
             ),
           ),
           IconButton(
-            tooltip: '╪¿╪»┘æ┘ä',
+            tooltip: 'بدّل',
             onPressed: _swap,
             icon: Icon(Icons.swap_vert_rounded, color: _title),
           ),
@@ -501,7 +501,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Text(
-            '╪╡┘ê╪▒╪⌐ ╪º┘ä┘à╪«╪╖╪╖ ┘à╪┤ ┘à┘ê╪¼┘ê╪»╪⌐\n${floor.image ?? ''}',
+            'صورة المخطط مش موجودة\n${floor.image ?? ''}',
             textAlign: TextAlign.center,
             style: TextStyle(color: _sub, fontSize: 12),
           ),
@@ -511,7 +511,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
     if (floor.image == null) return placeholder;
     return Image.asset(
       floor.image!,
-      fit: BoxFit.fill, // AspectRatio ╪ú╪╡┘ä╪º┘ï ┘å┘ü╪│ ┘å╪│╪¿╪⌐ ╪º┘ä╪╡┘ê╪▒╪⌐
+      fit: BoxFit.fill, // AspectRatio أصلاً نفس نسبة الصورة
       errorBuilder: (_, __, ___) => placeholder,
     );
   }
@@ -543,7 +543,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
               const Icon(Icons.directions_walk_rounded, color: _routeBlue),
               const SizedBox(width: 6),
               Text(
-                '$minutes ╪»  ΓÇó  ${route.distance.round()} ┘à ╪¬┘é╪▒┘è╪¿╪º┘ï',
+                '$minutes د  •  ${route.distance.round()} م تقريباً',
                 style: TextStyle(
                   color: _title,
                   fontWeight: FontWeight.w800,
@@ -554,14 +554,14 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
               TextButton.icon(
                 onPressed: () => _showSteps(route),
                 icon: const Icon(Icons.list_rounded),
-                label: const Text('╪º┘ä╪«╪╖┘ê╪º╪¬'),
+                label: const Text('الخطوات'),
               ),
             ],
           ),
           if (floors.length > 1) ...[
             const SizedBox(height: 4),
             Text(
-              floors.map((f) => map.floor(f).name).join('  ΓåÉ  '),
+              floors.map((f) => map.floor(f).name).join('  ←  '),
               style: TextStyle(color: _sub, fontSize: 12.5),
             ),
           ],
@@ -578,7 +578,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
                 icon: Icon(nextFloor > _floor
                     ? Icons.north_rounded
                     : Icons.south_rounded),
-                label: Text('┘â┘à┘æ┘ä ╪╣┘ä┘ë ${map.floor(nextFloor).name}'),
+                label: Text('كمّل على ${map.floor(nextFloor).name}'),
               ),
             ),
           ],
@@ -627,7 +627,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
   }
 }
 
-// ====================== ╪º┘ä╪▒╪│┘à ┘ü┘ê┘é ╪º┘ä┘à╪«╪╖╪╖ ======================
+// ====================== الرسم فوق المخطط ======================
 class _IndoorPainter extends CustomPainter {
   final IndoorMap map;
   final int floor;
@@ -651,7 +651,7 @@ class _IndoorPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // ┘å┘é╪º╪╖ ╪º┘ä┘é╪º╪╣╪º╪¬ (╪╣╪┤╪º┘å ╪º┘ä┘à╪│╪¬╪«╪»┘à ┘è╪╣╪▒┘ü ┘ê┘è┘å ┘è╪╢╪║╪╖)
+    // نقط القاعات (عشان المستخدم يعرف وين يضغط)
     final dot = Paint()..color = dotColor.withAlpha(110);
     for (final n in map.nodesOn(floor)) {
       if (n.isDestination) canvas.drawCircle(_p(n, size), 4, dot);
@@ -661,7 +661,7 @@ class _IndoorPainter extends CustomPainter {
     if (r != null) {
       final segments = r.segmentsOn(floor);
 
-      // ╪º┘ä┘à╪│╪º╪▒╪î ╪¿┘è╪¬╪▒╪│┘à ╪¬╪»╪▒┘è╪¼┘è╪º┘ï ╪¡╪│╪¿ progress
+      // المسار، بيترسم تدريجياً حسب progress
       final path = Path();
       for (final seg in segments) {
         path.moveTo(_p(seg.first, size).dx, _p(seg.first, size).dy);
@@ -690,7 +690,7 @@ class _IndoorPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round,
       );
 
-      // ╪ú┘à╪º┘â┘å ╪¬╪║┘è┘è╪▒ ╪º┘ä╪╖╪º╪¿┘é ╪╣┘ä┘ë ┘ç╪º┘ä╪╖╪º╪¿┘é
+      // أماكن تغيير الطابق على هالطابق
       for (int i = 0; i + 1 < r.nodes.length; i++) {
         final a = r.nodes[i], b = r.nodes[i + 1];
         if (a.floor == b.floor) continue;
@@ -755,7 +755,7 @@ class _IndoorPainter extends CustomPainter {
       old.dotColor != dotColor;
 }
 
-// ====================== ┘é╪º╪ª┘à╪⌐ ╪º╪«╪¬┘è╪º╪▒ ┘à┘â╪º┘å ======================
+// ====================== قائمة اختيار مكان ======================
 class _NodePickerSheet extends StatefulWidget {
   final IndoorMap map;
   final String title;
@@ -799,7 +799,7 @@ class _NodePickerSheetState extends State<_NodePickerSheet> {
                 autofocus: true,
                 onChanged: (v) => setState(() => _q = v),
                 decoration: InputDecoration(
-                  hintText: '╪»┘ê┘æ╪▒: 203 ╪î ┘à╪«╪¬╪¿╪▒ 4 ╪î ┘à┘â╪¬╪¿ ╪î ┘à╪»╪«┘äΓÇª',
+                  hintText: 'دوّر: 203 ، مختبر 4 ، مكتب ، مدخل…',
                   prefixIcon: const Icon(Icons.search_rounded),
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16)),
@@ -809,7 +809,7 @@ class _NodePickerSheetState extends State<_NodePickerSheet> {
             Expanded(
               child: results.isEmpty
                   ? Center(
-                      child: Text('┘à╪º ┘ü┘è ┘å╪¬╪º╪ª╪¼',
+                      child: Text('ما في نتائج',
                           style: TextStyle(color: widget.subColor)))
                   : ListView.builder(
                       itemCount: results.length,
