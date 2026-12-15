@@ -19,6 +19,12 @@ const _sheetShape = RoundedRectangleBorder(
 /// ملف خريطة كلية IT (لازم يكون مضاف بـ pubspec.yaml تحت assets)
 const String kItMapAsset = 'assets/maps/it_college.json';
 
+/// ملف خريطة مجمع الكندي
+const String kKindiMapAsset = 'assets/maps/kindi.json';
+
+/// ملف خريطة كلية الهندسة
+const String kEngineeringMapAsset = 'assets/maps/engineering.json';
+
 /// id نقطة "موقعي" اللي بنضيفها مؤقتاً على الخريطة المخزنة
 const String _myLocationId = 'my_location';
 
@@ -45,11 +51,11 @@ IndoorNode? _findRoom(IndoorMap map, String name) {
   return hits.length == 1 ? hits.first : null; // لو أكثر من تطابق نخلي الطالب يختار
 }
 
-Future<IndoorMap>? _itMapCache;
+final Map<String, Future<IndoorMap>> _mapCache = {};
 
-/// بتحمّل الخريطة مرة وحدة وبتخزنها
-Future<IndoorMap> loadItMap() => _itMapCache ??=
-    rootBundle.loadString(kItMapAsset).then(IndoorMap.fromJsonString);
+/// بتحمّل خريطة كل مبنى مرة وحدة وبتخزنها
+Future<IndoorMap> loadIndoorMap(String asset) => _mapCache[asset] ??=
+    rootBundle.loadString(asset).then(IndoorMap.fromJsonString);
 
 /// أيقونة المكان: حسب الاسم أول (مكتبة / حمامات) وبعدين حسب النوع
 IconData iconForNode(IndoorNode n) {
@@ -77,15 +83,22 @@ IconData _iconForStep(StepKind k) => switch (k) {
       StepKind.arrive => Icons.flag_rounded,
     };
 
-/// شاشة الملاحة داخل كلية IT
+/// شاشة الملاحة داخل المبنى (كل مبنى حسب mapAsset)
 class IndoorMapScreen extends StatefulWidget {
   /// اسم القاعة من باقي التطبيق (جدول المحاضرات، الإشعارات، الخريطة الخارجية)
   final String? destinationName;
   final String? destinationId;
   final String? startId;
 
+  /// ملف خريطة المبنى
+  final String mapAsset;
+
   const IndoorMapScreen(
-      {super.key, this.destinationName, this.destinationId, this.startId});
+      {super.key,
+      this.destinationName,
+      this.destinationId,
+      this.startId,
+      this.mapAsset = kItMapAsset});
 
   @override
   State<IndoorMapScreen> createState() => _IndoorMapScreenState();
@@ -136,7 +149,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
 
   Future<void> _load() async {
     try {
-      final map = await loadItMap();
+      final map = await loadIndoorMap(widget.mapAsset);
       if (!mounted) return;
       map.nodes.remove(_myLocationId); // شيل أي موقع قديم
 
@@ -271,7 +284,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       );
 
   Future<void> _browse() async {
-    final place = await _choose('أماكن الكلية');
+    final place = await _choose('أماكن المبنى');
     if (place == null || !mounted) return;
     final name = displayName(_map!, place);
     final goThere = await _sheet<bool>(Builder(
@@ -422,8 +435,8 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         appBar: AppBar(
           backgroundColor: cyberTeal,
           foregroundColor: aquaFoam,
-          title: const Text('الملاحة داخل الكلية',
-              style: TextStyle(fontWeight: FontWeight.w800)),
+          title: Text('الملاحة داخل ${_map?.buildingName ?? 'المبنى'}',
+              style: const TextStyle(fontWeight: FontWeight.w800)),
         ),
         body: _body(),
       ),
@@ -444,7 +457,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
           padding: const EdgeInsets.all(24),
           child: Text(
             'ما قدرنا نحمّل الخريطة:\n$_error\n\n'
-            'تأكد إنه $kItMapAsset مضاف بـ pubspec.yaml',
+            'تأكد إنه ${widget.mapAsset} مضاف بـ pubspec.yaml',
             textAlign: TextAlign.center,
             style: TextStyle(color: _title),
           ),
@@ -473,7 +486,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       children: [
         _pickers(),
         Wrap(alignment: WrapAlignment.center, children: [
-          _link(Icons.category_rounded, 'تصفّح أماكن الكلية', _browse),
+          _link(Icons.category_rounded, 'تصفّح أماكن المبنى', _browse),
           _link(
               _hasMyLocation
                   ? Icons.location_off_rounded
@@ -502,7 +515,9 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
             ],
           ),
         ),
-        if (_route != null && _route!.floors.length > 1)
+        if (_route != null &&
+            _route!.floors.length > 1 &&
+            map.hasElevator) // في مباني ما فيها مصعد
           Wrap(spacing: 8, children: [
             for (final lift in [false, true])
               ChoiceChip(

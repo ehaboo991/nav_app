@@ -175,6 +175,10 @@ IndoorRoute? findRoute(
     if (id == goalId) break;
 
     final node = map.nodes[id]!;
+    // القاعة اللي إلها بابين مش ممر: ما بنمرّ من جواها لمكان ثاني
+    if (id != startId && node.isDestination && node.type != 'entrance') {
+      continue;
+    }
     for (final e in node.edges) {
       final next = map.nodes[e.to];
       if (next == null || closed.contains(next.id)) continue;

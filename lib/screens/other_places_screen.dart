@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart'; // حركة الظهور واحد ورا الثاني
+import '../indoor/indoor_map_screen.dart' show IndoorMapScreen, kKindiMapAsset;
 import 'favourite_screen.dart' show favoritesNotifier, toggleFavorite;
 import 'home_page_screens.dart' show cyberTeal, aquaFoam;
 
@@ -1453,6 +1454,40 @@ class _ComplexDetailsScreenState extends State<_ComplexDetailsScreen> {
                       ],
                     ),
                     const SizedBox(height: 18),
+
+                    // الملاحة الداخلية (بس الكندي إله مخطط داخلي)
+                    if (hall.nameAr == 'مجمع الكندي') ...[
+                      SizedBox(
+                        width: double.infinity,
+                        height: 58,
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: cyberTeal,
+                            foregroundColor: aquaFoam,
+                            elevation: 3,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(18),
+                            ),
+                          ),
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const IndoorMapScreen(
+                                  mapAsset: kKindiMapAsset),
+                            ),
+                          ),
+                          icon: const Icon(Icons.map_rounded, size: 24),
+                          label: const Text(
+                            'Indoor Navigation - الملاحة الداخلية',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                    ],
 
                     // أزرار الطوابق
                     _FloorButtons(
