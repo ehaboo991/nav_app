@@ -151,6 +151,9 @@ class IndoorMap {
     return IndoorMap._(b['name'] as String, floors, nodes, minCost);
   }
 
+  /// في مصعد بالمبنى؟
+  bool get hasElevator => nodes.values.any((n) => n.type == 'elevator');
+
   IndoorFloor floor(int level) => floors.firstWhere((f) => f.level == level);
 
   Iterable<IndoorNode> nodesOn(int level) =>
