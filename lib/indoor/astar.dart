@@ -151,6 +151,7 @@ IndoorRoute? findRoute(
   String startId,
   String goalId, {
   bool avoidStairs = false,
+  bool avoidElevator = false,
 }) {
   final start = map.nodes[startId];
   final goal = map.nodes[goalId];
@@ -181,6 +182,11 @@ IndoorRoute? findRoute(
           node.type == 'stairs' &&
           next.type == 'stairs' &&
           node.floor != next.floor) {
+        continue;
+      }
+      if (avoidElevator &&
+          node.type == 'elevator' &&
+          next.type == 'elevator') {
         continue;
       }
       final cost = g[id]! + e.distance;

@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'college_data.dart';
+import '../indoor/indoor_map_screen.dart'; // ✅ المسار الصحيح (مجلد indoor)
 import 'map_calibration.dart';
 import 'osrm_service.dart';
 import 'user_location.dart';
@@ -80,11 +81,19 @@ class CampusMapScreen extends StatefulWidget {
   /// اسم وجهة نفتح الخريطة وإحنا بدنا مسار إلها مباشرة (من شاشة ابدأ الملاحة)
   final String? initialDestination;
 
+  /// إذا مش null بنعرض زر "ادخل الكلية" وبنفتح المخطط الداخلي لهالقاعة
+  final String? indoorRoom;
+
+  /// 👈 جديد: إذا true بنبدأ الملاحة مباشرة أول ما يجهز المسار (زر "وصلني")
+  final bool autoStart;
+
   const CampusMapScreen({
     super.key,
     this.embedded = false,
     this.pickMode = false,
     this.initialDestination,
+    this.indoorRoom,
+    this.autoStart = false,
   });
 
   @override
@@ -315,7 +324,8 @@ class _CampusMapScreenState extends State<CampusMapScreen> {
     }
     if (_effectiveStart == null) await _determinePosition();
     if (!mounted) return;
-    _routeToBuilding(b);
+    // 👈 جديد: autoStart بيبدأ الملاحة مباشرة (زر "وصلني")
+    _routeToBuilding(b, startNav: widget.autoStart);
   }
 
   /// زر الاتجاهات الأخضر: يفتح شاشة الاتجاهات
@@ -528,14 +538,33 @@ class _CampusMapScreenState extends State<CampusMapScreen> {
 
     final dest = _routeDest;
     if (dest != null && _dist(p, dest) < 25) {
-      _toast('وصلت إلى $_routeTo 🎉');
-      _closeAll();
+      // إذا في قاعة داخل الكلية بنكمّل على المخطط الداخلي
+      if (widget.indoorRoom != null) {
+        _toast('وصلت للكلية، بنكمّل جوا 🏫');
+        _closeAll();
+        _openIndoor();
+      } else {
+        _toast('وصلت إلى $_routeTo 🎉');
+        _closeAll();
+      }
     }
   }
 
   void _stopNavigation() {
     if (_navigating && mounted) setState(() => _navigating = false);
     _navigating = false;
+  }
+
+  /// فتح المخطط الداخلي لكلية IT على القاعة المطلوبة
+  void _openIndoor() {
+    final room = widget.indoorRoom;
+    if (room == null) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => IndoorMapScreen(destinationName: room),
+      ),
+    );
   }
 
   /// إغلاق كل شي والرجوع للخريطة العادية
@@ -1187,6 +1216,21 @@ class _CampusMapScreenState extends State<CampusMapScreen> {
                         icon: const Icon(Icons.stop_rounded, size: 20),
                         label: const Text('إنهاء'),
                         onPressed: _closeAll,
+                      ),
+                    // زر دخول المخطط الداخلي
+                    if (widget.indoorRoom != null)
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: _brand,
+                          side: const BorderSide(color: _brand, width: 1.4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 18, vertical: 12),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(24)),
+                        ),
+                        icon: const Icon(Icons.meeting_room_rounded, size: 20),
+                        label: const Text('ادخل الكلية'),
+                        onPressed: _openIndoor,
                       ),
                     if (!_navigating)
                       ActionChip(

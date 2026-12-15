@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'home_page_screens.dart' show cyberTeal, aquaFoam;
 
 /// ألوان الشاشات الجديدة (الجدول، القاعات الفاضية، كرت المحاضرة).

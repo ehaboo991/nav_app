@@ -186,6 +186,7 @@ class IndoorMap {
   /// بتلاقي العقدة المقابلة لاسم قاعة من باقي التطبيق.
   /// أول إشي تطابق كامل بالاسم، بعدين نفس الرقم ونفس النوع
   /// (مثلاً "it-smart 101" ← "قاعه 101" ، "it-lab 01" ← "مختبر 1").
+  /// 👈 جديد: إذا الطالب ما ذكر النوع ("it-smart 108") بنجرب القاعات والمختبرات.
   IndoorNode? findByName(String name) {
     final q = normalizeArabic(name);
     for (final n in destinations) {
@@ -195,15 +196,26 @@ class IndoorMap {
     final number = numberIn(name);
     if (number == null) return null;
     final lower = name.toLowerCase();
-    final type = (lower.contains('lab') || name.contains('مختبر'))
+    final explicitLab = lower.contains('lab') || name.contains('مختبر');
+    final explicitOffice = lower.contains('office') || name.contains('مكتب');
+    final type = explicitLab
         ? 'lab'
-        : (lower.contains('office') || name.contains('مكتب'))
+        : explicitOffice
             ? 'office'
             : 'room';
 
-    final matches = destinations
+    var matches = destinations
         .where((n) => n.type == type && numberIn(n.name) == number)
         .toList();
+
+    // "it-smart 108" ← مختبر 108 (لما الطالب ما ذكر النوع)
+    if (matches.isEmpty && !explicitLab && !explicitOffice) {
+      matches = destinations
+          .where((n) =>
+              (n.type == 'room' || n.type == 'lab') &&
+              numberIn(n.name) == number)
+          .toList();
+    }
     return matches.length == 1 ? matches.first : null;
   }
 

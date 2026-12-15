@@ -3,7 +3,7 @@ import '../app_colors.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/brand_title.dart';
 import '../widgets/main_button.dart';
-import '../widgets/motion.dart'; // ← جديد
+import '../widgets/motion.dart';
 import '../widgets/waves_painter.dart';
 import 'login_screen.dart';
 
@@ -50,21 +50,20 @@ class WelcomeScreen extends StatelessWidget {
                 child: CustomPaint(painter: WavesPainter()),
               ),
             ),
-
             SafeArea(
               child: SingleChildScrollView(
                 child: Column(
                   children: [
                     const SizedBox(height: 16),
 
-                    // اللوجو (Hero بدون لف) + العنوان ينزل بجانبه
+                    // اللوجو + العنوان ينزل بجانبه
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Hero(
+                        Hero(
                           tag: logoHeroTag,
-                          flightShuttleBuilder: logoShuttle,
-                          child: AppLogo(size: 64),
+                          child: Image.asset('image/app_logo.png',
+                              width: 64, height: 64),
                         ),
                         const SizedBox(width: 8),
                         FadeSlideIn(
@@ -75,7 +74,7 @@ class WelcomeScreen extends StatelessWidget {
                             children: [
                               const BrandTitle(fontSize: 32),
                               Text(
-                                'University Indoor Navigation System',
+                                'University Navigation System',
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: AppColors.cyberTeal

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../app_colors.dart';
 import '../widgets/app_logo.dart';
-import '../widgets/tappable_logo.dart';
 import 'home_page_screens.dart';
 import 'user_session_screen.dart'; // جلسة المستخدم (بتغذّي شاشة حسابي)
 
@@ -17,11 +16,8 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen>
     with SingleTickerProviderStateMixin {
-  /// طول الرقم الجامعي وكلمة المرور
   static const int _idLength = 12;
   static const int _passLength = 6;
-
-  /// عمق انحناء حافة الهيدر السفلية
   static const double _curveDepth = 44;
 
   final _formKey = GlobalKey<FormState>();
@@ -33,27 +29,19 @@ class _LoginScreenState extends State<LoginScreen>
   bool _hidePass = true;
   bool _loading = false;
 
-  // ───────── الأنيميشن (نفس تسلسل الفيديو) ─────────
   late final AnimationController _ctrl;
-  late final Animation<double> _reveal; // الهيدر ينزل ويكبر
-  late final Animation<double> _titleAnim; // العنوان
-  late final Animation<double> _fieldsAnim; // الحقول
-  late final Animation<double> _buttonAnim; // زر الدخول
-  late final Animation<double> _bottomAnim; // "أو" + الزر السفلي
+  late final Animation<double> _reveal;
+  late final Animation<double> _titleAnim;
+  late final Animation<double> _fieldsAnim;
+  late final Animation<double> _buttonAnim;
+  late final Animation<double> _bottomAnim;
 
   bool get _isDark => Theme.of(context).brightness == Brightness.dark;
-
-  // ───────── الألوان ─────────
-  // داكن: الصفحة Cyber Teal والهيدر Aqua Foam (مثل الفيديو)
-  // فاتح: بنعكسهم عشان يضل التباين واضح
-  Color get _pageColor =>
-      _isDark ? AppColors.cyberTeal : AppColors.aquaFoam;
+  Color get _pageColor => _isDark ? AppColors.cyberTeal : AppColors.aquaFoam;
   Color get _onPage => _isDark ? AppColors.aquaFoam : AppColors.cyberTeal;
-  Color get _headerColor =>
-      _isDark ? AppColors.aquaFoam : AppColors.cyberTeal;
+  Color get _headerColor => _isDark ? AppColors.aquaFoam : AppColors.cyberTeal;
   Color get _onHeader => _isDark ? AppColors.cyberTeal : AppColors.aquaFoam;
 
-  /// بتخفي كيبورد النظام لو طلع لأي سبب
   void _hideSystemKeyboard() {
     SystemChannels.textInput.invokeMethod<void>('TextInput.hide');
   }
@@ -61,25 +49,22 @@ class _LoginScreenState extends State<LoginScreen>
   @override
   void initState() {
     super.initState();
-
-    _idFocus.addListener(() {
-      if (_idFocus.hasFocus) _hideSystemKeyboard();
-    });
-    _passFocus.addListener(() {
-      if (_passFocus.hasFocus) _hideSystemKeyboard();
-    });
+    for (final node in [_idFocus, _passFocus]) {
+      node.addListener(() {
+        if (node.hasFocus) _hideSystemKeyboard();
+      });
+    }
 
     _ctrl = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2200),
     );
 
-    CurvedAnimation interval(double begin, double end, Curve curve) {
-      return CurvedAnimation(
-        parent: _ctrl,
-        curve: Interval(begin, end, curve: curve),
-      );
-    }
+    CurvedAnimation interval(double begin, double end, Curve curve) =>
+        CurvedAnimation(
+          parent: _ctrl,
+          curve: Interval(begin, end, curve: curve),
+        );
 
     _reveal = interval(0.00, 0.50, Curves.easeOutCubic);
     _titleAnim = interval(0.30, 0.55, Curves.easeOut);
@@ -100,12 +85,9 @@ class _LoginScreenState extends State<LoginScreen>
     super.dispose();
   }
 
-  /// بتجيب بيانات الطالب بعد تسجيل الدخول.
-  /// ⚠️ حالياً بترجّع بيانات مؤقتة: الرقم الجامعي من اللي انكتب بالحقل.
-  /// TODO: بدّلها بطلب حقيقي (API / Firebase / قاعدة بيانات الجامعة)
-  /// وارجع منها الاسم والكلية والتخصص الفعليين.
+  /// ⚠️ بيانات مؤقتة. TODO: بدّلها بطلب حقيقي من قاعدة بيانات الجامعة
   Future<UserProfile> _fetchProfile(String studentId, String password) async {
-    await Future.delayed(const Duration(seconds: 1)); // محاكاة التحميل
+    await Future.delayed(const Duration(seconds: 1));
     return UserProfile(
       name: 'طالب مؤتة',
       studentId: studentId,
@@ -114,36 +96,21 @@ class _LoginScreenState extends State<LoginScreen>
     );
   }
 
-  // Login and navigate to Home Page
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
-
     FocusScope.of(context).unfocus();
-
     setState(() => _loading = true);
 
     try {
-      final profile = await _fetchProfile(
-        _idCtrl.text.trim(),
-        _passCtrl.text,
-      );
-
+      final profile =
+          await _fetchProfile(_idCtrl.text.trim(), _passCtrl.text);
       if (!mounted) return;
-
-      // بنحفظ المستخدم بالجلسة: شاشة حسابي بتتحدّث تلقائياً
       signIn(profile);
-
       setState(() => _loading = false);
-
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (context) => const HomePageScreen(),
-        ),
-      );
+      _openHome();
     } catch (_) {
       if (!mounted) return;
       setState(() => _loading = false);
-
       showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -161,16 +128,12 @@ class _LoginScreenState extends State<LoginScreen>
     }
   }
 
-  /// دخول كزائر (الزر السفلي، مثل زر Sign up بالفيديو)
-  void _continueAsGuest() {
+  void _openHome() {
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (context) => const HomePageScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const HomePageScreen()),
     );
   }
 
-  // ───────── البناء ─────────
   @override
   Widget build(BuildContext context) {
     final topPad = MediaQuery.of(context).padding.top;
@@ -179,83 +142,63 @@ class _LoginScreenState extends State<LoginScreen>
       backgroundColor: _pageColor,
       resizeToAvoidBottomInset: true,
       body: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
-              child: IntrinsicHeight(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _buildHeader(topPad),
-                    Expanded(child: _buildBottom()),
-                  ],
-                ),
+        builder: (context, constraints) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: IntrinsicHeight(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _buildHeader(topPad),
+                  Expanded(child: _buildBottom()),
+                ],
               ),
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }
 
-  /// الهيدر الملوّن بحافة منحنية، بينزل ويكبر مثل الفيديو
   Widget _buildHeader(double topPad) {
     return AnimatedBuilder(
       animation: _reveal,
-      builder: (context, child) {
-        return ClipPath(
-          clipper: _CurvedHeaderClipper(
-            progress: _reveal.value,
-            startHeight: topPad + 70,
-            curveDepth: _curveDepth,
-          ),
-          child: child,
-        );
-      },
+      builder: (context, child) => ClipPath(
+        clipper: _CurvedHeaderClipper(
+          progress: _reveal.value,
+          startHeight: topPad + 70,
+          curveDepth: _curveDepth,
+        ),
+        child: child,
+      ),
       child: Container(
         color: _headerColor,
         child: Stack(
           children: [
             Padding(
               padding: EdgeInsets.fromLTRB(
-                24,
-                topPad + 20,
-                24,
-                _curveDepth + 28,
-              ),
+                  24, topPad + 20, 24, _curveDepth + 28),
               child: Form(
                 key: _formKey,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // الشعار (Hero) - بنحطه بدائرة بلون خلفيته القديمة
-                    // عشان يضل واضح فوق الهيدر
+                    // اللوجو
                     Center(
                       child: _stagger(
                         _titleAnim,
                         Hero(
                           tag: logoHeroTag,
-                          flightShuttleBuilder: logoShuttle,
-                          child: Container(
+                          child: Image.asset(
+                            'image/app_logo.png',
                             width: 104,
                             height: 104,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: _isDark
-                                  ? const Color(0xFF01181E)
-                                  : const Color.fromARGB(255, 183, 241, 223),
-                            ),
-                            child: TappableLogo(size: 80, onTap: () {}),
                           ),
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 18),
-
                     _stagger(
                       _titleAnim,
                       Column(
@@ -283,10 +226,7 @@ class _LoginScreenState extends State<LoginScreen>
                         ],
                       ),
                     ),
-
                     const SizedBox(height: 26),
-
-                    // الرقم الجامعي: 12 رقم فقط
                     _stagger(
                       _fieldsAnim,
                       _field(
@@ -294,12 +234,9 @@ class _LoginScreenState extends State<LoginScreen>
                         focusNode: _idFocus,
                         label: 'الرقم الجامعي / Student ID',
                         icon: Icons.badge_outlined,
+                        length: _idLength,
                         action: TextInputAction.next,
                         onSubmitted: (_) => _passFocus.requestFocus(),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(_idLength),
-                        ],
                         validator: (value) {
                           final v = value?.trim() ?? '';
                           if (v.isEmpty) return 'أدخل الرقم الجامعي';
@@ -310,10 +247,7 @@ class _LoginScreenState extends State<LoginScreen>
                         },
                       ),
                     ),
-
                     const SizedBox(height: 14),
-
-                    // كلمة المرور: 6 أرقام فقط
                     _stagger(
                       _fieldsAnim,
                       _field(
@@ -321,13 +255,10 @@ class _LoginScreenState extends State<LoginScreen>
                         focusNode: _passFocus,
                         label: 'كلمة المرور / Password',
                         icon: Icons.lock_outline,
+                        length: _passLength,
                         obscure: _hidePass,
                         action: TextInputAction.done,
                         onSubmitted: (_) => _loading ? null : _submit(),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(_passLength),
-                        ],
                         suffix: IconButton(
                           icon: Icon(
                             _hidePass
@@ -336,9 +267,8 @@ class _LoginScreenState extends State<LoginScreen>
                             color: _onHeader.withValues(alpha: 0.6),
                             size: 20,
                           ),
-                          onPressed: () {
-                            setState(() => _hidePass = !_hidePass);
-                          },
+                          onPressed: () =>
+                              setState(() => _hidePass = !_hidePass),
                         ),
                         validator: (value) {
                           final v = value ?? '';
@@ -350,47 +280,26 @@ class _LoginScreenState extends State<LoginScreen>
                         },
                       ),
                     ),
-
                     const SizedBox(height: 22),
-
-                    // زر تسجيل الدخول
                     _stagger(
                       _buttonAnim,
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          SizedBox(
-                            height: 52,
-                            child: ElevatedButton(
-                              onPressed: _loading ? null : _submit,
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: _onHeader,
-                                foregroundColor: _headerColor,
-                                disabledBackgroundColor:
-                                    _onHeader.withValues(alpha: 0.5),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(30),
-                                ),
-                                elevation: 0,
-                              ),
-                              child: _loading
-                                  ? SizedBox(
-                                      width: 22,
-                                      height: 22,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2.5,
-                                        color: _headerColor,
-                                      ),
-                                    )
-                                  : const Text(
-                                      'تسجيل الدخول  |  LOGIN',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 1,
-                                      ),
+                          _pill(
+                            onPressed: _loading ? null : _submit,
+                            background: _onHeader,
+                            foreground: _headerColor,
+                            child: _loading
+                                ? SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2.5,
+                                      color: _headerColor,
                                     ),
-                            ),
+                                  )
+                                : _pillText('تسجيل الدخول  |  LOGIN', 14),
                           ),
                           const SizedBox(height: 6),
                           Align(
@@ -401,8 +310,7 @@ class _LoginScreenState extends State<LoginScreen>
                               style: TextButton.styleFrom(
                                 foregroundColor:
                                     _onHeader.withValues(alpha: 0.75),
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 4, vertical: 4),
+                                padding: const EdgeInsets.all(4),
                               ),
                               child: const Text(
                                 'نسيت كلمة المرور؟  |  Forgot password?',
@@ -417,17 +325,12 @@ class _LoginScreenState extends State<LoginScreen>
                 ),
               ),
             ),
-
-            // زر الرجوع
             Positioned(
               top: topPad + 4,
               left: 4,
               child: IconButton(
-                icon: Icon(
-                  Icons.arrow_back_ios_new,
-                  color: _onHeader,
-                  size: 20,
-                ),
+                icon: Icon(Icons.arrow_back_ios_new,
+                    color: _onHeader, size: 20),
                 onPressed: () => Navigator.of(context).maybePop(),
               ),
             ),
@@ -437,7 +340,6 @@ class _LoginScreenState extends State<LoginScreen>
     );
   }
 
-  /// الجزء السفلي: "أو" + الزر الثاني (مثل Sign up بالفيديو)
   Widget _buildBottom() {
     return SafeArea(
       top: false,
@@ -461,27 +363,11 @@ class _LoginScreenState extends State<LoginScreen>
                   ),
                 ),
                 const SizedBox(height: 16),
-                SizedBox(
-                  height: 52,
-                  child: ElevatedButton(
-                    onPressed: _loading ? null : _continueAsGuest,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: _onPage,
-                      foregroundColor: _pageColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      elevation: 0,
-                    ),
-                    child: const Text(
-                      'المتابعة كزائر  |  CONTINUE AS GUEST',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                  ),
+                _pill(
+                  onPressed: _loading ? null : _openHome,
+                  background: _onPage,
+                  foreground: _pageColor,
+                  child: _pillText('المتابعة كزائر  |  CONTINUE AS GUEST', 13),
                 ),
               ],
             ),
@@ -491,15 +377,45 @@ class _LoginScreenState extends State<LoginScreen>
     );
   }
 
-  /// ظهور تدريجي + حركة خفيفة لفوق
-  Widget _stagger(Animation<double> anim, Widget child, {double dy = 0.15}) {
+  Widget _pill({
+    required VoidCallback? onPressed,
+    required Color background,
+    required Color foreground,
+    required Widget child,
+  }) {
+    return SizedBox(
+      height: 52,
+      child: ElevatedButton(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: background,
+          foregroundColor: foreground,
+          disabledBackgroundColor: background.withValues(alpha: 0.5),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          elevation: 0,
+        ),
+        child: child,
+      ),
+    );
+  }
+
+  Widget _pillText(String text, double size) => Text(
+        text,
+        style: TextStyle(
+          fontSize: size,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1,
+        ),
+      );
+
+  Widget _stagger(Animation<double> anim, Widget child) {
     return FadeTransition(
       opacity: anim,
       child: SlideTransition(
-        position: Tween<Offset>(
-          begin: Offset(0, dy),
-          end: Offset.zero,
-        ).animate(anim),
+        position: Tween<Offset>(begin: const Offset(0, 0.15), end: Offset.zero)
+            .animate(anim),
         child: child,
       ),
     );
@@ -510,56 +426,47 @@ class _LoginScreenState extends State<LoginScreen>
     required FocusNode focusNode,
     required String label,
     required IconData icon,
+    required int length,
     bool obscure = false,
     Widget? suffix,
     TextInputAction? action,
     ValueChanged<String>? onSubmitted,
-    List<TextInputFormatter>? inputFormatters,
     String? Function(String?)? validator,
   }) {
-    OutlineInputBorder border(Color color, {double width = 1.0}) {
-      return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: color, width: width),
-      );
-    }
+    OutlineInputBorder border(Color color, {double width = 1.0}) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: color, width: width),
+        );
 
-    // حقول مسطّحة بلون أغمق/أفتح شوي من الهيدر (مثل الفيديو)
-    final fill = Color.alphaBlend(
-      _onHeader.withValues(alpha: 0.10),
-      _headerColor,
-    );
+    final faded = _onHeader.withValues(alpha: 0.6);
 
     return TextFormField(
       controller: controller,
       focusNode: focusNode,
       obscureText: obscure,
-      // none = ما بيطلع كيبورد على الشاشة، والكتابة مباشرة بالحقل
       keyboardType: TextInputType.none,
       textInputAction: action,
       onFieldSubmitted: onSubmitted,
       onTap: _hideSystemKeyboard,
       enableSuggestions: false,
       autocorrect: false,
-      inputFormatters: inputFormatters,
+      inputFormatters: [
+        FilteringTextInputFormatter.digitsOnly,
+        LengthLimitingTextInputFormatter(length),
+      ],
       validator: validator,
       style: TextStyle(color: _onHeader),
       cursorColor: _onHeader,
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(
-          color: _onHeader.withValues(alpha: 0.6),
-          fontSize: 13,
-        ),
+        labelStyle: TextStyle(color: faded, fontSize: 13),
         floatingLabelStyle: TextStyle(color: _onHeader),
-        prefixIcon: Icon(
-          icon,
-          color: _onHeader.withValues(alpha: 0.6),
-          size: 20,
-        ),
+        prefixIcon: Icon(icon, color: faded, size: 20),
         suffixIcon: suffix,
         filled: true,
-        fillColor: fill,
+        fillColor: Color.alphaBlend(
+            _onHeader.withValues(alpha: 0.10), _headerColor),
         enabledBorder: border(Colors.transparent),
         focusedBorder: border(_onHeader, width: 1.5),
         errorBorder: border(Colors.redAccent),
@@ -570,7 +477,7 @@ class _LoginScreenState extends State<LoginScreen>
   }
 }
 
-/// قصّ الهيدر بحافة سفلية منحنية (شكل ابتسامة) وبتنزل مع الأنيميشن
+/// قصّ الهيدر بحافة سفلية منحنية وبتنزل مع الأنيميشن
 class _CurvedHeaderClipper extends CustomClipper<Path> {
   _CurvedHeaderClipper({
     required this.progress,

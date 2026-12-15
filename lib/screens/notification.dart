@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'app_navigator.dart'; // 👈 جديد
 import 'schedule_data.dart';
 
 class NotificationService {
@@ -16,6 +17,16 @@ class NotificationService {
 
   /// مفتاح تشغيل/إيقاف التنبيهات (بتسمع عليه شاشة حسابي)
   static final ValueNotifier<bool> enabledNotifier = ValueNotifier<bool>(true);
+
+  /// 👈 جديد: id المحاضرة إذا التطبيق انفتح من إشعار وهو مسكّر
+  static String? _launchPayload;
+
+  /// بيرجع id المحاضرة مرة وحدة بس ثم بيمسحه
+  static String? takeLaunchPayload() {
+    final p = _launchPayload;
+    _launchPayload = null;
+    return p;
+  }
 
   /// بيشغّل/بيطفي التنبيهات وبيحفظ الاختيار
   static Future<void> setEnabled(bool value) async {
@@ -64,7 +75,18 @@ class NotificationService {
           android: AndroidInitializationSettings('@mipmap/ic_launcher'),
           iOS: DarwinInitializationSettings(),
         ),
+        // 👈 جديد: لما الطالب يكبس على الإشعار والتطبيق شغّال
+        onDidReceiveNotificationResponse: (r) {
+          final id = r.payload;
+          if (id != null) openLectureById(id);
+        },
       );
+
+      // 👈 جديد: إذا التطبيق انفتح من إشعار وهو مسكّر
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp ?? false) {
+        _launchPayload = launch!.notificationResponse?.payload;
+      }
 
       final android = _plugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
@@ -122,7 +144,7 @@ class NotificationService {
           final prev = i > 0 ? day[i - 1] : null;
           final place = l.place;
 
-          // 👈 جديد: إذا الطالب طفّى تنبيهات هالمحاضرة منتخطاها
+          // إذا الطالب طفّى تنبيهات هالمحاضرة منتخطاها
           // (بنضل نحسب وقت المشي من المحاضرة السابقة حتى لو هي مطفية)
           if (!l.notify) continue;
 
@@ -147,6 +169,7 @@ class NotificationService {
               body: '${l.course} بعد $left دقيقة • '
                   'المشي حوالي $walk د • $place',
               when: _next(l.weekday, leaveAt),
+              payload: l.id, // 👈 جديد
             );
           }
 
@@ -156,6 +179,7 @@ class NotificationService {
             title: 'المحاضرة بلشت 📚',
             body: '${l.course} • $place',
             when: _next(l.weekday, l.startMin),
+            payload: l.id, // 👈 جديد
           );
         }
       }
@@ -169,6 +193,7 @@ class NotificationService {
     required String title,
     required String body,
     required tz.TZDateTime when,
+    required String payload, // 👈 جديد
   }) {
     return _plugin.zonedSchedule(
       id,
@@ -176,6 +201,7 @@ class NotificationService {
       body,
       when,
       _details,
+      payload: payload,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       // بيتكرر كل أسبوع بنفس اليوم والوقت
       matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,

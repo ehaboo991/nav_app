@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'app_navigator.dart'; // 👈 جديد
 import 'app_pallete.dart';
 import 'home_page_screens.dart' show cyberTeal, aquaFoam;
-import 'map_viewer_screen.dart';
 import 'schedule_data.dart';
 import 'user_location.dart';
 
@@ -45,17 +45,8 @@ class _NextLectureCardState extends State<NextLectureCard> {
     super.dispose();
   }
 
-  void _navigate(Lecture l) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => MapViewerScreen(
-          destination: l.buildingName,
-          buildingNumber: l.building,
-        ),
-      ),
-    );
-  }
+  // 👈 جديد: نفس الدالة بتستعملها الإشعارات
+  void _navigate(Lecture l) => navigateToLecture(l);
 
   _Status _status(NextLecture n, DateTime now, Offset? loc) {
     final l = n.lecture;

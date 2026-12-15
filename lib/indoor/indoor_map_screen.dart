@@ -1,17 +1,49 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../screens/app_pallete.dart';
 import 'astar.dart';
+import '../screens/home_page_screens.dart' show cyberTeal, aquaFoam;
+import 'indoor_extras.dart';
 import 'indoor_models.dart';
+import 'turn_by_turn.dart';
 
-const Color _cyberTeal = Color(0xFF03303B);
-const Color _aquaFoam = Color(0xFF96FCDF);
 const Color _routeBlue = Color(0xFF1A73E8);
 const Color _startGreen = Color(0xFF1E9E5A);
 const Color _goalRed = Color(0xFFE5484D);
 
+const _sheetShape = RoundedRectangleBorder(
+  borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+);
+
 /// ملف خريطة كلية IT (لازم يكون مضاف بـ pubspec.yaml تحت assets)
 const String kItMapAsset = 'assets/maps/it_college.json';
+
+/// id نقطة "موقعي" اللي بنضيفها مؤقتاً على الخريطة المخزنة
+const String _myLocationId = 'my_location';
+
+/// هل هالقاعة من كلية IT؟ ("it-smart 103" ، "it-lab 01").
+/// لازم نفحصها قبل ما نفتح المخطط الداخلي، لأنه "203c" (طب الأسنان) رقمها
+/// بيطابق قاعة 203 بالـ IT وبتطلع وجهة غلط.
+bool isItCollegeRoom(String place) =>
+    RegExp(r'^\s*it[\s\-_]', caseSensitive: false).hasMatch(place) ||
+    place.contains('تكنولوجيا المعلومات');
+
+/// "it-smart 108" / "IT 108" / "108" → "108"
+String? _roomNumber(String s) =>
+    RegExp(r'\d+[a-zA-Z]?').firstMatch(s)?.group(0)?.toLowerCase();
+
+/// بيدوّر بالاسم أول، وإذا ما لقى بيدوّر برقم القاعة (عشان المختبرات 108 و208)
+IndoorNode? _findRoom(IndoorMap map, String name) {
+  final exact = map.findByName(name);
+  if (exact != null) return exact;
+  final num = _roomNumber(name);
+  if (num == null) return null;
+  final hits = map.destinations
+      .where((n) => _roomNumber(n.name) == num || _roomNumber(n.id) == num)
+      .toList();
+  return hits.length == 1 ? hits.first : null; // لو أكثر من تطابق نخلي الطالب يختار
+}
 
 Future<IndoorMap>? _itMapCache;
 
@@ -19,61 +51,41 @@ Future<IndoorMap>? _itMapCache;
 Future<IndoorMap> loadItMap() => _itMapCache ??=
     rootBundle.loadString(kItMapAsset).then(IndoorMap.fromJsonString);
 
+/// أيقونة المكان: حسب الاسم أول (مكتبة / حمامات) وبعدين حسب النوع
 IconData iconForNode(IndoorNode n) {
-  switch (n.type) {
-    case 'room':
-      return Icons.meeting_room_rounded;
-    case 'lab':
-      return Icons.computer_rounded;
-    case 'office':
-      return Icons.badge_rounded;
-    case 'entrance':
-      return Icons.door_front_door_rounded;
-    case 'stairs':
-      return Icons.stairs_rounded;
-    case 'elevator':
-      return Icons.elevator_rounded;
-    default:
-      return Icons.place_rounded;
-  }
+  if (n.name.contains('المكتبة')) return Icons.local_library_rounded;
+  if (n.name.contains('حمامات')) return Icons.wc_rounded;
+  return const {
+        'room': Icons.meeting_room_rounded,
+        'lab': Icons.computer_rounded,
+        'office': Icons.badge_rounded,
+        'entrance': Icons.door_front_door_rounded,
+        'service': Icons.wc_rounded,
+        'stairs': Icons.stairs_rounded,
+        'elevator': Icons.elevator_rounded,
+      }[n.type] ??
+      Icons.place_rounded;
 }
 
-IconData _iconForStep(StepKind k) {
-  switch (k) {
-    case StepKind.start:
-      return Icons.trip_origin_rounded;
-    case StepKind.walk:
-      return Icons.directions_walk_rounded;
-    case StepKind.turnLeft:
-      return Icons.turn_left_rounded;
-    case StepKind.turnRight:
-      return Icons.turn_right_rounded;
-    case StepKind.up:
-      return Icons.north_rounded;
-    case StepKind.down:
-      return Icons.south_rounded;
-    case StepKind.arrive:
-      return Icons.flag_rounded;
-  }
-}
+IconData _iconForStep(StepKind k) => switch (k) {
+      StepKind.start => Icons.trip_origin_rounded,
+      StepKind.walk => Icons.directions_walk_rounded,
+      StepKind.turnLeft => Icons.turn_left_rounded,
+      StepKind.turnRight => Icons.turn_right_rounded,
+      StepKind.up => Icons.north_rounded,
+      StepKind.down => Icons.south_rounded,
+      StepKind.arrive => Icons.flag_rounded,
+    };
 
 /// شاشة الملاحة داخل كلية IT
 class IndoorMapScreen extends StatefulWidget {
-  /// اسم الوجهة من باقي التطبيق (مثلاً "it-smart 203")
+  /// اسم القاعة من باقي التطبيق (جدول المحاضرات، الإشعارات، الخريطة الخارجية)
   final String? destinationName;
-
-  /// أو id العقدة مباشرة من الـ JSON (مثلاً "n3")
   final String? destinationId;
-
-  /// نقطة البداية؛ إذا null بنبلش من أول مدخل
   final String? startId;
 
-  const IndoorMapScreen({
-    super.key,
-    this.destinationName,
-    this.destinationId,
-    this.startId,
-  });
+  const IndoorMapScreen(
+      {super.key, this.destinationName, this.destinationId, this.startId});
 
   @override
   State<IndoorMapScreen> createState() => _IndoorMapScreenState();
@@ -83,26 +95,29 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
     with SingleTickerProviderStateMixin {
   IndoorMap? _map;
   Object? _error;
-
   IndoorNode? _start;
   IndoorNode? _goal;
   IndoorRoute? _route;
   int _floor = 0;
+  bool _elevator = false;
+  List<NavStep> _steps = const [];
+  int? _step; // null = مش بوضع الملاحة
+  bool _locating = false;
+  IndoorNode? _myLocation; // المكان اللي حدده المستخدم من المخطط
+  final _mapKey = GlobalKey();
 
   final TransformationController _viewer = TransformationController();
   late final AnimationController _draw = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1100),
-  );
+      vsync: this, duration: const Duration(milliseconds: 1100));
 
+  // الألوان من نفس باليت التطبيق (AppPal) عشان تتبدل مع الثيم
+  AppPal get _p => AppPal.of(context);
   bool get _isDark => Theme.of(context).brightness == Brightness.dark;
   Color get _bg => _isDark ? const Color(0xFF01181E) : const Color(0xFFF2FFFB);
-  Color get _surface => _isDark ? const Color(0xFF042A33) : Colors.white;
-  Color get _title => _isDark ? _aquaFoam : _cyberTeal;
-  Color get _sub =>
-      _isDark ? _aquaFoam.withAlpha(170) : const Color(0xFF2A7F85);
-  Color get _border =>
-      _isDark ? _aquaFoam.withAlpha(45) : _aquaFoam.withAlpha(150);
+  Color get _surface => _p.surface;
+  Color get _title => _p.title;
+  Color get _sub => _p.sub;
+  Color get _border => _p.border;
 
   @override
   void initState() {
@@ -112,6 +127,8 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
 
   @override
   void dispose() {
+    // الخريطة مخزنة (cache)، فلازم نشيل "موقعي" عشان ما يضل للزيارة الجاية
+    _map?.nodes.remove(_myLocationId);
     _viewer.dispose();
     _draw.dispose();
     super.dispose();
@@ -121,20 +138,16 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
     try {
       final map = await loadItMap();
       if (!mounted) return;
+      map.nodes.remove(_myLocationId); // شيل أي موقع قديم
 
-      IndoorNode? goal;
-      if (widget.destinationId != null) {
-        goal = map.nodes[widget.destinationId];
-      } else if (widget.destinationName != null) {
-        goal = map.findByName(widget.destinationName!);
-      }
-
-      final start = (widget.startId != null ? map.nodes[widget.startId] : null) ??
-          map.destinations.firstWhere(
-            (n) => n.type == 'entrance',
-            orElse: () => map.destinations.first,
-          );
-
+      final goal = widget.destinationId != null
+          ? map.nodes[widget.destinationId]
+          : widget.destinationName != null
+              ? _findRoom(map, widget.destinationName!) // 👈 كان map.findByName
+              : null;
+      final start = map.nodes[widget.startId] ??
+          map.destinations.firstWhere((n) => n.type == 'entrance',
+              orElse: () => map.destinations.first);
       setState(() {
         _map = map;
         _start = start;
@@ -143,8 +156,13 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       });
       _recompute();
 
+      // القاعة مش موجودة أو في أكثر من تطابق ← نفتح قائمة الاختيار مباشرة
       if (widget.destinationName != null && goal == null) {
-        _toast('"${widget.destinationName}" مش موجودة على الخريطة لسا، اختار الوجهة يدوياً');
+        _toast(
+            '"${widget.destinationName}" مش موجودة على الخريطة لسا، اختار الوجهة يدوياً');
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _pick(isStart: false);
+        });
       }
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -154,10 +172,15 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
   void _recompute() {
     final map = _map;
     if (map == null || _start == null || _goal == null) {
-      setState(() => _route = null);
+      setState(() {
+        _route = null;
+        _floor = _start?.floor ?? _floor;
+        _viewer.value = Matrix4.identity();
+      });
       return;
     }
-    final route = findRoute(map, _start!.id, _goal!.id);
+    final route = findRoute(map, _start!.id, _goal!.id,
+        avoidStairs: _elevator, avoidElevator: !_elevator);
     setState(() {
       _route = route;
       _floor = _start!.floor;
@@ -166,7 +189,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
     if (route == null) {
       _toast('ما في طريق بين النقطتين');
     } else {
-      _draw.forward(from: 0);
+      _focus();
     }
   }
 
@@ -176,7 +199,35 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       _floor = level;
       _viewer.value = Matrix4.identity();
     });
-    if (_route != null) _draw.forward(from: 0);
+    if (_route != null) _focus();
+  }
+
+  void _fitLater(List<IndoorNode> Function() nodes) {
+    Future.delayed(const Duration(milliseconds: 350), () {
+      if (!mounted) return;
+      final box = _mapKey.currentContext?.findRenderObject() as RenderBox?;
+      if (box == null) return;
+      _viewer.value =
+          fitRoute(box.size, _map!.floor(_floor).aspectRatio, nodes());
+    });
+  }
+
+  void _focus() {
+    _draw.forward(from: 0);
+    _fitLater(() => [
+          for (final seg in _route?.segmentsOn(_floor) ?? const []) ...seg
+        ]);
+  }
+
+  void _showStep(int i) {
+    final s = _steps[i];
+    setState(() {
+      _step = i;
+      _floor = s.floor;
+      _viewer.value = Matrix4.identity();
+    });
+    _draw.value = 1;
+    _fitLater(() => s.focus);
   }
 
   void _toast(String msg) {
@@ -189,50 +240,127 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
   }
 
   // ====================== اختيار النقاط ======================
+  Future<T?> _sheet<T>(Widget child, {bool tall = false}) =>
+      showModalBottomSheet<T>(
+        context: context,
+        isScrollControlled: tall,
+        backgroundColor: _surface,
+        shape: _sheetShape,
+        builder: (_) =>
+            Directionality(textDirection: TextDirection.rtl, child: child),
+      );
+
+  Future<IndoorNode?> _choose(String title) => _sheet<IndoorNode>(
+        _NodePickerSheet(
+            map: _map!, title: title, titleColor: _title, subColor: _sub),
+        tall: true,
+      );
+
   Future<void> _pick({required bool isStart}) async {
-    final map = _map;
-    if (map == null) return;
-    final picked = await showModalBottomSheet<IndoorNode>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+    final picked = await _choose(isStart ? 'من وين بتبلش؟' : 'وين رايح؟');
+    if (picked == null || !mounted) return;
+    isStart ? _start = picked : _goal = picked;
+    _recompute();
+  }
+
+  Widget _action(IconData icon, Color color, String text, VoidCallback onTap) =>
+      ListTile(
+        leading: Icon(icon, color: color),
+        title: Text(text, style: TextStyle(color: _title)),
+        onTap: onTap,
+      );
+
+  Future<void> _browse() async {
+    final place = await _choose('أماكن الكلية');
+    if (place == null || !mounted) return;
+    final name = displayName(_map!, place);
+    final goThere = await _sheet<bool>(Builder(
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          _action(Icons.flag_rounded, _goalRed, 'روح إلى $name من…',
+              () => Navigator.pop(ctx, true)),
+          _action(Icons.trip_origin_rounded, _startGreen,
+              'انطلق من $name إلى…', () => Navigator.pop(ctx, false)),
+        ]),
       ),
-      builder: (_) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: _NodePickerSheet(
-          map: map,
-          title: isStart ? 'من وين بتبلش؟' : 'وين رايح؟',
-          titleColor: _title,
-          subColor: _sub,
-        ),
-      ),
-    );
-    if (picked == null) return;
-    setState(() {
-      if (isStart) {
-        _start = picked;
-      } else {
-        _goal = picked;
-      }
-    });
+    ));
+    if (goThere == null || !mounted) return;
+    final other = await _choose(goThere ? 'من وين بتبلش؟' : 'وين رايح؟');
+    if (other == null || !mounted) return;
+    _start = goThere ? other : place;
+    _goal = goThere ? place : other;
     _recompute();
   }
 
   void _swap() {
-    setState(() {
-      final t = _start;
-      _start = _goal;
-      _goal = t;
-    });
+    final t = _start;
+    _start = _goal;
+    _goal = t;
     _recompute();
   }
 
-  /// ضغطة على الخريطة: إذا قريبة من قاعة بنعرض خيارات
+  bool get _hasMyLocation => _myLocation != null && _start == _myLocation;
+
+  /// حدد موقعي ← إلغاء التحديد ← شيل الموقع المحدد
+  void _toggleLocate() {
+    if (_hasMyLocation) {
+      _myLocation = null;
+      _start = null;
+      _map?.nodes.remove(_myLocationId);
+      _recompute();
+    } else {
+      setState(() => _locating = !_locating);
+    }
+  }
+
+  /// بتعمل نقطة "موقعي" على أقرب خط مشي للكبسة، وبتوصلها بطرفيه
+  IndoorNode? _spotOnPath(IndoorMap map, Offset tap, Size size) {
+    Offset px(IndoorNode n) => Offset(n.x * size.width, n.y * size.height);
+
+    IndoorNode? from, to;
+    var point = Offset.zero;
+    double t = 0, length = 0, bestD = double.infinity;
+    for (final a in map.nodesOn(_floor)) {
+      if (a.id == _myLocationId) continue;
+      for (final e in a.edges) {
+        final b = map.nodes[e.to];
+        if (b == null || b.id == _myLocationId || b.floor != _floor) continue;
+        final ab = px(b) - px(a), ap = tap - px(a);
+        if (ab.distanceSquared == 0) continue;
+        final k = ((ap.dx * ab.dx + ap.dy * ab.dy) / ab.distanceSquared)
+            .clamp(0.0, 1.0);
+        final p = px(a) + ab * k;
+        final d = (tap - p).distance;
+        if (d < bestD) {
+          bestD = d;
+          from = a;
+          to = b;
+          point = p;
+          t = k;
+          length = e.distance;
+        }
+      }
+    }
+    if (from == null || to == null) return null;
+
+    return map.nodes[_myLocationId] = IndoorNode(
+      id: _myLocationId,
+      floor: _floor,
+      name: 'موقعي',
+      type: 'corridor',
+      x: point.dx / size.width,
+      y: point.dy / size.height,
+      group: null,
+      edges: [
+        IndoorEdge(from.id, length * t),
+        IndoorEdge(to.id, length * (1 - t)),
+      ],
+    );
+  }
+
   void _onMapTap(Offset local, Size size) {
     final map = _map;
-    if (map == null) return;
+    if (map == null || _step != null) return;
     IndoorNode? best;
     double bestD = double.infinity;
     for (final n in map.nodesOn(_floor)) {
@@ -243,57 +371,45 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         best = n;
       }
     }
-    // المسافة بإحداثيات الصورة قبل الزوم؛ نقسمها على الزوم عشان تضل مريحة
-    final scale = _viewer.value.getMaxScaleOnAxis();
-    if (best == null || bestD > 28 / scale) return;
+    final reach = 28 / _viewer.value.getMaxScaleOnAxis();
+    if (_locating) {
+      // كبسة على قاعة ← القاعة نفسها ، غير هيك ← نفس المكان على أقرب ممر
+      final spot =
+          best != null && bestD <= reach ? best : _spotOnPath(map, local, size);
+      if (spot == null) return;
+      _locating = false;
+      _myLocation = spot;
+      _start = spot;
+      _recompute();
+      return;
+    }
+    if (best == null || bestD > reach) return;
     final node = best;
 
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: _surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
-      ),
-      builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: Icon(iconForNode(node), color: _title),
-                title: Text(node.name,
-                    style: TextStyle(
-                        color: _title, fontWeight: FontWeight.w800)),
-                subtitle: Text(map.floor(node.floor).name,
-                    style: TextStyle(color: _sub)),
-              ),
-              ListTile(
-                leading: const Icon(Icons.flag_rounded, color: _goalRed),
-                title: Text('روح لهون', style: TextStyle(color: _title)),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  setState(() => _goal = node);
-                  _recompute();
-                },
-              ),
-              ListTile(
-                leading:
-                    const Icon(Icons.trip_origin_rounded, color: _startGreen),
-                title: Text('أنا هون (ابدأ من هون)',
-                    style: TextStyle(color: _title)),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  setState(() => _start = node);
-                  _recompute();
-                },
-              ),
-              const SizedBox(height: 8),
-            ],
+    _sheet<void>(Builder(
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: Icon(iconForNode(node), color: _title),
+            title: Text(displayName(map, node),
+                style: TextStyle(color: _title, fontWeight: FontWeight.w800)),
+            subtitle: Text(map.floor(node.floor).name,
+                style: TextStyle(color: _sub)),
           ),
-        ),
+          _action(Icons.flag_rounded, _goalRed, 'روح لهون', () {
+            Navigator.pop(ctx);
+            _goal = node;
+            _recompute();
+          }),
+          _action(Icons.trip_origin_rounded, _startGreen,
+              'أنا هون (ابدأ من هون)', () {
+            Navigator.pop(ctx);
+            _start = node;
+            _recompute();
+          }),
+        ]),
       ),
-    );
+    ));
   }
 
   // ====================== البناء ======================
@@ -304,8 +420,8 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       child: Scaffold(
         backgroundColor: _bg,
         appBar: AppBar(
-          backgroundColor: _cyberTeal,
-          foregroundColor: _aquaFoam,
+          backgroundColor: cyberTeal,
+          foregroundColor: aquaFoam,
           title: const Text('الملاحة داخل الكلية',
               style: TextStyle(fontWeight: FontWeight.w800)),
         ),
@@ -313,6 +429,13 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       ),
     );
   }
+
+  Widget _link(IconData icon, String text, VoidCallback onTap) =>
+      TextButton.icon(
+        onPressed: onTap,
+        icon: Icon(icon, color: _title),
+        label: Text(text, style: TextStyle(color: _title)),
+      );
 
   Widget _body() {
     if (_error != null) {
@@ -329,49 +452,96 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
       );
     }
     final map = _map;
-    if (map == null) {
-      return const Center(child: CircularProgressIndicator());
+    if (map == null) return const Center(child: CircularProgressIndicator());
+
+    if (_step != null) {
+      return NavView(
+        map: _mapView(map),
+        step: _steps[_step!],
+        index: _step!,
+        total: _steps.length,
+        floorName: map.floor(_floor).name,
+        onGo: _showStep,
+        onExit: () {
+          _step = null;
+          _recompute();
+        },
+      );
     }
 
     return Column(
       children: [
         _pickers(),
+        Wrap(alignment: WrapAlignment.center, children: [
+          _link(Icons.category_rounded, 'تصفّح أماكن الكلية', _browse),
+          _link(
+              _hasMyLocation
+                  ? Icons.location_off_rounded
+                  : Icons.my_location_rounded,
+              _locating
+                  ? 'اكبس على مكانك (أو هون للإلغاء)'
+                  : _hasMyLocation
+                      ? 'إلغاء موقعي المحدد'
+                      : 'حدد موقعي',
+              _toggleLocate),
+        ]),
         _floorTabs(map),
-        Expanded(child: _mapView(map)),
+        Expanded(
+          child: Column(
+            children: [
+              Flexible(
+                child: AspectRatio(
+                  aspectRatio: map.floor(_floor).aspectRatio,
+                  child: _mapView(map),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: MapLegend(textColor: _title),
+              ),
+            ],
+          ),
+        ),
+        if (_route != null && _route!.floors.length > 1)
+          Wrap(spacing: 8, children: [
+            for (final lift in [false, true])
+              ChoiceChip(
+                label: Text(lift ? 'مصعد' : 'درج'),
+                selected: _elevator == lift,
+                onSelected: (_) {
+                  _elevator = lift;
+                  _recompute();
+                },
+              ),
+          ]),
         if (_route != null) _summary(map, _route!),
       ],
     );
   }
 
   Widget _pickers() {
-    Widget field(String label, IndoorNode? n, Color dot, VoidCallback onTap) {
-      return InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-          child: Row(
-            children: [
+    Widget field(String label, IndoorNode? n, Color dot, bool isStart) =>
+        InkWell(
+          onTap: () => _pick(isStart: isStart),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+            child: Row(children: [
               Icon(Icons.circle, size: 12, color: dot),
               const SizedBox(width: 10),
-              Text('$label  ',
-                  style: TextStyle(color: _sub, fontSize: 13)),
+              Text('$label  ', style: TextStyle(color: _sub, fontSize: 13)),
               Expanded(
                 child: Text(
-                  n?.name ?? 'اختار…',
+                  n == null ? 'اختار…' : displayName(_map!, n),
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: _title,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 15,
-                  ),
+                      color: _title,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15),
                 ),
               ),
-            ],
+            ]),
           ),
-        ),
-      );
-    }
+        );
 
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 14, 16, 8),
@@ -381,24 +551,20 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: _border),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              children: [
-                field('من', _start, _startGreen, () => _pick(isStart: true)),
-                Divider(height: 1, color: _border),
-                field('إلى', _goal, _goalRed, () => _pick(isStart: false)),
-              ],
-            ),
-          ),
-          IconButton(
-            tooltip: 'بدّل',
-            onPressed: _swap,
-            icon: Icon(Icons.swap_vert_rounded, color: _title),
-          ),
-        ],
-      ),
+      child: Row(children: [
+        Expanded(
+          child: Column(children: [
+            field('من', _start, _startGreen, true),
+            Divider(height: 1, color: _border),
+            field('إلى', _goal, _goalRed, false),
+          ]),
+        ),
+        IconButton(
+          tooltip: 'بدّل',
+          onPressed: _swap,
+          icon: Icon(Icons.swap_vert_rounded, color: _title),
+        ),
+      ]),
     );
   }
 
@@ -417,27 +583,24 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
                 showCheckmark: false,
                 selected: f.level == _floor,
                 onSelected: (_) => _setFloor(f.level),
-                selectedColor: _isDark ? _aquaFoam : _cyberTeal,
+                selectedColor: _isDark ? aquaFoam : cyberTeal,
                 backgroundColor: _surface,
                 side: BorderSide(color: _border),
-                label: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      f.name,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: f.level == _floor
-                            ? (_isDark ? _cyberTeal : _aquaFoam)
-                            : _title,
-                      ),
+                label: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Text(
+                    f.name,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: f.level == _floor
+                          ? (_isDark ? cyberTeal : aquaFoam)
+                          : _title,
                     ),
-                    if (onRoute.contains(f.level)) ...[
-                      const SizedBox(width: 6),
-                      const Icon(Icons.circle, size: 8, color: _routeBlue),
-                    ],
+                  ),
+                  if (onRoute.contains(f.level)) ...[
+                    const SizedBox(width: 6),
+                    const Icon(Icons.circle, size: 8, color: _routeBlue),
                   ],
-                ),
+                ]),
               ),
             ),
         ],
@@ -448,6 +611,7 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
   Widget _mapView(IndoorMap map) {
     final floor = map.floor(_floor);
     return ClipRect(
+      key: _mapKey,
       child: InteractiveViewer(
         transformationController: _viewer,
         minScale: 1,
@@ -456,35 +620,37 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
         child: Center(
           child: AspectRatio(
             aspectRatio: floor.aspectRatio,
-            child: LayoutBuilder(
-              builder: (context, c) {
-                final size = c.biggest;
-                return GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapUp: (d) => _onMapTap(d.localPosition, size),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      _floorImage(floor),
-                      AnimatedBuilder(
-                        animation: _draw,
-                        builder: (_, __) => CustomPaint(
-                          painter: _IndoorPainter(
-                            map: map,
-                            floor: _floor,
-                            route: _route,
-                            start: _start,
-                            goal: _goal,
-                            progress: Curves.easeInOut.transform(_draw.value),
-                            dotColor: _isDark ? _aquaFoam : _cyberTeal,
-                          ),
-                        ),
-                      ),
-                    ],
+            child: LayoutBuilder(builder: (context, c) {
+              final size = c.biggest;
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapUp: (d) => _onMapTap(d.localPosition, size),
+                child: Stack(fit: StackFit.expand, children: [
+                  _floorImage(floor),
+                  AnimatedBuilder(
+                    animation: _viewer,
+                    builder: (_, __) => CustomPaint(
+                      painter: LabelsPainter(
+                          map, _floor, _viewer.value.getMaxScaleOnAxis()),
+                    ),
                   ),
-                );
-              },
-            ),
+                  AnimatedBuilder(
+                    animation: _draw,
+                    builder: (_, __) => CustomPaint(
+                      painter: _IndoorPainter(
+                        map: map,
+                        floor: _floor,
+                        route: _route,
+                        start: _start,
+                        goal: _goal,
+                        progress: Curves.easeInOut.transform(_draw.value),
+                        dotColor: _isDark ? aquaFoam : cyberTeal,
+                      ),
+                    ),
+                  ),
+                ]),
+              );
+            }),
           ),
         ),
       ),
@@ -492,137 +658,82 @@ class _IndoorMapScreenState extends State<IndoorMapScreen>
   }
 
   Widget _floorImage(IndoorFloor floor) {
-    final placeholder = DecoratedBox(
-      decoration: BoxDecoration(
-        color: _surface,
-        border: Border.all(color: _border),
-      ),
+    final placeholder = ColoredBox(
+      color: _surface,
       child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(
-            'صورة المخطط مش موجودة\n${floor.image ?? ''}',
+        child: Text('صورة المخطط مش موجودة\n${floor.image ?? ''}',
             textAlign: TextAlign.center,
-            style: TextStyle(color: _sub, fontSize: 12),
-          ),
-        ),
+            style: TextStyle(color: _sub, fontSize: 12)),
       ),
     );
     if (floor.image == null) return placeholder;
-    return Image.asset(
-      floor.image!,
-      fit: BoxFit.fill, // AspectRatio أصلاً نفس نسبة الصورة
-      errorBuilder: (_, __, ___) => placeholder,
-    );
+    return Image.asset(floor.image!,
+        fit: BoxFit.fill, errorBuilder: (_, __, ___) => placeholder);
   }
 
   Widget _summary(IndoorMap map, IndoorRoute route) {
     final minutes = (route.eta.inSeconds / 60).ceil().clamp(1, 999);
-    final floors = route.floors;
-    final idx = floors.indexOf(_floor);
-    final nextFloor =
-        (idx >= 0 && idx + 1 < floors.length) ? floors[idx + 1] : null;
-
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
-          18, 14, 18, 14 + MediaQuery.of(context).padding.bottom),
-      decoration: BoxDecoration(
-        color: _surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withAlpha(40), blurRadius: 14),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.directions_walk_rounded, color: _routeBlue),
-              const SizedBox(width: 6),
-              Text(
-                '$minutes د  •  ${route.distance.round()} م تقريباً',
-                style: TextStyle(
-                  color: _title,
-                  fontWeight: FontWeight.w800,
-                  fontSize: 16,
-                ),
-              ),
-              const Spacer(),
-              TextButton.icon(
-                onPressed: () => _showSteps(route),
-                icon: const Icon(Icons.list_rounded),
-                label: const Text('الخطوات'),
-              ),
-            ],
+          18, 10, 18, 10 + MediaQuery.of(context).padding.bottom),
+      color: _surface,
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Row(children: [
+          const Icon(Icons.directions_walk_rounded, color: _routeBlue),
+          const SizedBox(width: 6),
+          Text('$minutes د  •  ${route.distance.round()} م تقريباً',
+              style: TextStyle(
+                  color: _title, fontWeight: FontWeight.w800, fontSize: 16)),
+          const Spacer(),
+          _link(Icons.list_rounded, 'الخطوات', () => _showSteps(route)),
+        ]),
+        if (route.floors.length > 1)
+          Text(route.floors.map((f) => map.floor(f).name).join('  ←  '),
+              style: TextStyle(color: _sub, fontSize: 12.5)),
+        // زر "كمّل على الطابق التالي" لو ما كنا بآخر طابق
+        if (route.floors.contains(_floor) && route.floors.last != _floor)
+          _link(
+            Icons.layers_rounded,
+            'كمّل على ${map.floor(route.floors[route.floors.indexOf(_floor) + 1]).name}',
+            () => _setFloor(route.floors[route.floors.indexOf(_floor) + 1]),
           ),
-          if (floors.length > 1) ...[
-            const SizedBox(height: 4),
-            Text(
-              floors.map((f) => map.floor(f).name).join('  ←  '),
-              style: TextStyle(color: _sub, fontSize: 12.5),
-            ),
-          ],
-          if (nextFloor != null) ...[
-            const SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: _cyberTeal,
-                  foregroundColor: _aquaFoam,
-                ),
-                onPressed: () => _setFloor(nextFloor),
-                icon: Icon(nextFloor > _floor
-                    ? Icons.north_rounded
-                    : Icons.south_rounded),
-                label: Text('كمّل على ${map.floor(nextFloor).name}'),
-              ),
-            ),
-          ],
-        ],
-      ),
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(
+                backgroundColor: cyberTeal, foregroundColor: aquaFoam),
+            icon: const Icon(Icons.navigation_rounded),
+            label: const Text('ابدأ الملاحة'),
+            onPressed: () {
+              _steps = buildNavSteps(map, route);
+              if (_steps.isNotEmpty) _showStep(0);
+            },
+          ),
+        ),
+      ]),
     );
   }
 
   void _showSteps(IndoorRoute route) {
-    final steps = route.steps();
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: _surface,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
-      ),
-      builder: (ctx) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: DraggableScrollableSheet(
-          expand: false,
-          initialChildSize: 0.55,
-          maxChildSize: 0.9,
-          builder: (_, scroll) => ListView.builder(
-            controller: scroll,
-            padding: const EdgeInsets.symmetric(vertical: 12),
+    final steps = friendlySteps(route);
+    _sheet<void>(
+      Builder(
+        builder: (ctx) => SizedBox(
+          height: MediaQuery.of(ctx).size.height * 0.6,
+          child: ListView.builder(
             itemCount: steps.length,
             itemBuilder: (_, i) {
               final s = steps[i];
-              return ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: _routeBlue.withAlpha(30),
-                  child: Icon(_iconForStep(s.kind), color: _routeBlue),
-                ),
-                title: Text(s.text, style: TextStyle(color: _title)),
-                onTap: () {
-                  Navigator.pop(ctx);
-                  _setFloor(s.floor);
-                },
-              );
+              return _action(_iconForStep(s.kind), _routeBlue, s.text, () {
+                Navigator.pop(ctx);
+                _setFloor(s.floor);
+              });
             },
           ),
         ),
       ),
+      tall: true,
     );
   }
 }
@@ -651,19 +762,20 @@ class _IndoorPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // نقط القاعات (عشان المستخدم يعرف وين يضغط)
-    final dot = Paint()..color = dotColor.withAlpha(110);
+    // أيقونة لكل مكان حسب نوعه (فوق الاسم شوي)
     for (final n in map.nodesOn(floor)) {
-      if (n.isDestination) canvas.drawCircle(_p(n, size), 4, dot);
+      if (!n.isDestination) continue;
+      _badge(canvas, _p(n, size) - const Offset(0, 6), iconForNode(n),
+          radius: 8,
+          fill: dotColor.withAlpha(210),
+          color: dotColor.computeLuminance() > 0.5 ? cyberTeal : Colors.white);
     }
 
     final r = route;
     if (r != null) {
-      final segments = r.segmentsOn(floor);
-
       // المسار، بيترسم تدريجياً حسب progress
       final path = Path();
-      for (final seg in segments) {
+      for (final seg in r.segmentsOn(floor)) {
         path.moveTo(_p(seg.first, size).dx, _p(seg.first, size).dy);
         for (final n in seg.skip(1)) {
           final o = _p(n, size);
@@ -671,24 +783,20 @@ class _IndoorPainter extends CustomPainter {
         }
       }
       final drawn = _partial(path, progress);
+      final line = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round;
       canvas.drawPath(
-        drawn,
-        Paint()
-          ..color = Colors.white
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 9
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round,
-      );
+          drawn,
+          line
+            ..color = Colors.white
+            ..strokeWidth = 9);
       canvas.drawPath(
-        drawn,
-        Paint()
-          ..color = _routeBlue
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 5
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round,
-      );
+          drawn,
+          line
+            ..color = _routeBlue
+            ..strokeWidth = 5);
 
       // أماكن تغيير الطابق على هالطابق
       for (int i = 0; i + 1 < r.nodes.length; i++) {
@@ -697,8 +805,8 @@ class _IndoorPainter extends CustomPainter {
         if (a.floor == floor) {
           _badge(canvas, _p(a, size),
               b.floor > a.floor ? Icons.north_rounded : Icons.south_rounded);
-        } else if (b.floor == floor && (i + 2 >= r.nodes.length ||
-            r.nodes[i + 2].floor == floor)) {
+        } else if (b.floor == floor &&
+            (i + 2 >= r.nodes.length || r.nodes[i + 2].floor == floor)) {
           _badge(canvas, _p(b, size), Icons.stairs_rounded);
         }
       }
@@ -711,8 +819,7 @@ class _IndoorPainter extends CustomPainter {
   Path _partial(Path full, double t) {
     if (t >= 1) return full;
     final metrics = full.computeMetrics().toList();
-    final total = metrics.fold<double>(0, (s, m) => s + m.length);
-    var left = total * t;
+    var left = metrics.fold<double>(0, (s, m) => s + m.length) * t;
     final out = Path();
     for (final m in metrics) {
       if (left <= 0) break;
@@ -728,16 +835,19 @@ class _IndoorPainter extends CustomPainter {
     c.drawCircle(o, 7, Paint()..color = color);
   }
 
-  void _badge(Canvas c, Offset o, IconData icon) {
-    c.drawCircle(o, 13, Paint()..color = _routeBlue);
+  void _badge(Canvas c, Offset o, IconData icon,
+      {double radius = 13,
+      Color fill = _routeBlue,
+      Color color = Colors.white}) {
+    c.drawCircle(o, radius, Paint()..color = fill);
     final tp = TextPainter(
       text: TextSpan(
         text: String.fromCharCode(icon.codePoint),
         style: TextStyle(
           fontFamily: icon.fontFamily,
           package: icon.fontPackage,
-          fontSize: 16,
-          color: Colors.white,
+          fontSize: radius * 1.25,
+          color: color,
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -776,9 +886,55 @@ class _NodePickerSheet extends StatefulWidget {
 class _NodePickerSheetState extends State<_NodePickerSheet> {
   String _q = '';
 
+  static const _groups = {
+    'entrance': 'المداخل',
+    'room': 'القاعات',
+    'lab': 'المختبرات',
+    'office': 'المكاتب',
+    'service': 'الحمامات والخدمات',
+  };
+
+  Widget _place(IndoorNode n) => ListTile(
+        leading: Icon(iconForNode(n), color: widget.titleColor),
+        title: Text(displayName(widget.map, n),
+            style: TextStyle(color: widget.titleColor)),
+        subtitle: Text(widget.map.floor(n.floor).name,
+            style: TextStyle(color: widget.subColor)),
+        onTap: () => Navigator.pop(context, n),
+      );
+
+  List<Widget> _grouped() {
+    final all = widget.map.destinations;
+    List<IndoorNode> of(int floor, String type) =>
+        all.where((n) => n.floor == floor && n.type == type).toList();
+
+    return [
+      for (final f in widget.map.floors)
+        ExpansionTile(
+          title: Text(f.name,
+              style: TextStyle(
+                  color: widget.titleColor, fontWeight: FontWeight.w800)),
+          children: [
+            for (final g in _groups.entries)
+              if (of(f.level, g.key).isNotEmpty)
+                ExpansionTile(
+                  tilePadding:
+                      const EdgeInsetsDirectional.only(start: 32, end: 16),
+                  title: Text('${g.value} (${of(f.level, g.key).length})',
+                      style: TextStyle(color: widget.titleColor)),
+                  children: of(f.level, g.key).map(_place).toList(),
+                ),
+          ],
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
-    final results = widget.map.search(_q);
+    final results = _q.trim().isEmpty
+        ? _grouped()
+        : widget.map.search(_q).map(_place).toList();
+
     return Padding(
       padding:
           EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
@@ -789,17 +945,15 @@ class _NodePickerSheetState extends State<_NodePickerSheet> {
             const SizedBox(height: 14),
             Text(widget.title,
                 style: TextStyle(
-                  color: widget.titleColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                )),
+                    color: widget.titleColor,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800)),
             Padding(
               padding: const EdgeInsets.all(16),
               child: TextField(
-                autofocus: true,
                 onChanged: (v) => setState(() => _q = v),
                 decoration: InputDecoration(
-                  hintText: 'دوّر: 203 ، مختبر 4 ، مكتب ، مدخل…',
+                  hintText: 'دوّر: 203 ، مختبر 4 ، مكتب…',
                   prefixIcon: const Icon(Icons.search_rounded),
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16)),
@@ -811,21 +965,7 @@ class _NodePickerSheetState extends State<_NodePickerSheet> {
                   ? Center(
                       child: Text('ما في نتائج',
                           style: TextStyle(color: widget.subColor)))
-                  : ListView.builder(
-                      itemCount: results.length,
-                      itemBuilder: (_, i) {
-                        final n = results[i];
-                        return ListTile(
-                          leading:
-                              Icon(iconForNode(n), color: widget.titleColor),
-                          title: Text(n.name,
-                              style: TextStyle(color: widget.titleColor)),
-                          subtitle: Text(widget.map.floor(n.floor).name,
-                              style: TextStyle(color: widget.subColor)),
-                          onTap: () => Navigator.pop(context, n),
-                        );
-                      },
-                    ),
+                  : ListView(children: results),
             ),
           ],
         ),

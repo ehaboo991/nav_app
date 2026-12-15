@@ -4,7 +4,6 @@ import '../app_colors.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/brand_title.dart';
 import '../widgets/loading_dots.dart';
-import '../widgets/route_map.dart'; //
 import '../widgets/waves_painter.dart';
 import 'welcome_screen.dart';
 
@@ -19,7 +18,6 @@ class _SplashScreenState extends State<SplashScreen>
     with TickerProviderStateMixin {
   late final AnimationController _dots;
   late final AnimationController _intro;
-  late final AnimationController _route;
   Timer? _timer;
 
   @override
@@ -33,11 +31,6 @@ class _SplashScreenState extends State<SplashScreen>
     _intro = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2200),
-    )..forward();
-
-    _route = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 3000),
     )..forward();
 
     _timer = Timer(const Duration(seconds: 4), () {
@@ -59,7 +52,6 @@ class _SplashScreenState extends State<SplashScreen>
     _timer?.cancel();
     _dots.dispose();
     _intro.dispose();
-    _route.dispose();
     super.dispose();
   }
 
@@ -68,6 +60,17 @@ class _SplashScreenState extends State<SplashScreen>
     final titleFade = CurveTween(
       curve: const Interval(0.75, 1.0, curve: Curves.easeOut),
     ).animate(_intro);
+
+    // اللوجو: بيظهر تدريجياً وبيكبر
+    final logoFade = CurveTween(
+      curve: const Interval(0.0, 0.4, curve: Curves.easeOut),
+    ).animate(_intro);
+    final logoScale = Tween<double>(begin: 0.6, end: 1).animate(
+      CurvedAnimation(
+        parent: _intro,
+        curve: const Interval(0.0, 0.65, curve: Curves.easeOutBack),
+      ),
+    );
 
     return Scaffold(
       body: Container(
@@ -82,36 +85,37 @@ class _SplashScreenState extends State<SplashScreen>
         ),
         child: Stack(
           children: [
-            Positioned.fill(
-              child: CustomPaint(painter: WavesPainter()),
-            ),
-            // SizedBox بعرض الشاشة كاملة عشان الـ Column يتوسّط أفقياً
-            // (بدونه الـ Column بياخد عرض أعرض عنصر وبيلزق على اليسار)
+            Positioned.fill(child: CustomPaint(painter: WavesPainter())),
             SafeArea(
               child: SizedBox(
                 width: double.infinity,
                 height: double.infinity,
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    // المحتوى الأساسي بنص الشاشة (أفقياً وعمودياً)
                     Expanded(
                       child: Center(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Hero(
                               tag: logoHeroTag,
-                              flightShuttleBuilder: logoShuttle,
-                              child: AnimatedAppLogo(controller: _intro),
+                              child: FadeTransition(
+                                opacity: logoFade,
+                                child: ScaleTransition(
+                                  scale: logoScale,
+                                  child: Image.asset(
+                                    'image/app_logo.png',
+                                    width: 140,
+                                    height: 140,
+                                  ),
+                                ),
+                              ),
                             ),
                             const SizedBox(height: 12),
                             FadeTransition(
                               opacity: titleFade,
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   const BrandTitle(fontSize: 44),
                                   const SizedBox(height: 4),
@@ -121,7 +125,7 @@ class _SplashScreenState extends State<SplashScreen>
                                     style: TextStyle(
                                       fontSize: 13,
                                       color: AppColors.cyberTeal
-                                          .withOpacity(0.75),
+                                          .withValues(alpha: 0.75),
                                     ),
                                   ),
                                 ],
@@ -130,7 +134,6 @@ class _SplashScreenState extends State<SplashScreen>
                             const SizedBox(height: 20),
                             const Text(
                               'جامعة مؤتة',
-                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w600,
@@ -140,17 +143,16 @@ class _SplashScreenState extends State<SplashScreen>
                             const SizedBox(height: 2),
                             Text(
                               'MUTAH UNIVERSITY',
-                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 12,
                                 letterSpacing: 3,
-                                color: AppColors.cyberTeal.withOpacity(0.7),
+                                color: AppColors.cyberTeal
+                                    .withValues(alpha: 0.7),
                               ),
                             ),
                             const SizedBox(height: 36),
                             const Text(
                               'Find your way around',
-                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 22,
                                 color: AppColors.cyberTeal,
@@ -158,35 +160,24 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                             const Text(
                               'Mutah University.',
-                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.cyberTeal,
                               ),
                             ),
-
-                            // تم تعطيل RouteMap مؤقتاً للتحقق من زوال مشكلة التجميد والشاشة السوداء
-                            /*
-                            Expanded(
-                              flex: 3,
-                              child: RouteMap(progress: _route),
-                            ),
-                            */
                           ],
                         ),
                       ),
                     ),
-
-                    // نقاط التحميل بأسفل الشاشة وبالنص
+                    // نقاط التحميل بأسفل الشاشة
                     LoadingDots(controller: _dots),
                     const SizedBox(height: 8),
                     Text(
                       'Loading...',
-                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13,
-                        color: AppColors.cyberTeal.withOpacity(0.6),
+                        color: AppColors.cyberTeal.withValues(alpha: 0.6),
                       ),
                     ),
                     const SizedBox(height: 24),

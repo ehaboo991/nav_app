@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:animated_theme_switcher/animated_theme_switcher.dart';
-import 'campus_map_screen.dart'; // ← جديد: خريطة الكامبس للتاب
+import 'campus_map_screen.dart'; // خريطة الكامبس للتاب
 import 'colleges_screen.dart';
 import 'favourite_screen.dart';
 import 'account_screen.dart';
@@ -319,7 +319,6 @@ class _HomePageScreenState extends State<HomePageScreen> {
           _aiOpened
               ? const NavAiScreen(embedded: true)
               : const SizedBox.shrink(),
-          // ← التعديل: الخريطة هون CampusMapScreen بدل MapViewerScreen
           _mapOpened
               ? const CampusMapScreen(embedded: true)
               : const SizedBox.shrink(),
@@ -349,7 +348,10 @@ class _HomePageScreenState extends State<HomePageScreen> {
           const SizedBox(height: 18),
           _buildHero(p),
           const SizedBox(height: 18),
-          NextLectureCard(onOpenSchedule: openSchedule),
+          // زر "وصّلني" جوّا الكرت بيستعمل navigateToLecture (نفس مسار الإشعارات)
+          NextLectureCard(
+            onOpenSchedule: openSchedule,
+          ),
           const SizedBox(height: 26),
           Text(
             'الوصول السريع',
@@ -423,30 +425,7 @@ class _HomePageScreenState extends State<HomePageScreen> {
   Widget _buildHeader(_Pal p) {
     return Row(
       children: [
-        Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            gradient: LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              colors: p.dark ? [aquaFoam, _accent2] : [cyberTeal, _deep2],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: p.shadow,
-                blurRadius: 14,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Icon(
-            Icons.location_on_rounded,
-            color: p.dark ? cyberTeal : aquaFoam,
-            size: 28,
-          ),
-        ),
+        Image.asset('image/app_logo.png', width: 52, height: 52),
         const SizedBox(width: 12),
         Expanded(
           // FittedBox عشان العنوان يصغّر شوي على الشاشات الضيقة وما يصير overflow
@@ -895,7 +874,7 @@ class _HomePageScreenState extends State<HomePageScreen> {
         return Icon(item.icon, size: 28, color: cyberTeal);
       }
 
-      return Column(  
+      return Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
