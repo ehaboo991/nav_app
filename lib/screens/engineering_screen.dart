@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../indoor/indoor_map_screen.dart'
+    show IndoorMapScreen, kEngineeringMapAsset;
 import 'image_viewer.dart';
 
 const Color _cyberTeal = Color(0xFF03303B);
@@ -106,6 +108,7 @@ class _EngineeringCollegeDetailsPageState
           physics: const BouncingScrollPhysics(),
           slivers: [
             SliverToBoxAdapter(child: _header(context)),
+            SliverToBoxAdapter(child: _indoorNavigationButton(context)),
             SliverToBoxAdapter(child: _floorSelector()),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 6, 20, 28),
@@ -120,6 +123,39 @@ class _EngineeringCollegeDetailsPageState
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  // ====================== زر الملاحة الداخلية ======================
+  Widget _indoorNavigationButton(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+      child: SizedBox(
+        width: double.infinity,
+        height: 58,
+        child: ElevatedButton.icon(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: _cyberTeal,
+            foregroundColor: _aquaFoam,
+            elevation: 3,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+            ),
+          ),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              // f0_e1 = المدخل الرئيسي (مش مدخل التسوية)
+              builder: (_) => const IndoorMapScreen(
+                  mapAsset: kEngineeringMapAsset, startId: 'f0_e1'),
+            ),
+          ),
+          icon: const Icon(Icons.map_rounded, size: 24),
+          label: const Text(
+            'Indoor Navigation - الملاحة الداخلية',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+          ),
         ),
       ),
     );

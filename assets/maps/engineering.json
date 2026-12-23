@@ -1,0 +1,9028 @@
+{
+ "version": 2,
+ "building": {
+  "id": "engineering",
+  "name": "كلية الهندسة",
+  "floors": [
+   {
+    "id": "fb",
+    "level": -1,
+    "name": "طابق التسوية",
+    "image": "image/eng_floors/floor_0.png",
+    "imageWidth": 2435,
+    "imageHeight": 1025,
+    "metersPerPixel": 0.04
+   },
+   {
+    "id": "f0",
+    "level": 0,
+    "name": "الطابق الأول",
+    "image": "image/eng_floors/floor_1.png",
+    "imageWidth": 2435,
+    "imageHeight": 1025,
+    "metersPerPixel": 0.04
+   },
+   {
+    "id": "f1",
+    "level": 1,
+    "name": "الطابق الثاني",
+    "image": "image/eng_floors/floor_2.png",
+    "imageWidth": 2435,
+    "imageHeight": 1025,
+    "metersPerPixel": 0.04
+   },
+   {
+    "id": "f2",
+    "level": 2,
+    "name": "الطابق الثالث",
+    "image": "image/eng_floors/floor_3.png",
+    "imageWidth": 2435,
+    "imageHeight": 1025,
+    "metersPerPixel": 0.04
+   }
+  ]
+ },
+ "floorLinkCost": {
+  "stairs": 12
+ },
+ "nodes": [
+  {
+   "id": "fb_e1",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "مدخل التسوية",
+   "type": "entrance",
+   "x": 0.0554,
+   "y": 0.2793,
+   "edges": [
+    {
+     "to": "fb_c1",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "fb_c1",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.076,
+   "y": 0.2793,
+   "edges": [
+    {
+     "to": "fb_e1",
+     "distance": 2.0
+    },
+    {
+     "to": "fb_c2",
+     "distance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "fb_c2",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0821,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "fb_c1",
+     "distance": 1.0
+    },
+    {
+     "to": "fb_c7",
+     "distance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "fb_c3",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1258,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "fb_p2_d1",
+     "distance": 2.2
+    },
+    {
+     "to": "fb_p4_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "fb_c7",
+     "distance": 3.7
+    },
+    {
+     "to": "fb_c5",
+     "distance": 8.1
+    }
+   ]
+  },
+  {
+   "id": "fb_c4",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1258,
+   "y": 0.6634,
+   "edges": [
+    {
+     "to": "fb_p5_d1",
+     "distance": 1.0
+    },
+    {
+     "to": "fb_c6",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "fb_p1",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "قاعه B1",
+   "type": "room",
+   "x": 0.0626,
+   "y": 0.5829,
+   "edges": [
+    {
+     "to": "fb_p1_d1",
+     "distance": 5.4
+    }
+   ]
+  },
+  {
+   "id": "fb_p1_d1",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1047,
+   "y": 0.4976,
+   "edges": [
+    {
+     "to": "fb_p1",
+     "distance": 5.4
+    },
+    {
+     "to": "fb_c5",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "fb_c5",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1258,
+   "y": 0.4976,
+   "edges": [
+    {
+     "to": "fb_p1_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "fb_c3",
+     "distance": 8.1
+    },
+    {
+     "to": "fb_c6",
+     "distance": 5.3
+    }
+   ]
+  },
+  {
+   "id": "fb_p2",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "قاعه B2",
+   "type": "room",
+   "x": 0.193,
+   "y": 0.1963,
+   "edges": [
+    {
+     "to": "fb_p2_d1",
+     "distance": 6.0
+    }
+   ]
+  },
+  {
+   "id": "fb_p2_d1",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1478,
+   "y": 0.2976,
+   "edges": [
+    {
+     "to": "fb_p2",
+     "distance": 6.0
+    },
+    {
+     "to": "fb_c3",
+     "distance": 2.2
+    }
+   ]
+  },
+  {
+   "id": "fb_p3",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "قاعه B3",
+   "type": "room",
+   "x": 0.194,
+   "y": 0.7537,
+   "edges": [
+    {
+     "to": "fb_p3_d1",
+     "distance": 6.9
+    }
+   ]
+  },
+  {
+   "id": "fb_p3_d1",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1478,
+   "y": 0.6268,
+   "edges": [
+    {
+     "to": "fb_p3",
+     "distance": 6.9
+    },
+    {
+     "to": "fb_c6",
+     "distance": 2.2
+    }
+   ]
+  },
+  {
+   "id": "fb_c6",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1258,
+   "y": 0.6268,
+   "edges": [
+    {
+     "to": "fb_p3_d1",
+     "distance": 2.2
+    },
+    {
+     "to": "fb_c5",
+     "distance": 5.3
+    },
+    {
+     "to": "fb_c4",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "fb_p4",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1278,
+   "y": 0.1561,
+   "edges": [
+    {
+     "to": "fb_p4_d1",
+     "distance": 4.4
+    }
+   ]
+  },
+  {
+   "id": "fb_p4_d1",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1283,
+   "y": 0.2634,
+   "edges": [
+    {
+     "to": "fb_p4",
+     "distance": 4.4
+    },
+    {
+     "to": "fb_c3",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "fb_p5",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1278,
+   "y": 0.7976,
+   "edges": [
+    {
+     "to": "fb_p5_d1",
+     "distance": 4.5
+    }
+   ]
+  },
+  {
+   "id": "fb_p5_d1",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1273,
+   "y": 0.6878,
+   "edges": [
+    {
+     "to": "fb_p5",
+     "distance": 4.5
+    },
+    {
+     "to": "fb_c4",
+     "distance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "fb_wstairs",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "درج الجناح اليسار",
+   "type": "stairs",
+   "x": 0.0883,
+   "y": 0.2341,
+   "group": "درج الجناح اليسار",
+   "edges": [
+    {
+     "to": "fb_c7",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_wstairs",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "fb_c7",
+   "buildingId": "engineering",
+   "floor": -1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0883,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "fb_wstairs",
+     "distance": 2.7
+    },
+    {
+     "to": "fb_c2",
+     "distance": 0.6
+    },
+    {
+     "to": "fb_c3",
+     "distance": 3.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c0",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0739,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_c53",
+     "distance": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f0_c1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3593,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p3_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c37",
+     "distance": 3.6
+    },
+    {
+     "to": "f0_c5",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f0_c2",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1258,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_c53",
+     "distance": 3.7
+    },
+    {
+     "to": "f0_c35",
+     "distance": 0.2
+    },
+    {
+     "to": "f0_c33",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c3",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1258,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_c34",
+     "distance": 2.9
+    },
+    {
+     "to": "f0_c36",
+     "distance": 0.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c4",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3593,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p6_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c38",
+     "distance": 3.6
+    },
+    {
+     "to": "f0_c8",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f0_c5",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3737,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f0_c1",
+     "distance": 3.4
+    },
+    {
+     "to": "f0_c6",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f0_c6",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4045,
+   "y": 0.4463,
+   "edges": [
+    {
+     "to": "f0_c5",
+     "distance": 4.2
+    },
+    {
+     "to": "f0_c7",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c7",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4292,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f0_c6",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c9",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c55",
+     "distance": 4.9
+    },
+    {
+     "to": "f0_c21",
+     "distance": 9.8
+    },
+    {
+     "to": "f0_c22",
+     "distance": 6.9
+    }
+   ]
+  },
+  {
+   "id": "f0_c8",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3737,
+   "y": 0.5829,
+   "edges": [
+    {
+     "to": "f0_c4",
+     "distance": 3.4
+    },
+    {
+     "to": "f0_c9",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f0_c9",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4045,
+   "y": 0.5098,
+   "edges": [
+    {
+     "to": "f0_c8",
+     "distance": 4.2
+    },
+    {
+     "to": "f0_c7",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c10",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9259,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_c26",
+     "distance": 0.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c11",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6405,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p14_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c47",
+     "distance": 3.4
+    },
+    {
+     "to": "f0_c15",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f0_c12",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.874,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_c54",
+     "distance": 3.7
+    },
+    {
+     "to": "f0_c45",
+     "distance": 0.2
+    },
+    {
+     "to": "f0_c43",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c13",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.874,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_c44",
+     "distance": 2.9
+    },
+    {
+     "to": "f0_c46",
+     "distance": 0.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c14",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6405,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p17_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c48",
+     "distance": 3.4
+    },
+    {
+     "to": "f0_c18",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f0_c15",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6261,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f0_c11",
+     "distance": 3.4
+    },
+    {
+     "to": "f0_c16",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f0_c16",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5953,
+   "y": 0.4463,
+   "edges": [
+    {
+     "to": "f0_c15",
+     "distance": 4.2
+    },
+    {
+     "to": "f0_c17",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c17",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5706,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f0_c16",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c19",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c20",
+     "distance": 9.8
+    },
+    {
+     "to": "f0_c56",
+     "distance": 4.9
+    },
+    {
+     "to": "f0_c22",
+     "distance": 6.9
+    }
+   ]
+  },
+  {
+   "id": "f0_c18",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6261,
+   "y": 0.5829,
+   "edges": [
+    {
+     "to": "f0_c14",
+     "distance": 3.4
+    },
+    {
+     "to": "f0_c19",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f0_c19",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5953,
+   "y": 0.5098,
+   "edges": [
+    {
+     "to": "f0_c18",
+     "distance": 4.2
+    },
+    {
+     "to": "f0_c17",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c20",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4999,
+   "y": 0.3098,
+   "edges": [
+    {
+     "to": "f0_c55",
+     "distance": 4.8
+    },
+    {
+     "to": "f0_c17",
+     "distance": 9.8
+    },
+    {
+     "to": "f0_c22",
+     "distance": 6.9
+    },
+    {
+     "to": "f0_e2",
+     "distance": 7.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c21",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4999,
+   "y": 0.6463,
+   "edges": [
+    {
+     "to": "f0_c56",
+     "distance": 4.8
+    },
+    {
+     "to": "f0_c7",
+     "distance": 9.8
+    },
+    {
+     "to": "f0_c22",
+     "distance": 6.9
+    },
+    {
+     "to": "f0_c23",
+     "distance": 6.3
+    }
+   ]
+  },
+  {
+   "id": "f0_c22",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4999,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f0_c7",
+     "distance": 6.9
+    },
+    {
+     "to": "f0_c17",
+     "distance": 6.9
+    },
+    {
+     "to": "f0_c20",
+     "distance": 6.9
+    },
+    {
+     "to": "f0_c21",
+     "distance": 6.9
+    }
+   ]
+  },
+  {
+   "id": "f0_c23",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5164,
+   "y": 0.7951,
+   "edges": [
+    {
+     "to": "f0_c21",
+     "distance": 6.3
+    },
+    {
+     "to": "f0_e1",
+     "distance": 5.0
+    }
+   ]
+  },
+  {
+   "id": "f0_e1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "المدخل الرئيسي",
+   "type": "entrance",
+   "x": 0.5164,
+   "y": 0.9171,
+   "edges": [
+    {
+     "to": "f0_c23",
+     "distance": 5.0
+    }
+   ]
+  },
+  {
+   "id": "f0_e2",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "مدخل خلفي",
+   "type": "entrance",
+   "x": 0.4999,
+   "y": 0.122,
+   "edges": [
+    {
+     "to": "f0_c20",
+     "distance": 7.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c26",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9177,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_c10",
+     "distance": 0.8
+    },
+    {
+     "to": "f0_c54",
+     "distance": 0.6
+    },
+    {
+     "to": "f0_c27",
+     "distance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "f0_c27",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9238,
+   "y": 0.2793,
+   "edges": [
+    {
+     "to": "f0_c26",
+     "distance": 1.0
+    },
+    {
+     "to": "f0_e3",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_e3",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "مخرج جانبي",
+   "type": "entrance",
+   "x": 0.9444,
+   "y": 0.2793,
+   "edges": [
+    {
+     "to": "f0_c27",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_p1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A1",
+   "type": "room",
+   "x": 0.1817,
+   "y": 0.1488,
+   "edges": [
+    {
+     "to": "f0_p1_d1",
+     "distance": 4.5
+    }
+   ]
+  },
+  {
+   "id": "f0_p1_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1622,
+   "y": 0.2488,
+   "edges": [
+    {
+     "to": "f0_p1",
+     "distance": 4.5
+    },
+    {
+     "to": "f0_c29",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c29",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1622,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p1_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c35",
+     "distance": 3.3
+    },
+    {
+     "to": "f0_c49",
+     "distance": 8.9
+    }
+   ]
+  },
+  {
+   "id": "f0_p2",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A2",
+   "type": "room",
+   "x": 0.2508,
+   "y": 0.1488,
+   "edges": [
+    {
+     "to": "f0_p2_d1",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f0_p2_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2741,
+   "y": 0.2488,
+   "edges": [
+    {
+     "to": "f0_p2",
+     "distance": 4.7
+    },
+    {
+     "to": "f0_c30",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c30",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2741,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p2_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c49",
+     "distance": 2.0
+    },
+    {
+     "to": "f0_c37",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f0_p3",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A3",
+   "type": "room",
+   "x": 0.335,
+   "y": 0.1488,
+   "edges": [
+    {
+     "to": "f0_p3_d1",
+     "distance": 5.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p3_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3655,
+   "y": 0.2488,
+   "edges": [
+    {
+     "to": "f0_p3",
+     "distance": 5.1
+    },
+    {
+     "to": "f0_c1",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p4",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A4",
+   "type": "room",
+   "x": 0.1817,
+   "y": 0.8073,
+   "edges": [
+    {
+     "to": "f0_p4_d1",
+     "distance": 4.5
+    }
+   ]
+  },
+  {
+   "id": "f0_p4_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1622,
+   "y": 0.7073,
+   "edges": [
+    {
+     "to": "f0_p4",
+     "distance": 4.5
+    },
+    {
+     "to": "f0_c31",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c31",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1622,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p4_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c36",
+     "distance": 3.5
+    },
+    {
+     "to": "f0_c50",
+     "distance": 8.9
+    }
+   ]
+  },
+  {
+   "id": "f0_p5",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A5",
+   "type": "room",
+   "x": 0.2508,
+   "y": 0.8073,
+   "edges": [
+    {
+     "to": "f0_p5_d1",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f0_p5_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2741,
+   "y": 0.7073,
+   "edges": [
+    {
+     "to": "f0_p5",
+     "distance": 4.7
+    },
+    {
+     "to": "f0_c32",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c32",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2741,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p5_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c50",
+     "distance": 2.0
+    },
+    {
+     "to": "f0_c38",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f0_p6",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A6",
+   "type": "room",
+   "x": 0.335,
+   "y": 0.8073,
+   "edges": [
+    {
+     "to": "f0_p6_d1",
+     "distance": 5.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p6_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3655,
+   "y": 0.7073,
+   "edges": [
+    {
+     "to": "f0_p6",
+     "distance": 5.1
+    },
+    {
+     "to": "f0_c4",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p7",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A7",
+   "type": "room",
+   "x": 0.0626,
+   "y": 0.4518,
+   "edges": [
+    {
+     "to": "f0_p7_d1",
+     "distance": 5.4
+    }
+   ]
+  },
+  {
+   "id": "f0_p7_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1047,
+   "y": 0.3659,
+   "edges": [
+    {
+     "to": "f0_p7",
+     "distance": 5.4
+    },
+    {
+     "to": "f0_c33",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c33",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1258,
+   "y": 0.3659,
+   "edges": [
+    {
+     "to": "f0_p7_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c2",
+     "distance": 2.8
+    },
+    {
+     "to": "f0_c34",
+     "distance": 9.0
+    }
+   ]
+  },
+  {
+   "id": "f0_p8",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A8",
+   "type": "room",
+   "x": 0.0626,
+   "y": 0.6933,
+   "edges": [
+    {
+     "to": "f0_p8_d1",
+     "distance": 6.0
+    }
+   ]
+  },
+  {
+   "id": "f0_p8_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1047,
+   "y": 0.5854,
+   "edges": [
+    {
+     "to": "f0_p8",
+     "distance": 6.0
+    },
+    {
+     "to": "f0_c34",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c34",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1258,
+   "y": 0.5854,
+   "edges": [
+    {
+     "to": "f0_p8_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c33",
+     "distance": 9.0
+    },
+    {
+     "to": "f0_c3",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f0_p9",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1278,
+   "y": 0.1488,
+   "edges": [
+    {
+     "to": "f0_p9_d1",
+     "distance": 4.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p9_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1283,
+   "y": 0.2488,
+   "edges": [
+    {
+     "to": "f0_p9",
+     "distance": 4.1
+    },
+    {
+     "to": "f0_c35",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c35",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1283,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p9_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c2",
+     "distance": 0.2
+    },
+    {
+     "to": "f0_c29",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f0_p10",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1278,
+   "y": 0.8073,
+   "edges": [
+    {
+     "to": "f0_p10_d1",
+     "distance": 4.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p10_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1263,
+   "y": 0.7073,
+   "edges": [
+    {
+     "to": "f0_p10",
+     "distance": 4.1
+    },
+    {
+     "to": "f0_c36",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c36",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1263,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p10_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c3",
+     "distance": 0.1
+    },
+    {
+     "to": "f0_c31",
+     "distance": 3.5
+    }
+   ]
+  },
+  {
+   "id": "f0_p11",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "مختبر A9",
+   "type": "lab",
+   "x": 0.3323,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f0_p11_d1",
+     "distance": 4.8
+    },
+    {
+     "to": "f0_p11_d2",
+     "distance": 4.8
+    }
+   ]
+  },
+  {
+   "id": "f0_p11_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3224,
+   "y": 0.3634,
+   "edges": [
+    {
+     "to": "f0_p11",
+     "distance": 4.8
+    },
+    {
+     "to": "f0_c37",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c37",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3224,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p11_d1",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c30",
+     "distance": 4.7
+    },
+    {
+     "to": "f0_c1",
+     "distance": 3.6
+    }
+   ]
+  },
+  {
+   "id": "f0_p11_d2",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3224,
+   "y": 0.5927,
+   "edges": [
+    {
+     "to": "f0_p11",
+     "distance": 4.8
+    },
+    {
+     "to": "f0_c38",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f0_c38",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3224,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p11_d2",
+     "distance": 2.6
+    },
+    {
+     "to": "f0_c32",
+     "distance": 4.7
+    },
+    {
+     "to": "f0_c4",
+     "distance": 3.6
+    }
+   ]
+  },
+  {
+   "id": "f0_p12",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A10",
+   "type": "room",
+   "x": 0.8181,
+   "y": 0.1488,
+   "edges": [
+    {
+     "to": "f0_p12_d1",
+     "distance": 4.5
+    }
+   ]
+  },
+  {
+   "id": "f0_p12_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8376,
+   "y": 0.2488,
+   "edges": [
+    {
+     "to": "f0_p12",
+     "distance": 4.5
+    },
+    {
+     "to": "f0_c39",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c39",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8376,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p12_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c45",
+     "distance": 3.3
+    },
+    {
+     "to": "f0_c51",
+     "distance": 8.9
+    }
+   ]
+  },
+  {
+   "id": "f0_p13",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A11",
+   "type": "room",
+   "x": 0.749,
+   "y": 0.1488,
+   "edges": [
+    {
+     "to": "f0_p13_d1",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f0_p13_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7257,
+   "y": 0.2488,
+   "edges": [
+    {
+     "to": "f0_p13",
+     "distance": 4.7
+    },
+    {
+     "to": "f0_c40",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c40",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7257,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p13_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c51",
+     "distance": 2.0
+    },
+    {
+     "to": "f0_c47",
+     "distance": 4.9
+    }
+   ]
+  },
+  {
+   "id": "f0_p14",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A12",
+   "type": "room",
+   "x": 0.6648,
+   "y": 0.1488,
+   "edges": [
+    {
+     "to": "f0_p14_d1",
+     "distance": 5.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p14_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6343,
+   "y": 0.2488,
+   "edges": [
+    {
+     "to": "f0_p14",
+     "distance": 5.1
+    },
+    {
+     "to": "f0_c11",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p15",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A13",
+   "type": "room",
+   "x": 0.8181,
+   "y": 0.8073,
+   "edges": [
+    {
+     "to": "f0_p15_d1",
+     "distance": 4.5
+    }
+   ]
+  },
+  {
+   "id": "f0_p15_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8376,
+   "y": 0.7073,
+   "edges": [
+    {
+     "to": "f0_p15",
+     "distance": 4.5
+    },
+    {
+     "to": "f0_c41",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c41",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8376,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p15_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c46",
+     "distance": 3.5
+    },
+    {
+     "to": "f0_c52",
+     "distance": 8.9
+    }
+   ]
+  },
+  {
+   "id": "f0_p16",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A14",
+   "type": "room",
+   "x": 0.749,
+   "y": 0.8073,
+   "edges": [
+    {
+     "to": "f0_p16_d1",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f0_p16_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7257,
+   "y": 0.7073,
+   "edges": [
+    {
+     "to": "f0_p16",
+     "distance": 4.7
+    },
+    {
+     "to": "f0_c42",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c42",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7257,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p16_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c52",
+     "distance": 2.0
+    },
+    {
+     "to": "f0_c48",
+     "distance": 4.9
+    }
+   ]
+  },
+  {
+   "id": "f0_p17",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A15",
+   "type": "room",
+   "x": 0.6648,
+   "y": 0.8073,
+   "edges": [
+    {
+     "to": "f0_p17_d1",
+     "distance": 5.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p17_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6343,
+   "y": 0.7073,
+   "edges": [
+    {
+     "to": "f0_p17",
+     "distance": 5.1
+    },
+    {
+     "to": "f0_c14",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p18",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A16",
+   "type": "room",
+   "x": 0.9372,
+   "y": 0.4518,
+   "edges": [
+    {
+     "to": "f0_p18_d1",
+     "distance": 5.4
+    }
+   ]
+  },
+  {
+   "id": "f0_p18_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8951,
+   "y": 0.3659,
+   "edges": [
+    {
+     "to": "f0_p18",
+     "distance": 5.4
+    },
+    {
+     "to": "f0_c43",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_c43",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.874,
+   "y": 0.3659,
+   "edges": [
+    {
+     "to": "f0_p18_d1",
+     "distance": 2.0
+    },
+    {
+     "to": "f0_c12",
+     "distance": 2.8
+    },
+    {
+     "to": "f0_c44",
+     "distance": 9.0
+    }
+   ]
+  },
+  {
+   "id": "f0_p19",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "قاعه A17",
+   "type": "room",
+   "x": 0.9372,
+   "y": 0.6933,
+   "edges": [
+    {
+     "to": "f0_p19_d1",
+     "distance": 6.0
+    }
+   ]
+  },
+  {
+   "id": "f0_p19_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8951,
+   "y": 0.5854,
+   "edges": [
+    {
+     "to": "f0_p19",
+     "distance": 6.0
+    },
+    {
+     "to": "f0_c44",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_c44",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.874,
+   "y": 0.5854,
+   "edges": [
+    {
+     "to": "f0_p19_d1",
+     "distance": 2.0
+    },
+    {
+     "to": "f0_c43",
+     "distance": 9.0
+    },
+    {
+     "to": "f0_c13",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f0_p20",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.872,
+   "y": 0.1488,
+   "edges": [
+    {
+     "to": "f0_p20_d1",
+     "distance": 4.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p20_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8715,
+   "y": 0.2488,
+   "edges": [
+    {
+     "to": "f0_p20",
+     "distance": 4.1
+    },
+    {
+     "to": "f0_c45",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c45",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8715,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p20_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c12",
+     "distance": 0.2
+    },
+    {
+     "to": "f0_c39",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f0_p21",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.872,
+   "y": 0.8073,
+   "edges": [
+    {
+     "to": "f0_p21_d1",
+     "distance": 4.1
+    }
+   ]
+  },
+  {
+   "id": "f0_p21_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8735,
+   "y": 0.7073,
+   "edges": [
+    {
+     "to": "f0_p21",
+     "distance": 4.1
+    },
+    {
+     "to": "f0_c46",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c46",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8735,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p21_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c13",
+     "distance": 0.1
+    },
+    {
+     "to": "f0_c41",
+     "distance": 3.5
+    }
+   ]
+  },
+  {
+   "id": "f0_p22",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "مختبر A18",
+   "type": "lab",
+   "x": 0.6868,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f0_p22_d1",
+     "distance": 4.8
+    },
+    {
+     "to": "f0_p22_d2",
+     "distance": 4.8
+    }
+   ]
+  },
+  {
+   "id": "f0_p22_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6754,
+   "y": 0.3634,
+   "edges": [
+    {
+     "to": "f0_p22",
+     "distance": 4.8
+    },
+    {
+     "to": "f0_c47",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c47",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6754,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p22_d1",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c40",
+     "distance": 4.9
+    },
+    {
+     "to": "f0_c11",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f0_p22_d2",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6754,
+   "y": 0.5927,
+   "edges": [
+    {
+     "to": "f0_p22",
+     "distance": 4.8
+    },
+    {
+     "to": "f0_c48",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f0_c48",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6754,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p22_d2",
+     "distance": 2.6
+    },
+    {
+     "to": "f0_c42",
+     "distance": 4.9
+    },
+    {
+     "to": "f0_c14",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f0_p23",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "الساحة الداخلية يسار",
+   "type": "room",
+   "x": 0.218,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f0_p23_d1",
+     "distance": 6.5
+    },
+    {
+     "to": "f0_p23_d2",
+     "distance": 6.5
+    }
+   ]
+  },
+  {
+   "id": "f0_p23_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2536,
+   "y": 0.3439,
+   "edges": [
+    {
+     "to": "f0_p23",
+     "distance": 6.5
+    },
+    {
+     "to": "f0_c49",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c49",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2536,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p23_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c29",
+     "distance": 8.9
+    },
+    {
+     "to": "f0_c30",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_p23_d2",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2536,
+   "y": 0.6122,
+   "edges": [
+    {
+     "to": "f0_p23",
+     "distance": 6.5
+    },
+    {
+     "to": "f0_c50",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c50",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2536,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p23_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c31",
+     "distance": 8.9
+    },
+    {
+     "to": "f0_c32",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_p24",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "الساحة الداخلية يمين",
+   "type": "room",
+   "x": 0.7958,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f0_p24_d1",
+     "distance": 7.3
+    },
+    {
+     "to": "f0_p24_d2",
+     "distance": 7.3
+    }
+   ]
+  },
+  {
+   "id": "f0_p24_d1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7462,
+   "y": 0.3439,
+   "edges": [
+    {
+     "to": "f0_p24",
+     "distance": 7.3
+    },
+    {
+     "to": "f0_c51",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c51",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7462,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_p24_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c39",
+     "distance": 8.9
+    },
+    {
+     "to": "f0_c40",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_p24_d2",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7462,
+   "y": 0.6122,
+   "edges": [
+    {
+     "to": "f0_p24",
+     "distance": 7.3
+    },
+    {
+     "to": "f0_c52",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c52",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7462,
+   "y": 0.6573,
+   "edges": [
+    {
+     "to": "f0_p24_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c41",
+     "distance": 8.9
+    },
+    {
+     "to": "f0_c42",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_wstairs",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "درج الجناح اليسار",
+   "type": "stairs",
+   "x": 0.0883,
+   "y": 0.2341,
+   "group": "درج الجناح اليسار",
+   "edges": [
+    {
+     "to": "f0_c53",
+     "distance": 2.7
+    },
+    {
+     "to": "fb_wstairs",
+     "distance": 12
+    },
+    {
+     "to": "f1_wstairs",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f0_c53",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0883,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_wstairs",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c0",
+     "distance": 1.4
+    },
+    {
+     "to": "f0_c2",
+     "distance": 3.7
+    }
+   ]
+  },
+  {
+   "id": "f0_estairs",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "درج الجناح اليمين",
+   "type": "stairs",
+   "x": 0.9115,
+   "y": 0.2341,
+   "group": "درج الجناح اليمين",
+   "edges": [
+    {
+     "to": "f0_c54",
+     "distance": 2.7
+    },
+    {
+     "to": "f1_estairs",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f0_c54",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9115,
+   "y": 0.2988,
+   "edges": [
+    {
+     "to": "f0_estairs",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c26",
+     "distance": 0.6
+    },
+    {
+     "to": "f0_c12",
+     "distance": 3.7
+    }
+   ]
+  },
+  {
+   "id": "f0_hstairs1",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "درج البهو فوق",
+   "type": "stairs",
+   "x": 0.4302,
+   "y": 0.3122,
+   "group": "درج البهو فوق",
+   "edges": [
+    {
+     "to": "f0_hstairs1_m",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_hstairs1",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f0_hstairs1_m",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4446,
+   "y": 0.3451,
+   "edges": [
+    {
+     "to": "f0_hstairs1",
+     "distance": 1.9
+    },
+    {
+     "to": "f0_c55",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c55",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4648,
+   "y": 0.3932,
+   "edges": [
+    {
+     "to": "f0_hstairs1_m",
+     "distance": 2.8
+    },
+    {
+     "to": "f0_c7",
+     "distance": 4.9
+    },
+    {
+     "to": "f0_c20",
+     "distance": 4.8
+    }
+   ]
+  },
+  {
+   "id": "f0_hstairs2",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "درج البهو تحت",
+   "type": "stairs",
+   "x": 0.5696,
+   "y": 0.6439,
+   "group": "درج البهو تحت",
+   "edges": [
+    {
+     "to": "f0_hstairs2_m",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_hstairs2",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f0_hstairs2_m",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5552,
+   "y": 0.611,
+   "edges": [
+    {
+     "to": "f0_hstairs2",
+     "distance": 1.9
+    },
+    {
+     "to": "f0_c56",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c56",
+   "buildingId": "engineering",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.535,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f0_hstairs2_m",
+     "distance": 2.8
+    },
+    {
+     "to": "f0_c17",
+     "distance": 4.9
+    },
+    {
+     "to": "f0_c21",
+     "distance": 4.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c0",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1283,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p28_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f1_c14",
+     "distance": 5.6
+    },
+    {
+     "to": "f1_c2",
+     "distance": 4.4
+    }
+   ]
+  },
+  {
+   "id": "f1_c1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3696,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p5_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f1_c21",
+     "distance": 4.6
+    },
+    {
+     "to": "f1_c22",
+     "distance": 6.0
+    }
+   ]
+  },
+  {
+   "id": "f1_c2",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1283,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f1_c0",
+     "distance": 4.4
+    },
+    {
+     "to": "f1_c40",
+     "distance": 3.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c3",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f1_c40",
+     "distance": 0.6
+    },
+    {
+     "to": "f1_c30",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c4",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_c34",
+     "distance": 1.0
+    },
+    {
+     "to": "f1_c39",
+     "distance": 5.5
+    }
+   ]
+  },
+  {
+   "id": "f1_c5",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3696,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p18_d1",
+     "distance": 2.7
+    },
+    {
+     "to": "f1_c29",
+     "distance": 1.5
+    },
+    {
+     "to": "f1_c9",
+     "distance": 6.5
+    }
+   ]
+  },
+  {
+   "id": "f1_c6",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3737,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f1_p30_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f1_c22",
+     "distance": 1.3
+    },
+    {
+     "to": "f1_c7",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c7",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4045,
+   "y": 0.4463,
+   "edges": [
+    {
+     "to": "f1_c6",
+     "distance": 4.2
+    },
+    {
+     "to": "f1_c8",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f1_c8",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4292,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f1_c7",
+     "distance": 2.7
+    },
+    {
+     "to": "f1_c10",
+     "distance": 2.7
+    },
+    {
+     "to": "f1_c41",
+     "distance": 4.9
+    },
+    {
+     "to": "f1_c13",
+     "distance": 9.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c9",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3737,
+   "y": 0.5829,
+   "edges": [
+    {
+     "to": "f1_p30_d2",
+     "distance": 2.1
+    },
+    {
+     "to": "f1_c5",
+     "distance": 6.5
+    },
+    {
+     "to": "f1_c10",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c10",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4045,
+   "y": 0.5098,
+   "edges": [
+    {
+     "to": "f1_c9",
+     "distance": 4.2
+    },
+    {
+     "to": "f1_c8",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f1_c11",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4999,
+   "y": 0.3098,
+   "edges": [
+    {
+     "to": "f1_c41",
+     "distance": 4.8
+    },
+    {
+     "to": "f1_c12",
+     "distance": 9.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c12",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5706,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f1_c11",
+     "distance": 9.8
+    },
+    {
+     "to": "f1_c42",
+     "distance": 4.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c13",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4999,
+   "y": 0.6463,
+   "edges": [
+    {
+     "to": "f1_c42",
+     "distance": 4.8
+    },
+    {
+     "to": "f1_c8",
+     "distance": 9.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C1",
+   "type": "office",
+   "x": 0.1704,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f1_p1_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p1_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1858,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f1_p1",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c14",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c14",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1858,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p1_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c0",
+     "distance": 5.6
+    },
+    {
+     "to": "f1_c18",
+     "distance": 0.2
+    }
+   ]
+  },
+  {
+   "id": "f1_p2",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C2",
+   "type": "office",
+   "x": 0.2166,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f1_p2_d1",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f1_p2_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2033,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f1_p2",
+     "distance": 2.7
+    },
+    {
+     "to": "f1_c15",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c15",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2033,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p2_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c18",
+     "distance": 1.5
+    },
+    {
+     "to": "f1_c19",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p3",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C3",
+   "type": "office",
+   "x": 0.2613,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f1_p3_d1",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f1_p3_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2505,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f1_p3",
+     "distance": 2.6
+    },
+    {
+     "to": "f1_c16",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c16",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2505,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p3_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c19",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c20",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f1_p4",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C4",
+   "type": "office",
+   "x": 0.3178,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f1_p4_d1",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f1_p4_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2926,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f1_p4",
+     "distance": 3.4
+    },
+    {
+     "to": "f1_c17",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c17",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2926,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p4_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c20",
+     "distance": 1.4
+    },
+    {
+     "to": "f1_c21",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f1_p5",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C5",
+   "type": "office",
+   "x": 0.3686,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f1_p5_d1",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f1_p5_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3747,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f1_p5",
+     "distance": 2.4
+    },
+    {
+     "to": "f1_c1",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f1_p6",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C6",
+   "type": "office",
+   "x": 0.1709,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f1_p6_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f1_p6_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1879,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f1_p6",
+     "distance": 2.9
+    },
+    {
+     "to": "f1_c18",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c18",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1879,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p6_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c14",
+     "distance": 0.2
+    },
+    {
+     "to": "f1_c15",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f1_p7",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C7",
+   "type": "office",
+   "x": 0.2177,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f1_p7_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p7_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.232,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f1_p7",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c19",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c19",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.232,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p7_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c15",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c16",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p8",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C8",
+   "type": "office",
+   "x": 0.2628,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f1_p8_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f1_p8_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2782,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f1_p8",
+     "distance": 2.9
+    },
+    {
+     "to": "f1_c20",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c20",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2782,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p8_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c16",
+     "distance": 2.7
+    },
+    {
+     "to": "f1_c17",
+     "distance": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f1_p9",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C9",
+   "type": "office",
+   "x": 0.308,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f1_p9_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p9_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3224,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f1_p9",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c21",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c21",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3224,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f1_p9_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c17",
+     "distance": 2.9
+    },
+    {
+     "to": "f1_c1",
+     "distance": 4.6
+    }
+   ]
+  },
+  {
+   "id": "f1_p10",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C10",
+   "type": "office",
+   "x": 0.3423,
+   "y": 0.285,
+   "edges": [
+    {
+     "to": "f1_p10_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f1_p10_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.348,
+   "y": 0.3439,
+   "edges": [
+    {
+     "to": "f1_p10",
+     "distance": 2.5
+    },
+    {
+     "to": "f1_c22",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f1_c22",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.373,
+   "y": 0.3407,
+   "edges": [
+    {
+     "to": "f1_p10_d1",
+     "distance": 2.4
+    },
+    {
+     "to": "f1_c1",
+     "distance": 6.0
+    },
+    {
+     "to": "f1_c6",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f1_p11",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C11",
+   "type": "office",
+   "x": 0.172,
+   "y": 0.661,
+   "edges": [
+    {
+     "to": "f1_p11_d1",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f1_p11_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1674,
+   "y": 0.7098,
+   "edges": [
+    {
+     "to": "f1_p11",
+     "distance": 2.1
+    },
+    {
+     "to": "f1_c23",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f1_c23",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1674,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p11_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f1_c39",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c24",
+     "distance": 4.6
+    }
+   ]
+  },
+  {
+   "id": "f1_p12",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C12",
+   "type": "office",
+   "x": 0.2192,
+   "y": 0.661,
+   "edges": [
+    {
+     "to": "f1_p12_d1",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f1_p12_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2146,
+   "y": 0.7098,
+   "edges": [
+    {
+     "to": "f1_p12",
+     "distance": 2.0
+    },
+    {
+     "to": "f1_c24",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f1_c24",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2146,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p12_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f1_c23",
+     "distance": 4.6
+    },
+    {
+     "to": "f1_c27",
+     "distance": 3.7
+    }
+   ]
+  },
+  {
+   "id": "f1_p13",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C13",
+   "type": "office",
+   "x": 0.2546,
+   "y": 0.661,
+   "edges": [
+    {
+     "to": "f1_p13_d1",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f1_p13_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2587,
+   "y": 0.7098,
+   "edges": [
+    {
+     "to": "f1_p13",
+     "distance": 2.0
+    },
+    {
+     "to": "f1_c25",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f1_c25",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2587,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p13_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f1_c27",
+     "distance": 0.6
+    },
+    {
+     "to": "f1_c28",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p14",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "قاعه C14",
+   "type": "room",
+   "x": 0.3096,
+   "y": 0.6487,
+   "edges": [
+    {
+     "to": "f1_p14_d1",
+     "distance": 4.4
+    }
+   ]
+  },
+  {
+   "id": "f1_p14_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.347,
+   "y": 0.7098,
+   "edges": [
+    {
+     "to": "f1_p14",
+     "distance": 4.4
+    },
+    {
+     "to": "f1_c26",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f1_c26",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.347,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p14_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f1_c28",
+     "distance": 6.8
+    },
+    {
+     "to": "f1_c29",
+     "distance": 0.7
+    }
+   ]
+  },
+  {
+   "id": "f1_p15",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "قاعه C15",
+   "type": "room",
+   "x": 0.1997,
+   "y": 0.8402,
+   "edges": [
+    {
+     "to": "f1_p15_d1",
+     "distance": 5.6
+    }
+   ]
+  },
+  {
+   "id": "f1_p15_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2526,
+   "y": 0.7878,
+   "edges": [
+    {
+     "to": "f1_p15",
+     "distance": 5.6
+    },
+    {
+     "to": "f1_c27",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c27",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2526,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p15_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c24",
+     "distance": 3.7
+    },
+    {
+     "to": "f1_c25",
+     "distance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "f1_p16",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C16",
+   "type": "office",
+   "x": 0.2695,
+   "y": 0.8585,
+   "edges": [
+    {
+     "to": "f1_p16_d1",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f1_p16_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2772,
+   "y": 0.8098,
+   "edges": [
+    {
+     "to": "f1_p16",
+     "distance": 2.1
+    },
+    {
+     "to": "f1_c28",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c28",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2772,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p16_d1",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c25",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c26",
+     "distance": 6.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p17",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "قاعه C17",
+   "type": "room",
+   "x": 0.3203,
+   "y": 0.8402,
+   "edges": [
+    {
+     "to": "f1_p17_d1",
+     "distance": 3.9
+    }
+   ]
+  },
+  {
+   "id": "f1_p17_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3542,
+   "y": 0.7878,
+   "edges": [
+    {
+     "to": "f1_p17",
+     "distance": 3.9
+    },
+    {
+     "to": "f1_c29",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c29",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3542,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p17_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c26",
+     "distance": 0.7
+    },
+    {
+     "to": "f1_c5",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f1_p18",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C18",
+   "type": "office",
+   "x": 0.3696,
+   "y": 0.8561,
+   "edges": [
+    {
+     "to": "f1_p18_d1",
+     "distance": 2.2
+    }
+   ]
+  },
+  {
+   "id": "f1_p18_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3778,
+   "y": 0.8049,
+   "edges": [
+    {
+     "to": "f1_p18",
+     "distance": 2.2
+    },
+    {
+     "to": "f1_c5",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f1_p19",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C19",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.3427,
+   "edges": [
+    {
+     "to": "f1_p19_d1",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f1_p19_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f1_p19",
+     "distance": 2.7
+    },
+    {
+     "to": "f1_c30",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c30",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f1_p19_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c3",
+     "distance": 2.9
+    },
+    {
+     "to": "f1_c35",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f1_p20",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C20",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.4476,
+   "edges": [
+    {
+     "to": "f1_p20_d1",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f1_p20_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.4756,
+   "edges": [
+    {
+     "to": "f1_p20",
+     "distance": 2.6
+    },
+    {
+     "to": "f1_c31",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c31",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.4756,
+   "edges": [
+    {
+     "to": "f1_p20_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c36",
+     "distance": 0.6
+    },
+    {
+     "to": "f1_c32",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p21",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C21",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.5549,
+   "edges": [
+    {
+     "to": "f1_p21_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p21_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.5195,
+   "edges": [
+    {
+     "to": "f1_p21",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c32",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c32",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.5195,
+   "edges": [
+    {
+     "to": "f1_p21_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c31",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c37",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f1_p22",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C22",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.65,
+   "edges": [
+    {
+     "to": "f1_p22_d1",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f1_p22_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.6659,
+   "edges": [
+    {
+     "to": "f1_p22",
+     "distance": 2.4
+    },
+    {
+     "to": "f1_c33",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c33",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.6659,
+   "edges": [
+    {
+     "to": "f1_p22_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c37",
+     "distance": 4.0
+    },
+    {
+     "to": "f1_c38",
+     "distance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "f1_p23",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C23",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.7585,
+   "edges": [
+    {
+     "to": "f1_p23_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f1_p23_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.7171,
+   "edges": [
+    {
+     "to": "f1_p23",
+     "distance": 2.9
+    },
+    {
+     "to": "f1_c34",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c34",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.7171,
+   "edges": [
+    {
+     "to": "f1_p23_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c38",
+     "distance": 1.5
+    },
+    {
+     "to": "f1_c4",
+     "distance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "f1_p24",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C24",
+   "type": "office",
+   "x": 0.1196,
+   "y": 0.3878,
+   "edges": [
+    {
+     "to": "f1_p24_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p24_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0945,
+   "y": 0.4195,
+   "edges": [
+    {
+     "to": "f1_p24",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c35",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c35",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.4195,
+   "edges": [
+    {
+     "to": "f1_p24_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c30",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c36",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f1_p25",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C25",
+   "type": "office",
+   "x": 0.1196,
+   "y": 0.4927,
+   "edges": [
+    {
+     "to": "f1_p25_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p25_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0945,
+   "y": 0.461,
+   "edges": [
+    {
+     "to": "f1_p25",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c36",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c36",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.461,
+   "edges": [
+    {
+     "to": "f1_p25_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c35",
+     "distance": 1.7
+    },
+    {
+     "to": "f1_c31",
+     "distance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "f1_p26",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C26",
+   "type": "office",
+   "x": 0.1196,
+   "y": 0.6012,
+   "edges": [
+    {
+     "to": "f1_p26_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p26_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0945,
+   "y": 0.5683,
+   "edges": [
+    {
+     "to": "f1_p26",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c37",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c37",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.5683,
+   "edges": [
+    {
+     "to": "f1_p26_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c32",
+     "distance": 2.0
+    },
+    {
+     "to": "f1_c33",
+     "distance": 4.0
+    }
+   ]
+  },
+  {
+   "id": "f1_p27",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مكتب C27",
+   "type": "office",
+   "x": 0.1196,
+   "y": 0.6841,
+   "edges": [
+    {
+     "to": "f1_p27_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f1_p27_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0945,
+   "y": 0.6805,
+   "edges": [
+    {
+     "to": "f1_p27",
+     "distance": 2.5
+    },
+    {
+     "to": "f1_c38",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_c38",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.6805,
+   "edges": [
+    {
+     "to": "f1_p27_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c33",
+     "distance": 0.6
+    },
+    {
+     "to": "f1_c34",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f1_p28",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1278,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f1_p28_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f1_p28_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1201,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f1_p28",
+     "distance": 2.5
+    },
+    {
+     "to": "f1_c0",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f1_p29",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1278,
+   "y": 0.8402,
+   "edges": [
+    {
+     "to": "f1_p29_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f1_p29_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1386,
+   "y": 0.7732,
+   "edges": [
+    {
+     "to": "f1_p29",
+     "distance": 2.9
+    },
+    {
+     "to": "f1_c39",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f1_c39",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1386,
+   "y": 0.7415,
+   "edges": [
+    {
+     "to": "f1_p29_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f1_c4",
+     "distance": 5.5
+    },
+    {
+     "to": "f1_c23",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_p30",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "مختبر C28",
+   "type": "lab",
+   "x": 0.3323,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f1_p30_d1",
+     "distance": 4.0
+    },
+    {
+     "to": "f1_p30_d2",
+     "distance": 4.0
+    }
+   ]
+  },
+  {
+   "id": "f1_p30_d1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3552,
+   "y": 0.3976,
+   "edges": [
+    {
+     "to": "f1_p30",
+     "distance": 4.0
+    },
+    {
+     "to": "f1_c6",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f1_p30_d2",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3552,
+   "y": 0.5585,
+   "edges": [
+    {
+     "to": "f1_p30",
+     "distance": 4.0
+    },
+    {
+     "to": "f1_c9",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f1_wstairs",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "درج الجناح اليسار",
+   "type": "stairs",
+   "x": 0.0883,
+   "y": 0.2341,
+   "group": "درج الجناح اليسار",
+   "edges": [
+    {
+     "to": "f1_c40",
+     "distance": 2.8
+    },
+    {
+     "to": "f0_wstairs",
+     "distance": 12
+    },
+    {
+     "to": "f2_wstairs",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f1_c40",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0883,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f1_wstairs",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c3",
+     "distance": 0.6
+    },
+    {
+     "to": "f1_c2",
+     "distance": 3.9
+    }
+   ]
+  },
+  {
+   "id": "f1_estairs",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "درج الجناح اليمين",
+   "type": "stairs",
+   "x": 0.9115,
+   "y": 0.2341,
+   "group": "درج الجناح اليمين",
+   "edges": [
+    {
+     "to": "f0_estairs",
+     "distance": 12
+    },
+    {
+     "to": "f2_estairs",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f1_hstairs1",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "درج البهو فوق",
+   "type": "stairs",
+   "x": 0.4302,
+   "y": 0.3122,
+   "group": "درج البهو فوق",
+   "edges": [
+    {
+     "to": "f1_hstairs1_m",
+     "distance": 1.9
+    },
+    {
+     "to": "f0_hstairs1",
+     "distance": 12
+    },
+    {
+     "to": "f2_hstairs1",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f1_hstairs1_m",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4446,
+   "y": 0.3451,
+   "edges": [
+    {
+     "to": "f1_hstairs1",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c41",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c41",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4648,
+   "y": 0.3932,
+   "edges": [
+    {
+     "to": "f1_hstairs1_m",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c8",
+     "distance": 4.9
+    },
+    {
+     "to": "f1_c11",
+     "distance": 4.8
+    }
+   ]
+  },
+  {
+   "id": "f1_hstairs2",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "درج البهو تحت",
+   "type": "stairs",
+   "x": 0.5696,
+   "y": 0.6439,
+   "group": "درج البهو تحت",
+   "edges": [
+    {
+     "to": "f1_hstairs2_m",
+     "distance": 1.9
+    },
+    {
+     "to": "f0_hstairs2",
+     "distance": 12
+    },
+    {
+     "to": "f2_hstairs2",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f1_hstairs2_m",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5552,
+   "y": 0.611,
+   "edges": [
+    {
+     "to": "f1_hstairs2",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c42",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c42",
+   "buildingId": "engineering",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.535,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f1_hstairs2_m",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_c12",
+     "distance": 4.9
+    },
+    {
+     "to": "f1_c13",
+     "distance": 4.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c0",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1283,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p30_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f2_c24",
+     "distance": 5.6
+    },
+    {
+     "to": "f2_c2",
+     "distance": 4.4
+    }
+   ]
+  },
+  {
+   "id": "f2_c1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3696,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p5_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c31",
+     "distance": 4.6
+    },
+    {
+     "to": "f2_c32",
+     "distance": 6.0
+    }
+   ]
+  },
+  {
+   "id": "f2_c2",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1283,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f2_c0",
+     "distance": 4.4
+    },
+    {
+     "to": "f2_c80",
+     "distance": 3.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c3",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f2_c80",
+     "distance": 0.6
+    },
+    {
+     "to": "f2_c42",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c4",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_c46",
+     "distance": 1.1
+    },
+    {
+     "to": "f2_c51",
+     "distance": 4.5
+    }
+   ]
+  },
+  {
+   "id": "f2_c5",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3696,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_c41",
+     "distance": 2.6
+    },
+    {
+     "to": "f2_c37",
+     "distance": 6.0
+    }
+   ]
+  },
+  {
+   "id": "f2_c6",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3737,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f2_p32_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f2_c32",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c7",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c7",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4045,
+   "y": 0.4463,
+   "edges": [
+    {
+     "to": "f2_c6",
+     "distance": 4.2
+    },
+    {
+     "to": "f2_c8",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_c8",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4292,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f2_c7",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c10",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c82",
+     "distance": 4.9
+    },
+    {
+     "to": "f2_c23",
+     "distance": 9.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c9",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3737,
+   "y": 0.5829,
+   "edges": [
+    {
+     "to": "f2_p32_d2",
+     "distance": 2.1
+    },
+    {
+     "to": "f2_c37",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c10",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c10",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4045,
+   "y": 0.5098,
+   "edges": [
+    {
+     "to": "f2_c9",
+     "distance": 4.2
+    },
+    {
+     "to": "f2_c8",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_c11",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8715,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p62_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f2_c52",
+     "distance": 5.8
+    },
+    {
+     "to": "f2_c13",
+     "distance": 4.4
+    }
+   ]
+  },
+  {
+   "id": "f2_c12",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6302,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_c60",
+     "distance": 2.6
+    },
+    {
+     "to": "f2_c56",
+     "distance": 6.0
+    }
+   ]
+  },
+  {
+   "id": "f2_c13",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8715,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f2_c11",
+     "distance": 4.4
+    },
+    {
+     "to": "f2_c81",
+     "distance": 3.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c14",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f2_c81",
+     "distance": 0.6
+    },
+    {
+     "to": "f2_c70",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c15",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_c74",
+     "distance": 1.1
+    },
+    {
+     "to": "f2_c79",
+     "distance": 4.5
+    }
+   ]
+  },
+  {
+   "id": "f2_c16",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6302,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p47_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c68",
+     "distance": 4.6
+    },
+    {
+     "to": "f2_c69",
+     "distance": 6.0
+    }
+   ]
+  },
+  {
+   "id": "f2_c17",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6261,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f2_p64_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f2_c56",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c18",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c18",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5953,
+   "y": 0.4463,
+   "edges": [
+    {
+     "to": "f2_c17",
+     "distance": 4.2
+    },
+    {
+     "to": "f2_c19",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_c19",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5706,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f2_c18",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c21",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c22",
+     "distance": 9.8
+    },
+    {
+     "to": "f2_c83",
+     "distance": 4.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c20",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6261,
+   "y": 0.5829,
+   "edges": [
+    {
+     "to": "f2_c69",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c21",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c21",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5953,
+   "y": 0.5098,
+   "edges": [
+    {
+     "to": "f2_c20",
+     "distance": 4.2
+    },
+    {
+     "to": "f2_c19",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_c22",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4999,
+   "y": 0.3098,
+   "edges": [
+    {
+     "to": "f2_c82",
+     "distance": 4.8
+    },
+    {
+     "to": "f2_c19",
+     "distance": 9.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c23",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4999,
+   "y": 0.6463,
+   "edges": [
+    {
+     "to": "f2_c83",
+     "distance": 4.8
+    },
+    {
+     "to": "f2_c8",
+     "distance": 9.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D1",
+   "type": "office",
+   "x": 0.1704,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p1_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p1_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1858,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p1",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c24",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c24",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1858,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p1_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c0",
+     "distance": 5.6
+    },
+    {
+     "to": "f2_c28",
+     "distance": 0.2
+    }
+   ]
+  },
+  {
+   "id": "f2_p2",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D2",
+   "type": "office",
+   "x": 0.2166,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p2_d1",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p2_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2033,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p2",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c25",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c25",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2033,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p2_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c28",
+     "distance": 1.5
+    },
+    {
+     "to": "f2_c29",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p3",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D3",
+   "type": "office",
+   "x": 0.2613,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p3_d1",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p3_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2505,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p3",
+     "distance": 2.6
+    },
+    {
+     "to": "f2_c26",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c26",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2505,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p3_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c29",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c30",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p4",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D4",
+   "type": "office",
+   "x": 0.3178,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p4_d1",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f2_p4_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2926,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p4",
+     "distance": 3.4
+    },
+    {
+     "to": "f2_c27",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c27",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2926,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p4_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c30",
+     "distance": 1.4
+    },
+    {
+     "to": "f2_c31",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p5",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D5",
+   "type": "office",
+   "x": 0.3686,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p5_d1",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f2_p5_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3747,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p5",
+     "distance": 2.4
+    },
+    {
+     "to": "f2_c1",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_p6",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D6",
+   "type": "office",
+   "x": 0.1709,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f2_p6_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p6_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1879,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f2_p6",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c28",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c28",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1879,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p6_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c24",
+     "distance": 0.2
+    },
+    {
+     "to": "f2_c25",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p7",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D7",
+   "type": "office",
+   "x": 0.2177,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f2_p7_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p7_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.232,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f2_p7",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c29",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c29",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.232,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p7_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c25",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c26",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p8",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D8",
+   "type": "office",
+   "x": 0.2628,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f2_p8_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p8_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2782,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f2_p8",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c30",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c30",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2782,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p8_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c26",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c27",
+     "distance": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f2_p9",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D9",
+   "type": "office",
+   "x": 0.308,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f2_p9_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p9_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3224,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f2_p9",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c31",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c31",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3224,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p9_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c27",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c1",
+     "distance": 4.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p10",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D10",
+   "type": "office",
+   "x": 0.3423,
+   "y": 0.285,
+   "edges": [
+    {
+     "to": "f2_p10_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p10_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.348,
+   "y": 0.3439,
+   "edges": [
+    {
+     "to": "f2_p10",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c32",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f2_c32",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.373,
+   "y": 0.3407,
+   "edges": [
+    {
+     "to": "f2_p10_d1",
+     "distance": 2.4
+    },
+    {
+     "to": "f2_c1",
+     "distance": 6.0
+    },
+    {
+     "to": "f2_c6",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_p11",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D11",
+   "type": "office",
+   "x": 0.1709,
+   "y": 0.6713,
+   "edges": [
+    {
+     "to": "f2_p11_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p11_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1879,
+   "y": 0.7305,
+   "edges": [
+    {
+     "to": "f2_p11",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c33",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c33",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1879,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p11_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_p16_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c51",
+     "distance": 5.9
+    },
+    {
+     "to": "f2_c38",
+     "distance": 1.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p12",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D12",
+   "type": "office",
+   "x": 0.2177,
+   "y": 0.6713,
+   "edges": [
+    {
+     "to": "f2_p12_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p12_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.232,
+   "y": 0.7305,
+   "edges": [
+    {
+     "to": "f2_p12",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c34",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c34",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.232,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p12_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c38",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c39",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p13",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D13",
+   "type": "office",
+   "x": 0.2644,
+   "y": 0.6713,
+   "edges": [
+    {
+     "to": "f2_p13_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p13_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2803,
+   "y": 0.7305,
+   "edges": [
+    {
+     "to": "f2_p13",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c35",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c35",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2803,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p13_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c39",
+     "distance": 3.0
+    },
+    {
+     "to": "f2_c40",
+     "distance": 1.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p14",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D14",
+   "type": "office",
+   "x": 0.3106,
+   "y": 0.6713,
+   "edges": [
+    {
+     "to": "f2_p14_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p14_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3244,
+   "y": 0.7305,
+   "edges": [
+    {
+     "to": "f2_p14",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c36",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c36",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3244,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p14_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c40",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c41",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p15",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D15",
+   "type": "office",
+   "x": 0.3444,
+   "y": 0.6711,
+   "edges": [
+    {
+     "to": "f2_p15_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p15_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3501,
+   "y": 0.6122,
+   "edges": [
+    {
+     "to": "f2_p15",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c37",
+     "distance": 2.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c37",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.373,
+   "y": 0.6152,
+   "edges": [
+    {
+     "to": "f2_p15_d1",
+     "distance": 2.2
+    },
+    {
+     "to": "f2_c5",
+     "distance": 6.0
+    },
+    {
+     "to": "f2_c9",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_p16",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D16",
+   "type": "office",
+   "x": 0.172,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p16_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p16_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1879,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p16",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c33",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_p17",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D17",
+   "type": "office",
+   "x": 0.2197,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p17_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p17_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2043,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p17",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c38",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c38",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2043,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p17_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c33",
+     "distance": 1.6
+    },
+    {
+     "to": "f2_c34",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p18",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D18",
+   "type": "office",
+   "x": 0.2659,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p18_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p18_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2495,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p18",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c39",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c39",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2495,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p18_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c34",
+     "distance": 1.7
+    },
+    {
+     "to": "f2_c35",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f2_p19",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D19",
+   "type": "office",
+   "x": 0.3121,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p19_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p19_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2967,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p19",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c40",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c40",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2967,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p19_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c35",
+     "distance": 1.6
+    },
+    {
+     "to": "f2_c36",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p20",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D20",
+   "type": "office",
+   "x": 0.3599,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p20_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p20_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3429,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p20",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c41",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c41",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3429,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p20_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c36",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c5",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p21",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D21",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.3427,
+   "edges": [
+    {
+     "to": "f2_p21_d1",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p21_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f2_p21",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c42",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c42",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f2_p21_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c3",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c47",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p22",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D22",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.4476,
+   "edges": [
+    {
+     "to": "f2_p22_d1",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p22_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.4756,
+   "edges": [
+    {
+     "to": "f2_p22",
+     "distance": 2.6
+    },
+    {
+     "to": "f2_c43",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c43",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.4756,
+   "edges": [
+    {
+     "to": "f2_p22_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c48",
+     "distance": 0.6
+    },
+    {
+     "to": "f2_c44",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p23",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D23",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.5549,
+   "edges": [
+    {
+     "to": "f2_p23_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p23_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.5195,
+   "edges": [
+    {
+     "to": "f2_p23",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c44",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c44",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.5195,
+   "edges": [
+    {
+     "to": "f2_p23_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c43",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c49",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f2_p24",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D24",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.6622,
+   "edges": [
+    {
+     "to": "f2_p24_d1",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p24_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.6293,
+   "edges": [
+    {
+     "to": "f2_p24",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c45",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c45",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.6293,
+   "edges": [
+    {
+     "to": "f2_p24_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c49",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c50",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f2_p25",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D25",
+   "type": "office",
+   "x": 0.0447,
+   "y": 0.7707,
+   "edges": [
+    {
+     "to": "f2_p25_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p25_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0688,
+   "y": 0.7341,
+   "edges": [
+    {
+     "to": "f2_p25",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c46",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c46",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.7341,
+   "edges": [
+    {
+     "to": "f2_p25_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c50",
+     "distance": 2.2
+    },
+    {
+     "to": "f2_c4",
+     "distance": 1.1
+    }
+   ]
+  },
+  {
+   "id": "f2_p26",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D26",
+   "type": "office",
+   "x": 0.1196,
+   "y": 0.3878,
+   "edges": [
+    {
+     "to": "f2_p26_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p26_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0945,
+   "y": 0.4195,
+   "edges": [
+    {
+     "to": "f2_p26",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c47",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c47",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.4195,
+   "edges": [
+    {
+     "to": "f2_p26_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c42",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c48",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p27",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D27",
+   "type": "office",
+   "x": 0.1196,
+   "y": 0.4927,
+   "edges": [
+    {
+     "to": "f2_p27_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p27_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0945,
+   "y": 0.461,
+   "edges": [
+    {
+     "to": "f2_p27",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c48",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c48",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.461,
+   "edges": [
+    {
+     "to": "f2_p27_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c47",
+     "distance": 1.7
+    },
+    {
+     "to": "f2_c43",
+     "distance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p28",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D28",
+   "type": "office",
+   "x": 0.1196,
+   "y": 0.6012,
+   "edges": [
+    {
+     "to": "f2_p28_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p28_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0945,
+   "y": 0.5683,
+   "edges": [
+    {
+     "to": "f2_p28",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c49",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c49",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.5683,
+   "edges": [
+    {
+     "to": "f2_p28_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c44",
+     "distance": 2.0
+    },
+    {
+     "to": "f2_c45",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p29",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D29",
+   "type": "office",
+   "x": 0.1196,
+   "y": 0.6841,
+   "edges": [
+    {
+     "to": "f2_p29_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p29_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0945,
+   "y": 0.6805,
+   "edges": [
+    {
+     "to": "f2_p29",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c50",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c50",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0816,
+   "y": 0.6805,
+   "edges": [
+    {
+     "to": "f2_p29_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c45",
+     "distance": 2.1
+    },
+    {
+     "to": "f2_c46",
+     "distance": 2.2
+    }
+   ]
+  },
+  {
+   "id": "f2_p30",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1278,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p30_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p30_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1201,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p30",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c0",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p31",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1278,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p31_d1",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f2_p31_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1273,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p31",
+     "distance": 2.4
+    },
+    {
+     "to": "f2_c51",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c51",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1273,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p31_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c4",
+     "distance": 4.5
+    },
+    {
+     "to": "f2_c33",
+     "distance": 5.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p32",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مختبر D30",
+   "type": "lab",
+   "x": 0.3323,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f2_p32_d1",
+     "distance": 4.0
+    },
+    {
+     "to": "f2_p32_d2",
+     "distance": 4.0
+    }
+   ]
+  },
+  {
+   "id": "f2_p32_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3552,
+   "y": 0.3976,
+   "edges": [
+    {
+     "to": "f2_p32",
+     "distance": 4.0
+    },
+    {
+     "to": "f2_c6",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f2_p32_d2",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3552,
+   "y": 0.5585,
+   "edges": [
+    {
+     "to": "f2_p32",
+     "distance": 4.0
+    },
+    {
+     "to": "f2_c9",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f2_p33",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D31",
+   "type": "office",
+   "x": 0.8289,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f2_p33_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p33_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8119,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f2_p33",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c52",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c52",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8119,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p33_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_p38_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c11",
+     "distance": 5.8
+    },
+    {
+     "to": "f2_c57",
+     "distance": 1.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p34",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D32",
+   "type": "office",
+   "x": 0.7821,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f2_p34_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p34_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7678,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f2_p34",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c53",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c53",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7678,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p34_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c57",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c58",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p35",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D33",
+   "type": "office",
+   "x": 0.7354,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f2_p35_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p35_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7195,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f2_p35",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c54",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c54",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7195,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p35_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c58",
+     "distance": 3.0
+    },
+    {
+     "to": "f2_c59",
+     "distance": 1.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p36",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D34",
+   "type": "office",
+   "x": 0.6892,
+   "y": 0.2848,
+   "edges": [
+    {
+     "to": "f2_p36_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p36_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6754,
+   "y": 0.2256,
+   "edges": [
+    {
+     "to": "f2_p36",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c55",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c55",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6754,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p36_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c59",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c60",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p37",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D35",
+   "type": "office",
+   "x": 0.6554,
+   "y": 0.285,
+   "edges": [
+    {
+     "to": "f2_p37_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p37_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6497,
+   "y": 0.3439,
+   "edges": [
+    {
+     "to": "f2_p37",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c56",
+     "distance": 2.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c56",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6268,
+   "y": 0.3409,
+   "edges": [
+    {
+     "to": "f2_p37_d1",
+     "distance": 2.2
+    },
+    {
+     "to": "f2_c12",
+     "distance": 6.0
+    },
+    {
+     "to": "f2_c17",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_p38",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D36",
+   "type": "office",
+   "x": 0.8278,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p38_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p38_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8119,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p38",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c52",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_p39",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D37",
+   "type": "office",
+   "x": 0.7801,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p39_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p39_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7955,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p39",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c57",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c57",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7955,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p39_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c52",
+     "distance": 1.6
+    },
+    {
+     "to": "f2_c53",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p40",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D38",
+   "type": "office",
+   "x": 0.7339,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p40_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p40_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7503,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p40",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c58",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c58",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7503,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p40_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c53",
+     "distance": 1.7
+    },
+    {
+     "to": "f2_c54",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f2_p41",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D39",
+   "type": "office",
+   "x": 0.6877,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p41_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p41_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7031,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p41",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c59",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c59",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7031,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p41_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c54",
+     "distance": 1.6
+    },
+    {
+     "to": "f2_c55",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p42",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D40",
+   "type": "office",
+   "x": 0.6399,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p42_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p42_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6569,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p42",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c60",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c60",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6569,
+   "y": 0.1951,
+   "edges": [
+    {
+     "to": "f2_p42_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c55",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c12",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p43",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D41",
+   "type": "office",
+   "x": 0.8294,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p43_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p43_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.814,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p43",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c61",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c61",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.814,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p43_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c79",
+     "distance": 5.7
+    },
+    {
+     "to": "f2_c65",
+     "distance": 0.2
+    }
+   ]
+  },
+  {
+   "id": "f2_p44",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D42",
+   "type": "office",
+   "x": 0.7832,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p44_d1",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p44_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7965,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p44",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c62",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c62",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7965,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p44_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c65",
+     "distance": 1.5
+    },
+    {
+     "to": "f2_c66",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p45",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D43",
+   "type": "office",
+   "x": 0.7385,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p45_d1",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p45_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7493,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p45",
+     "distance": 2.6
+    },
+    {
+     "to": "f2_c63",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c63",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7493,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p45_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c66",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c67",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p46",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D44",
+   "type": "office",
+   "x": 0.682,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p46_d1",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f2_p46_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7072,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p46",
+     "distance": 3.4
+    },
+    {
+     "to": "f2_c64",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c64",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7072,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p46_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c67",
+     "distance": 1.4
+    },
+    {
+     "to": "f2_c68",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p47",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D45",
+   "type": "office",
+   "x": 0.6312,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p47_d1",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f2_p47_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6251,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p47",
+     "distance": 2.4
+    },
+    {
+     "to": "f2_c16",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_p48",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D46",
+   "type": "office",
+   "x": 0.8289,
+   "y": 0.6713,
+   "edges": [
+    {
+     "to": "f2_p48_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p48_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8119,
+   "y": 0.7305,
+   "edges": [
+    {
+     "to": "f2_p48",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c65",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c65",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8119,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p48_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c61",
+     "distance": 0.2
+    },
+    {
+     "to": "f2_c62",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p49",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D47",
+   "type": "office",
+   "x": 0.7821,
+   "y": 0.6713,
+   "edges": [
+    {
+     "to": "f2_p49_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p49_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7678,
+   "y": 0.7305,
+   "edges": [
+    {
+     "to": "f2_p49",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c66",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c66",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7678,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p49_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c62",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c63",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p50",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D48",
+   "type": "office",
+   "x": 0.737,
+   "y": 0.6713,
+   "edges": [
+    {
+     "to": "f2_p50_d1",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p50_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7216,
+   "y": 0.7305,
+   "edges": [
+    {
+     "to": "f2_p50",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c67",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c67",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7216,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p50_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c63",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c64",
+     "distance": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f2_p51",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D49",
+   "type": "office",
+   "x": 0.6918,
+   "y": 0.6713,
+   "edges": [
+    {
+     "to": "f2_p51_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p51_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6774,
+   "y": 0.7305,
+   "edges": [
+    {
+     "to": "f2_p51",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c68",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c68",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6774,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p51_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c64",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c16",
+     "distance": 4.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p52",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D50",
+   "type": "office",
+   "x": 0.6575,
+   "y": 0.6711,
+   "edges": [
+    {
+     "to": "f2_p52_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p52_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6517,
+   "y": 0.6122,
+   "edges": [
+    {
+     "to": "f2_p52",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c69",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f2_c69",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6268,
+   "y": 0.6154,
+   "edges": [
+    {
+     "to": "f2_p52_d1",
+     "distance": 2.4
+    },
+    {
+     "to": "f2_c16",
+     "distance": 6.0
+    },
+    {
+     "to": "f2_c20",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_p53",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D51",
+   "type": "office",
+   "x": 0.9551,
+   "y": 0.3427,
+   "edges": [
+    {
+     "to": "f2_p53_d1",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p53_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.931,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f2_p53",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c70",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c70",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.3732,
+   "edges": [
+    {
+     "to": "f2_p53_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c14",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c75",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f2_p54",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D52",
+   "type": "office",
+   "x": 0.9551,
+   "y": 0.4476,
+   "edges": [
+    {
+     "to": "f2_p54_d1",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p54_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.931,
+   "y": 0.4756,
+   "edges": [
+    {
+     "to": "f2_p54",
+     "distance": 2.6
+    },
+    {
+     "to": "f2_c71",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c71",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.4756,
+   "edges": [
+    {
+     "to": "f2_p54_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c76",
+     "distance": 0.6
+    },
+    {
+     "to": "f2_c72",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p55",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D53",
+   "type": "office",
+   "x": 0.9551,
+   "y": 0.5549,
+   "edges": [
+    {
+     "to": "f2_p55_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p55_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.931,
+   "y": 0.5195,
+   "edges": [
+    {
+     "to": "f2_p55",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c72",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c72",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.5195,
+   "edges": [
+    {
+     "to": "f2_p55_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c71",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c77",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f2_p56",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D54",
+   "type": "office",
+   "x": 0.9551,
+   "y": 0.6622,
+   "edges": [
+    {
+     "to": "f2_p56_d1",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p56_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.931,
+   "y": 0.6293,
+   "edges": [
+    {
+     "to": "f2_p56",
+     "distance": 2.7
+    },
+    {
+     "to": "f2_c73",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c73",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.6293,
+   "edges": [
+    {
+     "to": "f2_p56_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c77",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c78",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f2_p57",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D55",
+   "type": "office",
+   "x": 0.9551,
+   "y": 0.7707,
+   "edges": [
+    {
+     "to": "f2_p57_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p57_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.931,
+   "y": 0.7341,
+   "edges": [
+    {
+     "to": "f2_p57",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c74",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c74",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.7341,
+   "edges": [
+    {
+     "to": "f2_p57_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c78",
+     "distance": 2.2
+    },
+    {
+     "to": "f2_c15",
+     "distance": 1.1
+    }
+   ]
+  },
+  {
+   "id": "f2_p58",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D56",
+   "type": "office",
+   "x": 0.8802,
+   "y": 0.3878,
+   "edges": [
+    {
+     "to": "f2_p58_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p58_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.9053,
+   "y": 0.4195,
+   "edges": [
+    {
+     "to": "f2_p58",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c75",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c75",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.4195,
+   "edges": [
+    {
+     "to": "f2_p58_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c70",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c76",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p59",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D57",
+   "type": "office",
+   "x": 0.8802,
+   "y": 0.4927,
+   "edges": [
+    {
+     "to": "f2_p59_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p59_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.9053,
+   "y": 0.461,
+   "edges": [
+    {
+     "to": "f2_p59",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c76",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c76",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.461,
+   "edges": [
+    {
+     "to": "f2_p59_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c75",
+     "distance": 1.7
+    },
+    {
+     "to": "f2_c71",
+     "distance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "f2_p60",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D58",
+   "type": "office",
+   "x": 0.8802,
+   "y": 0.6012,
+   "edges": [
+    {
+     "to": "f2_p60_d1",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_p60_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.9053,
+   "y": 0.5683,
+   "edges": [
+    {
+     "to": "f2_p60",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c77",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c77",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.5683,
+   "edges": [
+    {
+     "to": "f2_p60_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c72",
+     "distance": 2.0
+    },
+    {
+     "to": "f2_c73",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p61",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مكتب D59",
+   "type": "office",
+   "x": 0.8802,
+   "y": 0.6841,
+   "edges": [
+    {
+     "to": "f2_p61_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p61_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.9053,
+   "y": 0.6805,
+   "edges": [
+    {
+     "to": "f2_p61",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c78",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_c78",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9182,
+   "y": 0.6805,
+   "edges": [
+    {
+     "to": "f2_p61_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c73",
+     "distance": 2.1
+    },
+    {
+     "to": "f2_c74",
+     "distance": 2.2
+    }
+   ]
+  },
+  {
+   "id": "f2_p62",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.872,
+   "y": 0.1067,
+   "edges": [
+    {
+     "to": "f2_p62_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p62_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8797,
+   "y": 0.1646,
+   "edges": [
+    {
+     "to": "f2_p62",
+     "distance": 2.5
+    },
+    {
+     "to": "f2_c11",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f2_p63",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.872,
+   "y": 0.8494,
+   "edges": [
+    {
+     "to": "f2_p63_d1",
+     "distance": 2.4
+    }
+   ]
+  },
+  {
+   "id": "f2_p63_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8725,
+   "y": 0.7915,
+   "edges": [
+    {
+     "to": "f2_p63",
+     "distance": 2.4
+    },
+    {
+     "to": "f2_c79",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_c79",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8725,
+   "y": 0.761,
+   "edges": [
+    {
+     "to": "f2_p63_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c15",
+     "distance": 4.5
+    },
+    {
+     "to": "f2_c61",
+     "distance": 5.7
+    }
+   ]
+  },
+  {
+   "id": "f2_p64",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "مختبر D60",
+   "type": "lab",
+   "x": 0.6868,
+   "y": 0.478,
+   "edges": [
+    {
+     "to": "f2_p64_d1",
+     "distance": 5.3
+    }
+   ]
+  },
+  {
+   "id": "f2_p64_d1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6446,
+   "y": 0.3976,
+   "edges": [
+    {
+     "to": "f2_p64",
+     "distance": 5.3
+    },
+    {
+     "to": "f2_c17",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f2_wstairs",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "درج الجناح اليسار",
+   "type": "stairs",
+   "x": 0.0883,
+   "y": 0.2341,
+   "group": "درج الجناح اليسار",
+   "edges": [
+    {
+     "to": "f2_c80",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_wstairs",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f2_c80",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0883,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f2_wstairs",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c3",
+     "distance": 0.6
+    },
+    {
+     "to": "f2_c2",
+     "distance": 3.9
+    }
+   ]
+  },
+  {
+   "id": "f2_estairs",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "درج الجناح اليمين",
+   "type": "stairs",
+   "x": 0.9115,
+   "y": 0.2341,
+   "group": "درج الجناح اليمين",
+   "edges": [
+    {
+     "to": "f2_c81",
+     "distance": 2.8
+    },
+    {
+     "to": "f1_estairs",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f2_c81",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9115,
+   "y": 0.3024,
+   "edges": [
+    {
+     "to": "f2_estairs",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c14",
+     "distance": 0.6
+    },
+    {
+     "to": "f2_c13",
+     "distance": 3.9
+    }
+   ]
+  },
+  {
+   "id": "f2_hstairs1",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "درج البهو فوق",
+   "type": "stairs",
+   "x": 0.4302,
+   "y": 0.3122,
+   "group": "درج البهو فوق",
+   "edges": [
+    {
+     "to": "f2_hstairs1_m",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_hstairs1",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f2_hstairs1_m",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4446,
+   "y": 0.3451,
+   "edges": [
+    {
+     "to": "f2_hstairs1",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c82",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c82",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4648,
+   "y": 0.3932,
+   "edges": [
+    {
+     "to": "f2_hstairs1_m",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c8",
+     "distance": 4.9
+    },
+    {
+     "to": "f2_c22",
+     "distance": 4.8
+    }
+   ]
+  },
+  {
+   "id": "f2_hstairs2",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "درج البهو تحت",
+   "type": "stairs",
+   "x": 0.5696,
+   "y": 0.6439,
+   "group": "درج البهو تحت",
+   "edges": [
+    {
+     "to": "f2_hstairs2_m",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_hstairs2",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f2_hstairs2_m",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5552,
+   "y": 0.611,
+   "edges": [
+    {
+     "to": "f2_hstairs2",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c83",
+     "distance": 2.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c83",
+   "buildingId": "engineering",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.535,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f2_hstairs2_m",
+     "distance": 2.8
+    },
+    {
+     "to": "f2_c19",
+     "distance": 4.9
+    },
+    {
+     "to": "f2_c23",
+     "distance": 4.8
+    }
+   ]
+  }
+ ]
+}
