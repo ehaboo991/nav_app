@@ -1,0 +1,4577 @@
+{
+ "version": 2,
+ "building": {
+  "id": "kindi",
+  "name": "مجمع الكندي",
+  "floors": [
+   {
+    "id": "f0",
+    "level": 0,
+    "name": "الطابق الأول",
+    "image": "image/kindi_floors/floor_0.png",
+    "imageWidth": 2310,
+    "imageHeight": 1510,
+    "metersPerPixel": 0.029725
+   },
+   {
+    "id": "f1",
+    "level": 1,
+    "name": "الطابق الثاني",
+    "image": "image/kindi_floors/floor_1.png",
+    "imageWidth": 2310,
+    "imageHeight": 1510,
+    "metersPerPixel": 0.029725
+   },
+   {
+    "id": "f2",
+    "level": 2,
+    "name": "الطابق الثالث",
+    "image": "image/kindi_floors/floor_2.png",
+    "imageWidth": 2310,
+    "imageHeight": 1510,
+    "metersPerPixel": 0.029725
+   }
+  ]
+ },
+ "floorLinkCost": {
+  "stairs": 12
+ },
+ "nodes": [
+  {
+   "id": "f0_e1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "المدخل الرئيسي",
+   "type": "entrance",
+   "x": 0.4874,
+   "y": 0.8808,
+   "edges": [
+    {
+     "to": "f0_c888_786",
+     "distance": 7.7
+    },
+    {
+     "to": "f0_c888_985",
+     "distance": 4.2
+    }
+   ]
+  },
+  {
+   "id": "f0_e2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مدخل خلفي",
+   "type": "entrance",
+   "x": 0.5792,
+   "y": 0.1483,
+   "edges": [
+    {
+     "to": "f0_c994_510",
+     "distance": 8.8
+    }
+   ]
+  },
+  {
+   "id": "f0_e3",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مدخل جانبي",
+   "type": "entrance",
+   "x": 0.0926,
+   "y": 0.2808,
+   "edges": [
+    {
+     "to": "f0_c432_510",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f0_e4",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مدخل جانبي",
+   "type": "entrance",
+   "x": 0.0926,
+   "y": 0.7748,
+   "edges": [
+    {
+     "to": "f0_c432_786",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f0_e5",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مدخل الدرج",
+   "type": "entrance",
+   "x": 0.1835,
+   "y": 0.1457,
+   "edges": [
+    {
+     "to": "f0_stairsA",
+     "distance": 4.8
+    }
+   ]
+  },
+  {
+   "id": "f0_e6",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مدخل الدرج",
+   "type": "entrance",
+   "x": 0.1835,
+   "y": 0.9046,
+   "edges": [
+    {
+     "to": "f0_stairsB",
+     "distance": 4.4
+    }
+   ]
+  },
+  {
+   "id": "f0_c432_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0926,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_th_d1",
+     "distance": 1.6
+    },
+    {
+     "to": "f0_c532_510",
+     "distance": 5.9
+    },
+    {
+     "to": "f0_e3",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f0_c1262_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8113,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_w3_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f0_c1253_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f0_c432_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.0926,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_th_d2",
+     "distance": 1.7
+    },
+    {
+     "to": "f0_c490_786",
+     "distance": 3.4
+    },
+    {
+     "to": "f0_e4",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f0_c1262_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8113,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_w4_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f0_c1253_786",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f0_c800_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_c791_510",
+     "distance": 0.5
+    },
+    {
+     "to": "f0_c943_510",
+     "distance": 8.5
+    },
+    {
+     "to": "f0_c800_555",
+     "distance": 2.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c800_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_c684_786",
+     "distance": 6.9
+    },
+    {
+     "to": "f0_c803_786",
+     "distance": 0.2
+    },
+    {
+     "to": "f0_c800_737",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f0_c1020_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_c994_510",
+     "distance": 1.5
+    },
+    {
+     "to": "f0_c1044_510",
+     "distance": 1.4
+    },
+    {
+     "to": "f0_c1020_675",
+     "distance": 9.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c1020_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_c918_786",
+     "distance": 6.1
+    },
+    {
+     "to": "f0_c1044_786",
+     "distance": 1.4
+    },
+    {
+     "to": "f0_c1020_675",
+     "distance": 6.6
+    }
+   ]
+  },
+  {
+   "id": "f0_c800_675",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f0_c800_555",
+     "distance": 7.1
+    },
+    {
+     "to": "f0_c800_737",
+     "distance": 3.7
+    },
+    {
+     "to": "f0_c918_675",
+     "distance": 7.0
+    }
+   ]
+  },
+  {
+   "id": "f0_c1020_675",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f0_c1020_510",
+     "distance": 9.8
+    },
+    {
+     "to": "f0_c1020_786",
+     "distance": 6.6
+    },
+    {
+     "to": "f0_c918_675",
+     "distance": 6.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c684_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3108,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_c532_786",
+     "distance": 9.0
+    },
+    {
+     "to": "f0_c800_786",
+     "distance": 6.9
+    },
+    {
+     "to": "f0_c684_830",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f0_c684_884",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3108,
+   "y": 0.8397,
+   "edges": [
+    {
+     "to": "f0_c684_881",
+     "distance": 0.2
+    },
+    {
+     "to": "f0_c677_884",
+     "distance": 0.4
+    }
+   ]
+  },
+  {
+   "id": "f0_c628_884",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2623,
+   "y": 0.8397,
+   "edges": [
+    {
+     "to": "f0_w2_d1",
+     "distance": 1.1
+    },
+    {
+     "to": "f0_c645_884",
+     "distance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "f0_c888_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4874,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_c803_786",
+     "distance": 5.1
+    },
+    {
+     "to": "f0_c918_786",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_e1",
+     "distance": 7.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c918_675",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5134,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f0_stairsC",
+     "distance": 3.9
+    },
+    {
+     "to": "f0_c800_675",
+     "distance": 7.0
+    },
+    {
+     "to": "f0_c1020_675",
+     "distance": 6.1
+    },
+    {
+     "to": "f0_c918_786",
+     "distance": 6.6
+    }
+   ]
+  },
+  {
+   "id": "f0_c918_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5134,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_c888_786",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c1020_786",
+     "distance": 6.1
+    },
+    {
+     "to": "f0_c918_675",
+     "distance": 6.6
+    }
+   ]
+  },
+  {
+   "id": "f0_c994_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_c943_510",
+     "distance": 3.0
+    },
+    {
+     "to": "f0_c1020_510",
+     "distance": 1.5
+    },
+    {
+     "to": "f0_e2",
+     "distance": 8.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c888_985",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4874,
+   "y": 0.9735,
+   "edges": [
+    {
+     "to": "f0_e1",
+     "distance": 4.2
+    },
+    {
+     "to": "f0_c1462_985",
+     "distance": 34.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c1462_985",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9844,
+   "y": 0.9735,
+   "edges": [
+    {
+     "to": "f0_c888_985",
+     "distance": 34.1
+    },
+    {
+     "to": "f0_c1462_672",
+     "distance": 18.6
+    }
+   ]
+  },
+  {
+   "id": "f0_c1462_621",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9844,
+   "y": 0.4914,
+   "edges": [
+    {
+     "to": "f0_r7_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c1462_672",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f0_r1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "قاعه G1",
+   "type": "room",
+   "x": 0.2909,
+   "y": 0.1695,
+   "edges": [
+    {
+     "to": "f0_r1_d1",
+     "distance": 7.6
+    },
+    {
+     "to": "f0_r1_d2",
+     "distance": 7.5
+    }
+   ]
+  },
+  {
+   "id": "f0_r1_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2234,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f0_r1",
+     "distance": 7.6
+    },
+    {
+     "to": "f0_c583_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c583_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2234,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_r1_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c532_510",
+     "distance": 3.0
+    },
+    {
+     "to": "f0_c735_510",
+     "distance": 9.0
+    }
+   ]
+  },
+  {
+   "id": "f0_r1_d2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.355,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f0_r1",
+     "distance": 7.5
+    },
+    {
+     "to": "f0_c735_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c735_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.355,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_r1_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c583_510",
+     "distance": 9.0
+    },
+    {
+     "to": "f0_c791_510",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f0_r2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "قاعه G2",
+   "type": "room",
+   "x": 0.4693,
+   "y": 0.1695,
+   "edges": [
+    {
+     "to": "f0_r2_d1",
+     "distance": 7.6
+    },
+    {
+     "to": "f0_r2_d2",
+     "distance": 7.6
+    }
+   ]
+  },
+  {
+   "id": "f0_r2_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f0_r2",
+     "distance": 7.6
+    },
+    {
+     "to": "f0_c791_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c791_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_r2_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c735_510",
+     "distance": 3.3
+    },
+    {
+     "to": "f0_c800_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f0_r2_d2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.5351,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f0_r2",
+     "distance": 7.6
+    },
+    {
+     "to": "f0_c943_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c943_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5351,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_r2_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c800_510",
+     "distance": 8.5
+    },
+    {
+     "to": "f0_c994_510",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f0_r3",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "قاعه G3",
+   "type": "room",
+   "x": 0.6887,
+   "y": 0.2033,
+   "edges": [
+    {
+     "to": "f0_r3_d1",
+     "distance": 6.4
+    }
+   ]
+  },
+  {
+   "id": "f0_r3_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6225,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f0_r3",
+     "distance": 6.4
+    },
+    {
+     "to": "f0_c1044_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c1044_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6225,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_r3_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c1020_510",
+     "distance": 1.4
+    },
+    {
+     "to": "f0_c1253_510",
+     "distance": 12.4
+    }
+   ]
+  },
+  {
+   "id": "f0_r4",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "قاعه G4",
+   "type": "room",
+   "x": 0.8684,
+   "y": 0.2033,
+   "edges": [
+    {
+     "to": "f0_r4_d1",
+     "distance": 6.4
+    }
+   ]
+  },
+  {
+   "id": "f0_r4_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f0_r4",
+     "distance": 6.4
+    },
+    {
+     "to": "f0_c1253_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c1253_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_r4_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c1044_510",
+     "distance": 12.4
+    },
+    {
+     "to": "f0_c1262_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f0_r5",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "قاعه G5",
+   "type": "room",
+   "x": 0.6887,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f0_r5_d1",
+     "distance": 6.3
+    }
+   ]
+  },
+  {
+   "id": "f0_r5_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6225,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f0_r5",
+     "distance": 6.3
+    },
+    {
+     "to": "f0_c1044_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f0_c1044_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6225,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_r5_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f0_c1020_786",
+     "distance": 1.4
+    },
+    {
+     "to": "f0_c1253_786",
+     "distance": 12.4
+    }
+   ]
+  },
+  {
+   "id": "f0_r6",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "قاعه G6",
+   "type": "room",
+   "x": 0.8684,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f0_r6_d1",
+     "distance": 6.3
+    }
+   ]
+  },
+  {
+   "id": "f0_r6_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f0_r6",
+     "distance": 6.3
+    },
+    {
+     "to": "f0_c1253_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f0_c1253_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_r6_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f0_c1044_786",
+     "distance": 12.4
+    },
+    {
+     "to": "f0_c1262_786",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f0_r7",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "قاعه G7",
+   "type": "room",
+   "x": 0.8009,
+   "y": 0.5265,
+   "edges": [
+    {
+     "to": "f0_r7_d1",
+     "distance": 10.9
+    },
+    {
+     "to": "f0_r7_d2",
+     "distance": 10.9
+    }
+   ]
+  },
+  {
+   "id": "f0_r7_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.9576,
+   "y": 0.4914,
+   "edges": [
+    {
+     "to": "f0_r7",
+     "distance": 10.9
+    },
+    {
+     "to": "f0_c1462_621",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_r7_d2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.9576,
+   "y": 0.5589,
+   "edges": [
+    {
+     "to": "f0_r7",
+     "distance": 10.9
+    },
+    {
+     "to": "f0_c1462_672",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_c1462_672",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.9844,
+   "y": 0.5589,
+   "edges": [
+    {
+     "to": "f0_r7_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c1462_621",
+     "distance": 3.0
+    },
+    {
+     "to": "f0_c1462_985",
+     "distance": 18.6
+    }
+   ]
+  },
+  {
+   "id": "f0_th",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "المدرج",
+   "type": "room",
+   "x": 0.1688,
+   "y": 0.5258,
+   "edges": [
+    {
+     "to": "f0_th_d1",
+     "distance": 8.4
+    },
+    {
+     "to": "f0_th_d2",
+     "distance": 8.4
+    }
+   ]
+  },
+  {
+   "id": "f0_th_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0926,
+   "y": 0.3801,
+   "edges": [
+    {
+     "to": "f0_th",
+     "distance": 8.4
+    },
+    {
+     "to": "f0_c432_510",
+     "distance": 1.6
+    }
+   ]
+  },
+  {
+   "id": "f0_th_d2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.0926,
+   "y": 0.6715,
+   "edges": [
+    {
+     "to": "f0_th",
+     "distance": 8.4
+    },
+    {
+     "to": "f0_c432_786",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f0_b1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مكتب G8",
+   "type": "office",
+   "x": 0.3359,
+   "y": 0.4205,
+   "edges": [
+    {
+     "to": "f0_b1_d1",
+     "distance": 3.2
+    }
+   ]
+  },
+  {
+   "id": "f0_b1_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.381,
+   "y": 0.404,
+   "edges": [
+    {
+     "to": "f0_b1",
+     "distance": 3.2
+    },
+    {
+     "to": "f0_c800_555",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c800_555",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.404,
+   "edges": [
+    {
+     "to": "f0_b1_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c800_510",
+     "distance": 2.7
+    },
+    {
+     "to": "f0_c800_675",
+     "distance": 7.1
+    }
+   ]
+  },
+  {
+   "id": "f0_b2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مكتب G9",
+   "type": "office",
+   "x": 0.3359,
+   "y": 0.6298,
+   "edges": [
+    {
+     "to": "f0_b2_d1",
+     "distance": 3.2
+    }
+   ]
+  },
+  {
+   "id": "f0_b2_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.381,
+   "y": 0.645,
+   "edges": [
+    {
+     "to": "f0_b2",
+     "distance": 3.2
+    },
+    {
+     "to": "f0_c800_737",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_c800_737",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.645,
+   "edges": [
+    {
+     "to": "f0_b2_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c800_675",
+     "distance": 3.7
+    },
+    {
+     "to": "f0_c800_786",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f0_o1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مكتب G10",
+   "type": "office",
+   "x": 0.1359,
+   "y": 0.8146,
+   "edges": [
+    {
+     "to": "f0_o1_d1",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f0_o1_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1429,
+   "y": 0.7483,
+   "edges": [
+    {
+     "to": "f0_o1",
+     "distance": 3.0
+    },
+    {
+     "to": "f0_c490_786",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c490_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1429,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_o1_d1",
+     "distance": 1.7
+    },
+    {
+     "to": "f0_c432_786",
+     "distance": 3.4
+    },
+    {
+     "to": "f0_c532_786",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f0_o2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مكتب G11",
+   "type": "office",
+   "x": 0.3558,
+   "y": 0.7795,
+   "edges": [
+    {
+     "to": "f0_o2_d1",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f0_o2_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3325,
+   "y": 0.7682,
+   "edges": [
+    {
+     "to": "f0_o2",
+     "distance": 1.7
+    },
+    {
+     "to": "f0_c684_830",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f0_c684_830",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3108,
+   "y": 0.7682,
+   "edges": [
+    {
+     "to": "f0_o2_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f0_c684_786",
+     "distance": 2.6
+    },
+    {
+     "to": "f0_c684_881",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f0_o3",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مكتب G12",
+   "type": "office",
+   "x": 0.4039,
+   "y": 0.7795,
+   "edges": [
+    {
+     "to": "f0_o3_d1",
+     "distance": 1.6
+    }
+   ]
+  },
+  {
+   "id": "f0_o3_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.4139,
+   "y": 0.7483,
+   "edges": [
+    {
+     "to": "f0_o3",
+     "distance": 1.6
+    },
+    {
+     "to": "f0_c803_786",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f0_c803_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4139,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_o3_d1",
+     "distance": 1.7
+    },
+    {
+     "to": "f0_c800_786",
+     "distance": 0.2
+    },
+    {
+     "to": "f0_c888_786",
+     "distance": 5.1
+    }
+   ]
+  },
+  {
+   "id": "f0_o4",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مكتب G13",
+   "type": "office",
+   "x": 0.3797,
+   "y": 0.8808,
+   "edges": [
+    {
+     "to": "f0_o4_d1",
+     "distance": 3.8
+    }
+   ]
+  },
+  {
+   "id": "f0_o4_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3325,
+   "y": 0.8358,
+   "edges": [
+    {
+     "to": "f0_o4",
+     "distance": 3.8
+    },
+    {
+     "to": "f0_c684_881",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f0_c684_881",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3108,
+   "y": 0.8358,
+   "edges": [
+    {
+     "to": "f0_o4_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f0_c684_830",
+     "distance": 3.0
+    },
+    {
+     "to": "f0_c684_884",
+     "distance": 0.2
+    }
+   ]
+  },
+  {
+   "id": "f0_o5",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مكتب G14",
+   "type": "office",
+   "x": 0.2684,
+   "y": 0.9046,
+   "edges": [
+    {
+     "to": "f0_o5_d1",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f0_o5_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2779,
+   "y": 0.8609,
+   "edges": [
+    {
+     "to": "f0_o5",
+     "distance": 2.1
+    },
+    {
+     "to": "f0_c646_884",
+     "distance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "f0_c646_884",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2779,
+   "y": 0.8397,
+   "edges": [
+    {
+     "to": "f0_o5_d1",
+     "distance": 1.0
+    },
+    {
+     "to": "f0_c645_884",
+     "distance": 0.1
+    },
+    {
+     "to": "f0_c677_884",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f0_o6",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "مكتب G15",
+   "type": "office",
+   "x": 0.3104,
+   "y": 0.9046,
+   "edges": [
+    {
+     "to": "f0_o6_d1",
+     "distance": 2.0
+    }
+   ]
+  },
+  {
+   "id": "f0_o6_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.3048,
+   "y": 0.8609,
+   "edges": [
+    {
+     "to": "f0_o6",
+     "distance": 2.0
+    },
+    {
+     "to": "f0_c677_884",
+     "distance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "f0_c677_884",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.3048,
+   "y": 0.8397,
+   "edges": [
+    {
+     "to": "f0_o6_d1",
+     "distance": 1.0
+    },
+    {
+     "to": "f0_c646_884",
+     "distance": 1.8
+    },
+    {
+     "to": "f0_c684_884",
+     "distance": 0.4
+    }
+   ]
+  },
+  {
+   "id": "f0_w1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "حمامات جناح المكاتب 1",
+   "type": "service",
+   "x": 0.2468,
+   "y": 0.7834,
+   "edges": [
+    {
+     "to": "f0_w1_d1",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f0_w1_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2771,
+   "y": 0.8185,
+   "edges": [
+    {
+     "to": "f0_w1",
+     "distance": 2.6
+    },
+    {
+     "to": "f0_c645_884",
+     "distance": 1.0
+    }
+   ]
+  },
+  {
+   "id": "f0_c645_884",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2771,
+   "y": 0.8397,
+   "edges": [
+    {
+     "to": "f0_w1_d1",
+     "distance": 1.0
+    },
+    {
+     "to": "f0_c628_884",
+     "distance": 1.0
+    },
+    {
+     "to": "f0_c646_884",
+     "distance": 0.1
+    }
+   ]
+  },
+  {
+   "id": "f0_w2",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "حمامات جناح المكاتب 2",
+   "type": "service",
+   "x": 0.2247,
+   "y": 0.8848,
+   "edges": [
+    {
+     "to": "f0_w2_d1",
+     "distance": 2.5
+    }
+   ]
+  },
+  {
+   "id": "f0_w2_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2468,
+   "y": 0.8397,
+   "edges": [
+    {
+     "to": "f0_w2",
+     "distance": 2.5
+    },
+    {
+     "to": "f0_c628_884",
+     "distance": 1.1
+    }
+   ]
+  },
+  {
+   "id": "f0_w3",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.8913,
+   "y": 0.3464,
+   "edges": [
+    {
+     "to": "f0_w3_d1",
+     "distance": 4.6
+    }
+   ]
+  },
+  {
+   "id": "f0_w3_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8251,
+   "y": 0.3616,
+   "edges": [
+    {
+     "to": "f0_w3",
+     "distance": 4.6
+    },
+    {
+     "to": "f0_c1262_510",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f0_w4",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.8913,
+   "y": 0.7106,
+   "edges": [
+    {
+     "to": "f0_w4_d1",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f0_w4_d1",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8251,
+   "y": 0.6887,
+   "edges": [
+    {
+     "to": "f0_w4",
+     "distance": 4.7
+    },
+    {
+     "to": "f0_c1262_786",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f0_stairsC",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "الدرج الرئيسي",
+   "type": "stairs",
+   "x": 0.5134,
+   "y": 0.4768,
+   "group": "الدرج الرئيسي",
+   "edges": [
+    {
+     "to": "f0_c918_675",
+     "distance": 3.9
+    },
+    {
+     "to": "f1_stairsC",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f0_stairsA",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "درج فوق يسار",
+   "type": "stairs",
+   "x": 0.1792,
+   "y": 0.2517,
+   "group": "درج فوق يسار",
+   "edges": [
+    {
+     "to": "f0_c532_510",
+     "distance": 4.2
+    },
+    {
+     "to": "f0_e5",
+     "distance": 4.8
+    },
+    {
+     "to": "f1_stairsA",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f0_c532_510",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1792,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f0_stairsA",
+     "distance": 4.2
+    },
+    {
+     "to": "f0_c432_510",
+     "distance": 5.9
+    },
+    {
+     "to": "f0_c583_510",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f0_stairsB",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "درج تحت يسار",
+   "type": "stairs",
+   "x": 0.1792,
+   "y": 0.8079,
+   "group": "درج تحت يسار",
+   "edges": [
+    {
+     "to": "f0_c532_786",
+     "distance": 4.4
+    },
+    {
+     "to": "f0_e6",
+     "distance": 4.4
+    },
+    {
+     "to": "f1_stairsB",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f0_c532_786",
+   "buildingId": "kindi",
+   "floor": 0,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1792,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f0_stairsB",
+     "distance": 4.4
+    },
+    {
+     "to": "f0_c490_786",
+     "distance": 2.5
+    },
+    {
+     "to": "f0_c684_786",
+     "distance": 9.0
+    }
+   ]
+  },
+  {
+   "id": "f1_c532_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1792,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_w5_d1",
+     "distance": 1.4
+    },
+    {
+     "to": "f1_stairsA",
+     "distance": 4.2
+    },
+    {
+     "to": "f1_c583_510",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f1_c1262_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8113,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_w3_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f1_c1253_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f1_c532_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1792,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_w6_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f1_stairsB",
+     "distance": 4.4
+    },
+    {
+     "to": "f1_c575_786",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f1_c800_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_c791_786",
+     "distance": 0.5
+    },
+    {
+     "to": "f1_c800_730",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f1_c800_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_c791_510",
+     "distance": 0.5
+    },
+    {
+     "to": "f1_c943_510",
+     "distance": 8.5
+    },
+    {
+     "to": "f1_c800_562",
+     "distance": 3.1
+    }
+   ]
+  },
+  {
+   "id": "f1_c1020_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_c994_510",
+     "distance": 1.5
+    },
+    {
+     "to": "f1_c1195_510",
+     "distance": 10.4
+    },
+    {
+     "to": "f1_c1020_562",
+     "distance": 3.1
+    }
+   ]
+  },
+  {
+   "id": "f1_c1020_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_c1020_730",
+     "distance": 3.3
+    },
+    {
+     "to": "f1_c994_786",
+     "distance": 1.5
+    },
+    {
+     "to": "f1_c1044_786",
+     "distance": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f1_c800_675",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f1_c800_562",
+     "distance": 6.7
+    },
+    {
+     "to": "f1_c800_730",
+     "distance": 3.3
+    },
+    {
+     "to": "f1_c918_675",
+     "distance": 7.0
+    }
+   ]
+  },
+  {
+   "id": "f1_c1020_675",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f1_c1020_562",
+     "distance": 6.7
+    },
+    {
+     "to": "f1_c1020_730",
+     "distance": 3.3
+    },
+    {
+     "to": "f1_c918_675",
+     "distance": 6.1
+    }
+   ]
+  },
+  {
+   "id": "f1_c994_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_r8_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f1_c1020_786",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f1_c1262_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8113,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_w4_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f1_c1253_786",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f1_c918_675",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5134,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f1_stairsC",
+     "distance": 3.9
+    },
+    {
+     "to": "f1_c800_675",
+     "distance": 7.0
+    },
+    {
+     "to": "f1_c1020_675",
+     "distance": 6.1
+    }
+   ]
+  },
+  {
+   "id": "f1_r1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F1",
+   "type": "room",
+   "x": 0.2909,
+   "y": 0.1695,
+   "edges": [
+    {
+     "to": "f1_r1_d1",
+     "distance": 7.6
+    },
+    {
+     "to": "f1_r1_d2",
+     "distance": 7.5
+    }
+   ]
+  },
+  {
+   "id": "f1_r1_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2234,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f1_r1",
+     "distance": 7.6
+    },
+    {
+     "to": "f1_c583_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c583_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2234,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_r1_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c532_510",
+     "distance": 3.0
+    },
+    {
+     "to": "f1_c735_510",
+     "distance": 9.0
+    }
+   ]
+  },
+  {
+   "id": "f1_r1_d2",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.355,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f1_r1",
+     "distance": 7.5
+    },
+    {
+     "to": "f1_c735_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c735_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.355,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_r1_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c583_510",
+     "distance": 9.0
+    },
+    {
+     "to": "f1_c791_510",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f1_r2",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F2",
+   "type": "room",
+   "x": 0.4684,
+   "y": 0.1695,
+   "edges": [
+    {
+     "to": "f1_r2_d1",
+     "distance": 7.5
+    },
+    {
+     "to": "f1_r2_d2",
+     "distance": 7.6
+    }
+   ]
+  },
+  {
+   "id": "f1_r2_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f1_r2",
+     "distance": 7.5
+    },
+    {
+     "to": "f1_c791_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c791_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_r2_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c735_510",
+     "distance": 3.3
+    },
+    {
+     "to": "f1_c800_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f1_r2_d2",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.5351,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f1_r2",
+     "distance": 7.6
+    },
+    {
+     "to": "f1_c943_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c943_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5351,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_r2_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c800_510",
+     "distance": 8.5
+    },
+    {
+     "to": "f1_c994_510",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f1_r3",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F3",
+   "type": "room",
+   "x": 0.6671,
+   "y": 0.2033,
+   "edges": [
+    {
+     "to": "f1_r3_d1",
+     "distance": 7.6
+    },
+    {
+     "to": "f1_r3_d2",
+     "distance": 7.5
+    }
+   ]
+  },
+  {
+   "id": "f1_r3_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f1_r3",
+     "distance": 7.6
+    },
+    {
+     "to": "f1_c994_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c994_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_r3_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c943_510",
+     "distance": 3.0
+    },
+    {
+     "to": "f1_c1020_510",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f1_r3_d2",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7532,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f1_r3",
+     "distance": 7.5
+    },
+    {
+     "to": "f1_c1195_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c1195_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7532,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_r3_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c1020_510",
+     "distance": 10.4
+    },
+    {
+     "to": "f1_c1253_510",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f1_r4",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F4",
+   "type": "room",
+   "x": 0.8684,
+   "y": 0.2033,
+   "edges": [
+    {
+     "to": "f1_r4_d1",
+     "distance": 6.4
+    }
+   ]
+  },
+  {
+   "id": "f1_r4_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f1_r4",
+     "distance": 6.4
+    },
+    {
+     "to": "f1_c1253_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f1_c1253_510",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f1_r4_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f1_c1195_510",
+     "distance": 3.4
+    },
+    {
+     "to": "f1_c1262_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f1_r5",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F5",
+   "type": "room",
+   "x": 0.7567,
+   "y": 0.4536,
+   "edges": [
+    {
+     "to": "f1_r5_d1",
+     "distance": 7.9
+    }
+   ]
+  },
+  {
+   "id": "f1_r5_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6442,
+   "y": 0.4132,
+   "edges": [
+    {
+     "to": "f1_r5",
+     "distance": 7.9
+    },
+    {
+     "to": "f1_c1020_562",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c1020_562",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.4132,
+   "edges": [
+    {
+     "to": "f1_r5_d1",
+     "distance": 2.9
+    },
+    {
+     "to": "f1_c1020_510",
+     "distance": 3.1
+    },
+    {
+     "to": "f1_c1020_675",
+     "distance": 6.7
+    }
+   ]
+  },
+  {
+   "id": "f1_r6",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F6",
+   "type": "room",
+   "x": 0.7567,
+   "y": 0.596,
+   "edges": [
+    {
+     "to": "f1_r6_d1",
+     "distance": 7.9
+    }
+   ]
+  },
+  {
+   "id": "f1_r6_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6442,
+   "y": 0.6358,
+   "edges": [
+    {
+     "to": "f1_r6",
+     "distance": 7.9
+    },
+    {
+     "to": "f1_c1020_730",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c1020_730",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.6358,
+   "edges": [
+    {
+     "to": "f1_r6_d1",
+     "distance": 2.9
+    },
+    {
+     "to": "f1_c1020_675",
+     "distance": 3.3
+    },
+    {
+     "to": "f1_c1020_786",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f1_r7",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F7",
+   "type": "room",
+   "x": 0.3359,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f1_r7_d1",
+     "distance": 6.5
+    },
+    {
+     "to": "f1_r7_d2",
+     "distance": 6.4
+    }
+   ]
+  },
+  {
+   "id": "f1_r7_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2667,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f1_r7",
+     "distance": 6.5
+    },
+    {
+     "to": "f1_c633_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c633_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2667,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_r7_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c575_786",
+     "distance": 3.4
+    },
+    {
+     "to": "f1_c791_786",
+     "distance": 9.4
+    }
+   ]
+  },
+  {
+   "id": "f1_r7_d2",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f1_r7",
+     "distance": 6.4
+    },
+    {
+     "to": "f1_c791_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c791_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_r7_d2",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c633_786",
+     "distance": 9.4
+    },
+    {
+     "to": "f1_c800_786",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f1_r8",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F8",
+   "type": "room",
+   "x": 0.5147,
+   "y": 0.8126,
+   "edges": [
+    {
+     "to": "f1_r8_d1",
+     "distance": 5.4
+    }
+   ]
+  },
+  {
+   "id": "f1_r8_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.7444,
+   "edges": [
+    {
+     "to": "f1_r8",
+     "distance": 5.4
+    },
+    {
+     "to": "f1_c994_786",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f1_r9",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F9",
+   "type": "room",
+   "x": 0.6905,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f1_r9_d1",
+     "distance": 6.4
+    }
+   ]
+  },
+  {
+   "id": "f1_r9_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6225,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f1_r9",
+     "distance": 6.4
+    },
+    {
+     "to": "f1_c1044_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c1044_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6225,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_r9_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c1020_786",
+     "distance": 1.4
+    },
+    {
+     "to": "f1_c1253_786",
+     "distance": 12.4
+    }
+   ]
+  },
+  {
+   "id": "f1_r10",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "قاعه F10",
+   "type": "room",
+   "x": 0.8684,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f1_r10_d1",
+     "distance": 6.3
+    }
+   ]
+  },
+  {
+   "id": "f1_r10_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f1_r10",
+     "distance": 6.3
+    },
+    {
+     "to": "f1_c1253_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c1253_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_r10_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c1044_786",
+     "distance": 12.4
+    },
+    {
+     "to": "f1_c1262_786",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f1_w1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "حمامات جنب الدرج",
+   "type": "service",
+   "x": 0.2238,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f1_w1_d1",
+     "distance": 4.4
+    }
+   ]
+  },
+  {
+   "id": "f1_w1_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2165,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f1_w1",
+     "distance": 4.4
+    },
+    {
+     "to": "f1_c575_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f1_c575_786",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2165,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f1_w1_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f1_c532_786",
+     "distance": 2.6
+    },
+    {
+     "to": "f1_c633_786",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f1_w3",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.8913,
+   "y": 0.3464,
+   "edges": [
+    {
+     "to": "f1_w3_d1",
+     "distance": 4.6
+    }
+   ]
+  },
+  {
+   "id": "f1_w3_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8251,
+   "y": 0.3616,
+   "edges": [
+    {
+     "to": "f1_w3",
+     "distance": 4.6
+    },
+    {
+     "to": "f1_c1262_510",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f1_w4",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.8913,
+   "y": 0.7106,
+   "edges": [
+    {
+     "to": "f1_w4_d1",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f1_w4_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8251,
+   "y": 0.6887,
+   "edges": [
+    {
+     "to": "f1_w4",
+     "distance": 4.7
+    },
+    {
+     "to": "f1_c1262_786",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f1_w5",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1143,
+   "y": 0.3411,
+   "edges": [
+    {
+     "to": "f1_w5_d1",
+     "distance": 3.2
+    }
+   ]
+  },
+  {
+   "id": "f1_w5_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1593,
+   "y": 0.355,
+   "edges": [
+    {
+     "to": "f1_w5",
+     "distance": 3.2
+    },
+    {
+     "to": "f1_c532_510",
+     "distance": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f1_th",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "المدرج (المدخل العلوي)",
+   "type": "room",
+   "x": 0.2035,
+   "y": 0.5258,
+   "edges": [
+    {
+     "to": "f1_th_d1",
+     "distance": 13.2
+    },
+    {
+     "to": "f1_th_d2",
+     "distance": 13.1
+    }
+   ]
+  },
+  {
+   "id": "f1_th_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.381,
+   "y": 0.4132,
+   "edges": [
+    {
+     "to": "f1_th",
+     "distance": 13.2
+    },
+    {
+     "to": "f1_c800_562",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f1_c800_562",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.4132,
+   "edges": [
+    {
+     "to": "f1_th_d1",
+     "distance": 2.1
+    },
+    {
+     "to": "f1_c800_510",
+     "distance": 3.1
+    },
+    {
+     "to": "f1_c800_675",
+     "distance": 6.7
+    }
+   ]
+  },
+  {
+   "id": "f1_th_d2",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.381,
+   "y": 0.6358,
+   "edges": [
+    {
+     "to": "f1_th",
+     "distance": 13.1
+    },
+    {
+     "to": "f1_c800_730",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f1_c800_730",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.6358,
+   "edges": [
+    {
+     "to": "f1_th_d2",
+     "distance": 2.1
+    },
+    {
+     "to": "f1_c800_675",
+     "distance": 3.3
+    },
+    {
+     "to": "f1_c800_786",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f1_w6",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1143,
+   "y": 0.7113,
+   "edges": [
+    {
+     "to": "f1_w6_d1",
+     "distance": 3.2
+    }
+   ]
+  },
+  {
+   "id": "f1_w6_d1",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1593,
+   "y": 0.6954,
+   "edges": [
+    {
+     "to": "f1_w6",
+     "distance": 3.2
+    },
+    {
+     "to": "f1_c532_786",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f1_stairsC",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "الدرج الرئيسي",
+   "type": "stairs",
+   "x": 0.5134,
+   "y": 0.4768,
+   "group": "الدرج الرئيسي",
+   "edges": [
+    {
+     "to": "f1_c918_675",
+     "distance": 3.9
+    },
+    {
+     "to": "f0_stairsC",
+     "distance": 12
+    },
+    {
+     "to": "f2_stairsC",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f1_stairsA",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "درج فوق يسار",
+   "type": "stairs",
+   "x": 0.1792,
+   "y": 0.2517,
+   "group": "درج فوق يسار",
+   "edges": [
+    {
+     "to": "f1_c532_510",
+     "distance": 4.2
+    },
+    {
+     "to": "f0_stairsA",
+     "distance": 12
+    },
+    {
+     "to": "f2_stairsA",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f1_stairsB",
+   "buildingId": "kindi",
+   "floor": 1,
+   "name": "درج تحت يسار",
+   "type": "stairs",
+   "x": 0.1792,
+   "y": 0.8079,
+   "group": "درج تحت يسار",
+   "edges": [
+    {
+     "to": "f1_c532_786",
+     "distance": 4.4
+    },
+    {
+     "to": "f0_stairsB",
+     "distance": 12
+    },
+    {
+     "to": "f2_stairsB",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f2_c532_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1792,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_w5_d1",
+     "distance": 1.4
+    },
+    {
+     "to": "f2_stairsA",
+     "distance": 4.2
+    },
+    {
+     "to": "f2_c533_510",
+     "distance": 0.1
+    }
+   ]
+  },
+  {
+   "id": "f2_c1262_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8113,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_w3_d1",
+     "distance": 1.2
+    },
+    {
+     "to": "f2_c1253_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f2_c532_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1792,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_o1_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f2_stairsB",
+     "distance": 4.4
+    },
+    {
+     "to": "f2_c575_786",
+     "distance": 2.6
+    }
+   ]
+  },
+  {
+   "id": "f2_c800_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_c791_786",
+     "distance": 0.5
+    },
+    {
+     "to": "f2_c800_675",
+     "distance": 6.6
+    }
+   ]
+  },
+  {
+   "id": "f2_c800_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_c791_510",
+     "distance": 0.5
+    },
+    {
+     "to": "f2_c943_510",
+     "distance": 8.5
+    },
+    {
+     "to": "f2_c800_646",
+     "distance": 8.1
+    }
+   ]
+  },
+  {
+   "id": "f2_c1020_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_c994_510",
+     "distance": 1.5
+    },
+    {
+     "to": "f2_c1195_510",
+     "distance": 10.4
+    },
+    {
+     "to": "f2_c1020_562",
+     "distance": 3.1
+    }
+   ]
+  },
+  {
+   "id": "f2_c1020_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_c1020_730",
+     "distance": 3.3
+    },
+    {
+     "to": "f2_c994_786",
+     "distance": 1.5
+    },
+    {
+     "to": "f2_c1044_786",
+     "distance": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f2_c800_675",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f2_c800_646",
+     "distance": 1.7
+    },
+    {
+     "to": "f2_c800_786",
+     "distance": 6.6
+    },
+    {
+     "to": "f2_c918_675",
+     "distance": 7.0
+    }
+   ]
+  },
+  {
+   "id": "f2_c1020_675",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f2_c1020_562",
+     "distance": 6.7
+    },
+    {
+     "to": "f2_c1020_730",
+     "distance": 3.3
+    },
+    {
+     "to": "f2_c918_675",
+     "distance": 6.1
+    }
+   ]
+  },
+  {
+   "id": "f2_c994_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_r8_d1",
+     "distance": 1.5
+    },
+    {
+     "to": "f2_c1020_786",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f2_c1262_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8113,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_w4_d1",
+     "distance": 1.3
+    },
+    {
+     "to": "f2_c1253_786",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f2_c918_675",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5134,
+   "y": 0.5629,
+   "edges": [
+    {
+     "to": "f2_stairsC",
+     "distance": 3.9
+    },
+    {
+     "to": "f2_c800_675",
+     "distance": 7.0
+    },
+    {
+     "to": "f2_c1020_675",
+     "distance": 6.1
+    }
+   ]
+  },
+  {
+   "id": "f2_r1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S1",
+   "type": "room",
+   "x": 0.2909,
+   "y": 0.1695,
+   "edges": [
+    {
+     "to": "f2_r1_d1",
+     "distance": 7.6
+    },
+    {
+     "to": "f2_r1_d2",
+     "distance": 7.5
+    }
+   ]
+  },
+  {
+   "id": "f2_r1_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2234,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f2_r1",
+     "distance": 7.6
+    },
+    {
+     "to": "f2_c583_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c583_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2234,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_r1_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c533_510",
+     "distance": 3.0
+    },
+    {
+     "to": "f2_c735_510",
+     "distance": 9.0
+    }
+   ]
+  },
+  {
+   "id": "f2_r1_d2",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.355,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f2_r1",
+     "distance": 7.5
+    },
+    {
+     "to": "f2_c735_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c735_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.355,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_r1_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c583_510",
+     "distance": 9.0
+    },
+    {
+     "to": "f2_c791_510",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f2_r2",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S2",
+   "type": "room",
+   "x": 0.4684,
+   "y": 0.1695,
+   "edges": [
+    {
+     "to": "f2_r2_d1",
+     "distance": 7.5
+    },
+    {
+     "to": "f2_r2_d2",
+     "distance": 7.6
+    }
+   ]
+  },
+  {
+   "id": "f2_r2_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f2_r2",
+     "distance": 7.5
+    },
+    {
+     "to": "f2_c791_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c791_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_r2_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c735_510",
+     "distance": 3.3
+    },
+    {
+     "to": "f2_c800_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f2_r2_d2",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.5351,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f2_r2",
+     "distance": 7.6
+    },
+    {
+     "to": "f2_c943_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c943_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5351,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_r2_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c800_510",
+     "distance": 8.5
+    },
+    {
+     "to": "f2_c994_510",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f2_r3",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S3",
+   "type": "room",
+   "x": 0.6671,
+   "y": 0.2033,
+   "edges": [
+    {
+     "to": "f2_r3_d1",
+     "distance": 7.6
+    },
+    {
+     "to": "f2_r3_d2",
+     "distance": 7.5
+    }
+   ]
+  },
+  {
+   "id": "f2_r3_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f2_r3",
+     "distance": 7.6
+    },
+    {
+     "to": "f2_c994_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c994_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_r3_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c943_510",
+     "distance": 3.0
+    },
+    {
+     "to": "f2_c1020_510",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f2_r3_d2",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.7532,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f2_r3",
+     "distance": 7.5
+    },
+    {
+     "to": "f2_c1195_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c1195_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.7532,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_r3_d2",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c1020_510",
+     "distance": 10.4
+    },
+    {
+     "to": "f2_c1253_510",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f2_r4",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S4",
+   "type": "room",
+   "x": 0.8684,
+   "y": 0.2033,
+   "edges": [
+    {
+     "to": "f2_r4_d1",
+     "distance": 6.4
+    }
+   ]
+  },
+  {
+   "id": "f2_r4_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.3046,
+   "edges": [
+    {
+     "to": "f2_r4",
+     "distance": 6.4
+    },
+    {
+     "to": "f2_c1253_510",
+     "distance": 1.8
+    }
+   ]
+  },
+  {
+   "id": "f2_c1253_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_r4_d1",
+     "distance": 1.8
+    },
+    {
+     "to": "f2_c1195_510",
+     "distance": 3.4
+    },
+    {
+     "to": "f2_c1262_510",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f2_r5",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S5",
+   "type": "room",
+   "x": 0.7567,
+   "y": 0.4536,
+   "edges": [
+    {
+     "to": "f2_r5_d1",
+     "distance": 7.9
+    }
+   ]
+  },
+  {
+   "id": "f2_r5_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6442,
+   "y": 0.4132,
+   "edges": [
+    {
+     "to": "f2_r5",
+     "distance": 7.9
+    },
+    {
+     "to": "f2_c1020_562",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c1020_562",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.4132,
+   "edges": [
+    {
+     "to": "f2_r5_d1",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c1020_510",
+     "distance": 3.1
+    },
+    {
+     "to": "f2_c1020_675",
+     "distance": 6.7
+    }
+   ]
+  },
+  {
+   "id": "f2_r6",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S6",
+   "type": "room",
+   "x": 0.7567,
+   "y": 0.596,
+   "edges": [
+    {
+     "to": "f2_r6_d1",
+     "distance": 7.9
+    }
+   ]
+  },
+  {
+   "id": "f2_r6_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6442,
+   "y": 0.6358,
+   "edges": [
+    {
+     "to": "f2_r6",
+     "distance": 7.9
+    },
+    {
+     "to": "f2_c1020_730",
+     "distance": 2.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c1020_730",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6017,
+   "y": 0.6358,
+   "edges": [
+    {
+     "to": "f2_r6_d1",
+     "distance": 2.9
+    },
+    {
+     "to": "f2_c1020_675",
+     "distance": 3.3
+    },
+    {
+     "to": "f2_c1020_786",
+     "distance": 3.3
+    }
+   ]
+  },
+  {
+   "id": "f2_r7",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S7",
+   "type": "room",
+   "x": 0.3359,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f2_r7_d1",
+     "distance": 6.5
+    },
+    {
+     "to": "f2_r7_d2",
+     "distance": 6.4
+    }
+   ]
+  },
+  {
+   "id": "f2_r7_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2667,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f2_r7",
+     "distance": 6.5
+    },
+    {
+     "to": "f2_c633_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c633_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2667,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_r7_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c575_786",
+     "distance": 3.4
+    },
+    {
+     "to": "f2_c791_786",
+     "distance": 9.4
+    }
+   ]
+  },
+  {
+   "id": "f2_r7_d2",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f2_r7",
+     "distance": 6.4
+    },
+    {
+     "to": "f2_c791_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c791_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4035,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_r7_d2",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c633_786",
+     "distance": 9.4
+    },
+    {
+     "to": "f2_c800_786",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f2_r8",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S8",
+   "type": "room",
+   "x": 0.5147,
+   "y": 0.8126,
+   "edges": [
+    {
+     "to": "f2_r8_d1",
+     "distance": 5.4
+    }
+   ]
+  },
+  {
+   "id": "f2_r8_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.5792,
+   "y": 0.7444,
+   "edges": [
+    {
+     "to": "f2_r8",
+     "distance": 5.4
+    },
+    {
+     "to": "f2_c994_786",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f2_r9",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S9",
+   "type": "room",
+   "x": 0.6905,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f2_r9_d1",
+     "distance": 6.4
+    }
+   ]
+  },
+  {
+   "id": "f2_r9_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.6225,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f2_r9",
+     "distance": 6.4
+    },
+    {
+     "to": "f2_c1044_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c1044_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.6225,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_r9_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c1020_786",
+     "distance": 1.4
+    },
+    {
+     "to": "f2_c1253_786",
+     "distance": 12.4
+    }
+   ]
+  },
+  {
+   "id": "f2_r10",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S10",
+   "type": "room",
+   "x": 0.8684,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f2_r10_d1",
+     "distance": 6.3
+    }
+   ]
+  },
+  {
+   "id": "f2_r10_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f2_r10",
+     "distance": 6.3
+    },
+    {
+     "to": "f2_c1253_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c1253_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.8035,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_r10_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c1044_786",
+     "distance": 12.4
+    },
+    {
+     "to": "f2_c1262_786",
+     "distance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "f2_w1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "حمامات جنب الدرج",
+   "type": "service",
+   "x": 0.2238,
+   "y": 0.8503,
+   "edges": [
+    {
+     "to": "f2_w1_d1",
+     "distance": 4.4
+    }
+   ]
+  },
+  {
+   "id": "f2_w1_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.2165,
+   "y": 0.7523,
+   "edges": [
+    {
+     "to": "f2_w1",
+     "distance": 4.4
+    },
+    {
+     "to": "f2_c575_786",
+     "distance": 1.9
+    }
+   ]
+  },
+  {
+   "id": "f2_c575_786",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.2165,
+   "y": 0.7099,
+   "edges": [
+    {
+     "to": "f2_w1_d1",
+     "distance": 1.9
+    },
+    {
+     "to": "f2_c532_786",
+     "distance": 2.6
+    },
+    {
+     "to": "f2_c633_786",
+     "distance": 3.4
+    }
+   ]
+  },
+  {
+   "id": "f2_w3",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.8913,
+   "y": 0.3464,
+   "edges": [
+    {
+     "to": "f2_w3_d1",
+     "distance": 4.6
+    }
+   ]
+  },
+  {
+   "id": "f2_w3_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8251,
+   "y": 0.3616,
+   "edges": [
+    {
+     "to": "f2_w3",
+     "distance": 4.6
+    },
+    {
+     "to": "f2_c1262_510",
+     "distance": 1.2
+    }
+   ]
+  },
+  {
+   "id": "f2_w4",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.8913,
+   "y": 0.7106,
+   "edges": [
+    {
+     "to": "f2_w4_d1",
+     "distance": 4.7
+    }
+   ]
+  },
+  {
+   "id": "f2_w4_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.8251,
+   "y": 0.6887,
+   "edges": [
+    {
+     "to": "f2_w4",
+     "distance": 4.7
+    },
+    {
+     "to": "f2_c1262_786",
+     "distance": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f2_w5",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "حمامات",
+   "type": "service",
+   "x": 0.1143,
+   "y": 0.3411,
+   "edges": [
+    {
+     "to": "f2_w5_d1",
+     "distance": 3.2
+    }
+   ]
+  },
+  {
+   "id": "f2_w5_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1593,
+   "y": 0.355,
+   "edges": [
+    {
+     "to": "f2_w5",
+     "distance": 3.2
+    },
+    {
+     "to": "f2_c532_510",
+     "distance": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f2_th",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "قاعه S11",
+   "type": "room",
+   "x": 0.2035,
+   "y": 0.5258,
+   "edges": [
+    {
+     "to": "f2_th_d1",
+     "distance": 6.7
+    },
+    {
+     "to": "f2_th_d2",
+     "distance": 12.2
+    }
+   ]
+  },
+  {
+   "id": "f2_th_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1801,
+   "y": 0.3801,
+   "edges": [
+    {
+     "to": "f2_th",
+     "distance": 6.7
+    },
+    {
+     "to": "f2_c533_510",
+     "distance": 1.6
+    }
+   ]
+  },
+  {
+   "id": "f2_c533_510",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.1801,
+   "y": 0.3444,
+   "edges": [
+    {
+     "to": "f2_th_d1",
+     "distance": 1.6
+    },
+    {
+     "to": "f2_c532_510",
+     "distance": 0.1
+    },
+    {
+     "to": "f2_c583_510",
+     "distance": 3.0
+    }
+   ]
+  },
+  {
+   "id": "f2_th_d2",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.381,
+   "y": 0.5245,
+   "edges": [
+    {
+     "to": "f2_th",
+     "distance": 12.2
+    },
+    {
+     "to": "f2_c800_646",
+     "distance": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f2_c800_646",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "ممر",
+   "type": "corridor",
+   "x": 0.4113,
+   "y": 0.5245,
+   "edges": [
+    {
+     "to": "f2_th_d2",
+     "distance": 2.1
+    },
+    {
+     "to": "f2_c800_510",
+     "distance": 8.1
+    },
+    {
+     "to": "f2_c800_675",
+     "distance": 1.7
+    }
+   ]
+  },
+  {
+   "id": "f2_o1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "مكتب S12",
+   "type": "office",
+   "x": 0.1143,
+   "y": 0.7113,
+   "edges": [
+    {
+     "to": "f2_o1_d1",
+     "distance": 3.2
+    }
+   ]
+  },
+  {
+   "id": "f2_o1_d1",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "باب",
+   "type": "corridor",
+   "x": 0.1593,
+   "y": 0.6954,
+   "edges": [
+    {
+     "to": "f2_o1",
+     "distance": 3.2
+    },
+    {
+     "to": "f2_c532_786",
+     "distance": 1.5
+    }
+   ]
+  },
+  {
+   "id": "f2_stairsC",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "الدرج الرئيسي",
+   "type": "stairs",
+   "x": 0.5134,
+   "y": 0.4768,
+   "group": "الدرج الرئيسي",
+   "edges": [
+    {
+     "to": "f2_c918_675",
+     "distance": 3.9
+    },
+    {
+     "to": "f1_stairsC",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f2_stairsA",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "درج فوق يسار",
+   "type": "stairs",
+   "x": 0.1792,
+   "y": 0.2517,
+   "group": "درج فوق يسار",
+   "edges": [
+    {
+     "to": "f2_c532_510",
+     "distance": 4.2
+    },
+    {
+     "to": "f1_stairsA",
+     "distance": 12
+    }
+   ]
+  },
+  {
+   "id": "f2_stairsB",
+   "buildingId": "kindi",
+   "floor": 2,
+   "name": "درج تحت يسار",
+   "type": "stairs",
+   "x": 0.1792,
+   "y": 0.8079,
+   "group": "درج تحت يسار",
+   "edges": [
+    {
+     "to": "f2_c532_786",
+     "distance": 4.4
+    },
+    {
+     "to": "f1_stairsB",
+     "distance": 12
+    }
+   ]
+  }
+ ]
+}
