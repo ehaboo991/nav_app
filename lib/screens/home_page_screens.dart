@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
@@ -14,6 +12,8 @@ import 'other_places_screen.dart';
 import 'schedule_data.dart';
 import 'schedule_screen.dart';
 import 'next_card.dart';
+import 'weather.dart';
+import 'calendar_screen.dart';
 
 // ╔═══════════════════════════════════════════════╗
 // ║  اختار الباليت من هون:                        ║
@@ -47,26 +47,6 @@ const Color aquaFoam = kPalette == 4
             : kPalette == 1
                 ? Color(0xFFFFB7A5)
                 : Color(0xFF96FCDF);
-
-// درجات مشتقة للتدرجات
-const Color _deep2 = kPalette == 4
-    ? Color(0xFF1E2A21)
-    : kPalette == 3
-        ? Color(0xFF4A70FF)
-        : kPalette == 2
-            ? Color(0xFF3552B0)
-            : kPalette == 1
-                ? Color(0xFF3A1B63)
-                : Color(0xFF0A5566);
-const Color _accent2 = kPalette == 4
-    ? Color(0xFF9EE6B0)
-    : kPalette == 3
-        ? Color(0xFFB3E4F2)
-        : kPalette == 2
-            ? Color(0xFFF5DB9A)
-            : kPalette == 1
-                ? Color(0xFFFF9C86)
-                : Color(0xFF5FD9BC);
 
 /// الثيمات اللي بنبدّل بينها بتأثير الدائرة (استخدمهم بـ main.dart كمان)
 final ThemeData appLightTheme = ThemeData(
@@ -176,13 +156,6 @@ class _Pal {
           const Color(0xFF4F7A5C),
         );
 
-  // الزر الرئيسي (ابدأ الملاحة): معكوس حسب الوضع
-  Color get primaryBg => dark ? aquaFoam : cyberTeal;
-  Color get primaryFg => dark ? cyberTeal : aquaFoam;
-
-  Color get shadow =>
-      dark ? Colors.black.withAlpha(110) : cyberTeal.withAlpha(45);
-
   Color get bar => dark
       ? _pick(
           const Color(0xFF021F26),
@@ -256,8 +229,12 @@ class _HomePageScreenState extends State<HomePageScreen> {
     );
   }
 
-  /// يفتح تاب الخريطة (CampusMapScreen) مع بقاء الـ navigation bar
-  void openMap() => _goToTab(1);
+  void openCalendar() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CalendarScreen()),
+    );
+  }
 
   void openNavigation() {
     Navigator.push(
@@ -345,76 +322,30 @@ class _HomePageScreenState extends State<HomePageScreen> {
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: [
           _buildHeader(p),
-          const SizedBox(height: 18),
-          _buildHero(p),
-          const SizedBox(height: 18),
-          // زر "وصّلني" جوّا الكرت بيستعمل navigateToLecture (نفس مسار الإشعارات)
-          NextLectureCard(
-            onOpenSchedule: openSchedule,
-          ),
-          const SizedBox(height: 26),
-          Text(
-            'الوصول السريع',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: p.title,
-            ),
-          ),
+          const SizedBox(height: 16),
+          _buildHero(),
           const SizedBox(height: 14),
-          _buildPrimaryAction(p),
-          const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(
-                child: _smallTile(
-                  p,
-                  Icons.apartment_rounded,
-                  'الكليات',
-                  'تصفح كليات الجامعة',
-                  openColleges,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _smallTile(
-                  p,
-                  Icons.place_outlined,
-                  'أماكن أخرى',
-                  'مكتبة، مجمعات، صالات',
-                  openOtherPlaces,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _smallTile(
-                  p,
-                  Icons.person_outline_rounded,
-                  'حسابي',
-                  'إعدادات المستخدم',
-                  () => _goToTab(4),
-                ),
-              ),
+              _shortcut(p, Icons.apartment_rounded, 'الكليات', openColleges),
+              const SizedBox(width: 10),
+              _shortcut(
+                  p, Icons.place_rounded, 'أماكن أخرى', openOtherPlaces),
+              const SizedBox(width: 10),
+              _shortcut(
+                  p, Icons.event_note_rounded, 'التقويم', openCalendar),
             ],
           ),
-          const SizedBox(height: 12),
-          _wideTile(
-            p,
-            Icons.calendar_month_rounded,
-            'جدولي',
-            'محاضراتك وأوقاتها',
-            openSchedule,
-          ),
-          const SizedBox(height: 28),
-          Center(
-            child: Text(
-              'Mutah University',
-              style: TextStyle(
-                fontSize: 14,
-                letterSpacing: 0.6,
-                color: p.sub,
-                fontStyle: FontStyle.italic,
-              ),
+          const SizedBox(height: 20),
+          NextLectureCard(onOpenSchedule: openSchedule),
+          const SizedBox(height: 24),
+          Text(
+            'Mutah University',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              color: p.sub,
+              fontStyle: FontStyle.italic,
             ),
           ),
         ],
@@ -453,6 +384,8 @@ class _HomePageScreenState extends State<HomePageScreen> {
             ),
           ),
         ),
+        const WeatherBadge(), // الطقس
+        const SizedBox(width: 8),
         // زر الثيم: ThemeSwitcher بيحدد نقطة بداية الدائرة من مكان الزر
         ThemeSwitcher(
           builder: (switcherContext) => _roundIconButton(
@@ -504,354 +437,129 @@ class _HomePageScreenState extends State<HomePageScreen> {
     );
   }
 
-  /// كرت الترحيب بصورة الجامعة — الضغط عليه يفتح تاب الخريطة
-  Widget _buildHero(_Pal p) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 700),
-      curve: Curves.easeOutCubic,
-      builder: (context, v, child) => Opacity(
-        opacity: v,
-        child: Transform.scale(scale: 0.96 + 0.04 * v, child: child),
-      ),
-      child: Container(
-        height: 230,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(32),
-          boxShadow: [
-            BoxShadow(
-              color: p.shadow,
-              blurRadius: 28,
-              offset: const Offset(0, 14),
+  /// صورة الجامعة + الترحيب + زر "ابدأ الملاحة" بكرت واحد
+  Widget _buildHero() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(28),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: ColoredBox(
+              color: cyberTeal,
+              child: Image.asset(
+                'image/MUU.jpeg',
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
             ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(32),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // الخلفية: صورة الجامعة + تدرج لوني — الضغط عليها يفتح تاب الخريطة
-              GestureDetector(
-                onTap: openMap,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      'image/MUU.jpeg',
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Container(
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [cyberTeal, _deep2],
-                          ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Icon(
-                          Icons.map_outlined,
-                          size: 80,
-                          color: const Color(0xFF96FCDF).withAlpha(90),
-                        ),
-                      ),
-                    ),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            cyberTeal.withAlpha(235),
-                            cyberTeal.withAlpha(120),
-                            cyberTeal.withAlpha(215),
-                          ],
-                          stops: const [0.0, 0.5, 1.0],
-                        ),
-                      ),
-                    ),
-                  ],
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [cyberTeal.withAlpha(150), cyberTeal.withAlpha(240)],
                 ),
               ),
-
-              // الترحيب
-              const PositionedDirectional(
-                top: 22,
-                start: 22,
-                end: 22,
-                child: IgnorePointer(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'مرحباً بعودتك 👋',
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          color: aquaFoam,
-                          height: 1.2,
-                        ),
-                      ),
-                      SizedBox(height: 6),
-                      Text(
-                        'وين حاب تروح اليوم؟',
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'مرحباً بعودتك 👋',
+                  style: TextStyle(
+                    color: aquaFoam,
+                    fontSize: 23,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// "ابدأ الملاحة": أهم إجراء بالتطبيق — كرت غامق فيه بوصلة + سهم منحني
-  /// + دائرة سهم (مثل التصميم المطلوب)
-  Widget _buildPrimaryAction(_Pal p) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        gradient: const LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [cyberTeal, _deep2],
-        ),
-        border: Border.all(color: aquaFoam.withAlpha(p.dark ? 55 : 28)),
-        boxShadow: [
-          BoxShadow(
-            color: p.shadow,
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(27),
-        child: Stack(
-          children: [
-            // السهم المنحني (علامة مائية بالوسط/اليسار)
-            Positioned(
-              left: 66,
-              top: 8,
-              bottom: 8,
-              width: 125,
-              child: IgnorePointer(
-                child: CustomPaint(painter: _CurvedArrowPainter()),
-              ),
-            ),
-
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: openNavigation,
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
-                  child: Row(
-                    children: [
-                      // البوصلة (أقصى اليمين)
-                      const SizedBox(
-                        width: 66,
-                        height: 66,
-                        child: CustomPaint(painter: _CompassIconPainter()),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Text(
+                const SizedBox(height: 2),
+                const Text(
+                  'وين حاب تروح اليوم؟',
+                  style: TextStyle(color: Colors.white, fontSize: 14),
+                ),
+                const SizedBox(height: 34),
+                Material(
+                  color: aquaFoam,
+                  borderRadius: BorderRadius.circular(18),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(18),
+                    onTap: openNavigation,
+                    child: const Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      child: Row(
+                        children: [
+                          Icon(Icons.near_me_rounded, color: cyberTeal),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
                               'ابدأ الملاحة',
                               style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 21,
+                                color: cyberTeal,
+                                fontSize: 17,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'الوصول إلى وجهتك',
-                              style: TextStyle(
-                                color: aquaFoam.withAlpha(150),
-                                fontSize: 13,
-                              ),
-                            ),
-                          ],
-                        ),
+                          ),
+                          Icon(
+                            Icons.west_rounded,
+                            textDirection: TextDirection.ltr,
+                            color: cyberTeal,
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: 8),
-                      // دائرة السهم (أقصى اليسار) — east ثابت الاتجاه ما بينعكس
-                      Container(
-                        width: 44,
-                        height: 44,
-                        decoration: BoxDecoration(
-                          color: aquaFoam,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: aquaFoam.withAlpha(70),
-                              blurRadius: 14,
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.east_rounded,
-                          color: cyberTeal,
-                          size: 24,
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
-              ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _smallTile(
-    _Pal p,
-    IconData icon,
-    String title,
-    String subtitle,
-    VoidCallback onTap,
-  ) {
-    return _HoverLift(
-      child: Container(
-        height: 150,
-        decoration: BoxDecoration(
-          color: p.surface,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: p.border),
+  Widget _shortcut(_Pal p, IconData icon, String label, VoidCallback onTap) {
+    return Expanded(
+      child: Material(
+        color: p.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: p.border),
         ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(22),
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: p.actionBg,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(icon, color: p.title, size: 24),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+            child: Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: p.actionBg,
+                    shape: BoxShape.circle,
                   ),
-                  const Spacer(),
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  child: Icon(icon, color: p.title, size: 22),
+                ),
+                const SizedBox(height: 8),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
                     style: TextStyle(
                       color: p.title,
-                      fontSize: 15,
+                      fontSize: 13,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const SizedBox(height: 3),
-                  // ارتفاع ثابت يكفي سطرين، عشان العناوين تتساوى بكل البطاقات
-                  SizedBox(
-                    height: 30,
-                    child: Align(
-                      alignment: AlignmentDirectional.topStart,
-                      child: Text(
-                        subtitle,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: p.sub,
-                          fontSize: 11,
-                          height: 1.3,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  /// كرت عريض (أيقونة + نص + سهم) بارتفاع على قد المحتوى
-  Widget _wideTile(
-    _Pal p,
-    IconData icon,
-    String title,
-    String subtitle,
-    VoidCallback onTap,
-  ) {
-    return _HoverLift(
-      child: Container(
-        decoration: BoxDecoration(
-          color: p.surface,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: p.border),
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(22),
-            onTap: onTap,
-            child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-              child: Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: p.actionBg,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Icon(icon, color: p.title, size: 24),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: TextStyle(
-                            color: p.title,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          subtitle,
-                          style: TextStyle(color: p.sub, fontSize: 12),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Icon(
-                    Icons.chevron_left_rounded,
-                    textDirection: TextDirection.ltr,
-                    color: p.sub,
-                    size: 26,
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
@@ -932,177 +640,4 @@ class _NavItem {
   final String label;
 
   const _NavItem(this.icon, this.label);
-}
-
-/// قفزة بسيطة للأعلى عند مرور المؤشر (ويب/ديسكتوب) أو عند الضغط (موبايل)
-class _HoverLift extends StatefulWidget {
-  final Widget child;
-  const _HoverLift({required this.child});
-
-  @override
-  State<_HoverLift> createState() => _HoverLiftState();
-}
-
-class _HoverLiftState extends State<_HoverLift> {
-  bool _hover = false;
-  bool _pressed = false;
-
-  bool get _active => _hover || _pressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: Listener(
-        onPointerDown: (_) => setState(() => _pressed = true),
-        onPointerUp: (_) => setState(() => _pressed = false),
-        onPointerCancel: (_) => setState(() => _pressed = false),
-        child: AnimatedSlide(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOutCubic,
-          offset: _active ? const Offset(0, -0.05) : Offset.zero,
-          child: AnimatedScale(
-            duration: const Duration(milliseconds: 180),
-            curve: Curves.easeOutCubic,
-            scale: _active ? 1.03 : 1.0,
-            child: widget.child,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ════════════════════════════════════════════════════════════════
-//  رسومات زر "ابدأ الملاحة"
-// ════════════════════════════════════════════════════════════════
-
-/// البوصلة: دائرة غامقة + حلقة + 4 علامات (شمال/شرق/جنوب/غرب) + سهم ملاحة
-class _CompassIconPainter extends CustomPainter {
-  const _CompassIconPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.width / 2;
-    final ringR = r * 0.68;
-
-    // الدائرة الداخلية الغامقة (لون بني/غامق مثل التصميم)
-    canvas.drawCircle(
-      c,
-      ringR,
-      Paint()..color = const Color(0xFF3B2F33).withAlpha(215),
-    );
-
-    // الحلقة
-    canvas.drawCircle(
-      c,
-      ringR,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.4
-        ..color = aquaFoam.withAlpha(120),
-    );
-
-    // علامات الاتجاهات الأربع (بتطلع برا الحلقة)
-    final tick = Paint()
-      ..color = aquaFoam.withAlpha(150)
-      ..strokeWidth = 2.4
-      ..strokeCap = StrokeCap.round;
-    for (int k = 0; k < 4; k++) {
-      final a = k * math.pi / 2;
-      final d = Offset(math.cos(a), math.sin(a));
-      canvas.drawLine(c + d * (r * 0.52), c + d * (r * 0.98), tick);
-    }
-
-    // سهم الملاحة (متجه لأعلى اليمين)
-    final s = r * 0.40;
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    canvas.rotate(math.pi / 4);
-
-    final arrow = Path()
-      ..moveTo(0, -s)
-      ..lineTo(s * 0.62, s * 0.85)
-      ..lineTo(0, s * 0.42)
-      ..lineTo(-s * 0.62, s * 0.85)
-      ..close();
-
-    canvas.drawPath(
-      arrow,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [aquaFoam, _accent2],
-        ).createShader(
-          Rect.fromCenter(center: Offset.zero, width: s * 2, height: s * 2),
-        ),
-    );
-
-    // النص الأيسر من السهم أغمق شوي لإعطاء عمق
-    final shade = Path()
-      ..moveTo(0, -s)
-      ..lineTo(0, s * 0.42)
-      ..lineTo(-s * 0.62, s * 0.85)
-      ..close();
-    canvas.drawPath(shade, Paint()..color = Colors.black.withAlpha(45));
-
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// السهم المنحني الشفاف: بيبدأ من تحت يسار وبيطلع لفوق يمين، وبيتلاشى عند الذيل
-class _CurvedArrowPainter extends CustomPainter {
-  const _CurvedArrowPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-
-    final start = Offset(0, h);
-    final c1 = Offset(w * 0.38, h);
-    final c2 = Offset(w * 0.42, h * 0.30);
-    final end = Offset(w * 0.68, h * 0.26);
-
-    final shader = LinearGradient(
-      colors: [aquaFoam.withAlpha(0), aquaFoam.withAlpha(95)],
-    ).createShader(Offset.zero & size);
-
-    // الجسم
-    final shaft = Path()
-      ..moveTo(start.dx, start.dy)
-      ..cubicTo(c1.dx, c1.dy, c2.dx, c2.dy, end.dx, end.dy);
-    canvas.drawPath(
-      shaft,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = h * 0.2
-        ..strokeCap = StrokeCap.butt
-        ..shader = shader,
-    );
-
-    // رأس السهم (بنفس اتجاه آخر المنحنى)
-    final dir = end - c2;
-    final unit = dir / dir.distance;
-    final perp = Offset(-unit.dy, unit.dx);
-    final headLen = h * 0.42;
-    final headW = h * 0.30;
-
-    final head = Path()
-      ..moveTo(end.dx + unit.dx * headLen, end.dy + unit.dy * headLen)
-      ..lineTo(end.dx + perp.dx * headW, end.dy + perp.dy * headW)
-      ..lineTo(end.dx - perp.dx * headW, end.dy - perp.dy * headW)
-      ..close();
-    canvas.drawPath(head, Paint()..shader = shader);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

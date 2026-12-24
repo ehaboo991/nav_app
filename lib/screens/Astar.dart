@@ -12,6 +12,7 @@ Graph build(List<List<dynamic>> edges) {
   return g;
 }
 
+
 void main() {
   final graph = build([['A','B',1], ['B','C',1], ['A','C',5]])
     ..putIfAbsent('D', () => {});
