@@ -35,8 +35,8 @@ void main() {
 
   test('الخريطة بتتحمل', () {
     expect(map.floors.map((f) => f.level), [0, 1, 2, 3]);
-    expect(map.nodes.length, 185);
-    expect(map.destinations.length, 81);
+    expect(map.nodes.length, 243);
+    expect(map.destinations.length, 87);
   });
 
   test('نفس الطابق: المدخل لقاعة 101', () {
@@ -55,7 +55,7 @@ void main() {
 
   test('كل الطوابق بالمصعد بخطوة وحدة', () {
     final r = findRoute(map, 'f0_ent2', id('مكتب العميد'))!;
-    expect(r.distance, closeTo(93.0, 1e-6));
+    expect(r.distance, closeTo(101.5, 1e-6));
     expect(r.floors, [0, 1, 2, 3]);
     final ups = r.steps().where((s) => s.kind == StepKind.up).toList();
     expect(ups.single.text, 'خذ المصعد لـ الطابق الرابع');
@@ -63,8 +63,8 @@ void main() {
   });
 
   test('النزول', () {
-    final r = findRoute(map, id('مكتب 1'), 'f0_ent3')!;
-    expect(r.distance, closeTo(112.5, 1e-6));
+    final r = findRoute(map, id('مكتب د. اسماء النوايسه'), 'f0_ent3')!;
+    expect(r.distance, closeTo(66.7, 1e-6));
     expect(r.steps().where((s) => s.kind == StepKind.down).length, 1);
   });
 
@@ -100,6 +100,19 @@ void main() {
     expect(map.findByName('قاعة 203')?.name, 'قاعه 203');
     expect(map.findByName('it-lab 04')?.name, 'مختبر 4');
     expect(map.findByName('مكتب العميد')?.floor, 3);
+  });
+
+  test('الطابق الرابع: مكاتب الدكاترة', () {
+    expect(map.search('النوايسه').single.floor, 3);
+    expect(map.findByName('ديوان الكلية')?.floor, 3);
+    final r = findRoute(map, 'f3_stairsB', id('مكتب د. اسماء النوايسه'))!;
+    expect(r.nodes.where((n) => n.isDestination).length, 1);
+    // ما بيمر من جوا مكتب ثاني
+    for (final a in map.destinations.where((n) => n.floor == 3)) {
+      final r = findRoute(map, 'f3_stairsA', a.id)!;
+      final middle = r.nodes.sublist(1, r.nodes.length - 1);
+      expect(middle.where((n) => n.isDestination), isEmpty, reason: a.id);
+    }
   });
 
   test('البحث', () {
