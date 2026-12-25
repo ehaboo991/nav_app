@@ -2245,167 +2245,6 @@
       ]
     },
     {
-      "id": "f3_tl",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "ممر",
-      "type": "corridor",
-      "x": 0.21,
-      "y": 0.18,
-      "edges": [
-        {
-          "to": "f3_c7",
-          "distance": 4.6
-        },
-        {
-          "to": "f3_c21",
-          "distance": 4.4
-        },
-        {
-          "to": "f3_r35",
-          "distance": 6.6
-        }
-      ]
-    },
-    {
-      "id": "f3_tr",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "ممر",
-      "type": "corridor",
-      "x": 0.8,
-      "y": 0.18,
-      "edges": [
-        {
-          "to": "f3_east",
-          "distance": 2.0
-        },
-        {
-          "to": "f3_c1",
-          "distance": 2.4
-        },
-        {
-          "to": "f3_c15",
-          "distance": 8.3
-        }
-      ]
-    },
-    {
-      "id": "f3_br",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "ممر",
-      "type": "corridor",
-      "x": 0.8,
-      "y": 0.79,
-      "edges": [
-        {
-          "to": "f3_br2",
-          "distance": 2.0
-        },
-        {
-          "to": "f3_c20",
-          "distance": 1.9
-        },
-        {
-          "to": "f3_c29",
-          "distance": 2.4
-        }
-      ]
-    },
-    {
-      "id": "f3_bl",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "ممر",
-      "type": "corridor",
-      "x": 0.21,
-      "y": 0.79,
-      "edges": [
-        {
-          "to": "f3_bl2",
-          "distance": 2.6
-        },
-        {
-          "to": "f3_c24",
-          "distance": 3.9
-        },
-        {
-          "to": "f3_c26",
-          "distance": 4.4
-        }
-      ]
-    },
-    {
-      "id": "f3_east",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "ممر",
-      "type": "corridor",
-      "x": 0.84,
-      "y": 0.18,
-      "edges": [
-        {
-          "to": "f3_tr",
-          "distance": 2.0
-        },
-        {
-          "to": "f3_stairsA",
-          "distance": 3.9
-        },
-        {
-          "to": "f3_r36",
-          "distance": 5.9
-        }
-      ]
-    },
-    {
-      "id": "f3_bl2",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "ممر",
-      "type": "corridor",
-      "x": 0.16,
-      "y": 0.81,
-      "edges": [
-        {
-          "to": "f3_bl",
-          "distance": 2.6
-        },
-        {
-          "to": "f3_stairsB",
-          "distance": 3.9
-        },
-        {
-          "to": "f3_r37",
-          "distance": 6.0
-        }
-      ]
-    },
-    {
-      "id": "f3_br2",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "ممر",
-      "type": "corridor",
-      "x": 0.84,
-      "y": 0.8,
-      "edges": [
-        {
-          "to": "f3_br",
-          "distance": 2.0
-        },
-        {
-          "to": "f3_elev",
-          "distance": 4.4
-        },
-        {
-          "to": "f3_r34",
-          "distance": 5.9
-        }
-      ]
-    },
-    {
       "id": "f3_stairsA",
       "buildingId": "it_college",
       "floor": 3,
@@ -2415,12 +2254,12 @@
       "y": 0.1,
       "edges": [
         {
-          "to": "f3_east",
-          "distance": 3.9
-        },
-        {
           "to": "f2_stairsA",
           "distance": 12
+        },
+        {
+          "to": "f3_c47",
+          "distance": 4.8
         }
       ],
       "group": "درج-أ"
@@ -2435,12 +2274,12 @@
       "y": 0.89,
       "edges": [
         {
-          "to": "f3_bl2",
-          "distance": 3.9
-        },
-        {
           "to": "f2_stairsB",
           "distance": 12
+        },
+        {
+          "to": "f3_c48",
+          "distance": 6.7
         }
       ],
       "group": "درج-ب"
@@ -2455,30 +2294,15 @@
       "y": 0.89,
       "edges": [
         {
-          "to": "f3_br2",
-          "distance": 4.4
-        },
-        {
           "to": "f2_elev",
           "distance": 8
+        },
+        {
+          "to": "f3_c4",
+          "distance": 2.2
         }
       ],
       "group": "مصعد"
-    },
-    {
-      "id": "f3_r4",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 1",
-      "type": "office",
-      "x": 0.75,
-      "y": 0.1,
-      "edges": [
-        {
-          "to": "f3_c1",
-          "distance": 3.9
-        }
-      ]
     },
     {
       "id": "f3_c1",
@@ -2486,35 +2310,20 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.75,
-      "y": 0.18,
+      "x": 0.2026,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_tr",
-          "distance": 2.4
+          "to": "f3_r41_d",
+          "distance": 1.6
         },
         {
-          "to": "f3_r4",
-          "distance": 3.9
+          "to": "f3_c16",
+          "distance": 2.9
         },
         {
-          "to": "f3_c2",
-          "distance": 3.7
-        }
-      ]
-    },
-    {
-      "id": "f3_r5",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 2",
-      "type": "office",
-      "x": 0.675,
-      "y": 0.1,
-      "edges": [
-        {
-          "to": "f3_c2",
-          "distance": 3.9
+          "to": "f3_c22",
+          "distance": 4.6
         }
       ]
     },
@@ -2524,35 +2333,16 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.675,
-      "y": 0.18,
+      "x": 0.2026,
+      "y": 0.7863,
       "edges": [
         {
-          "to": "f3_c1",
-          "distance": 3.7
+          "to": "f3_c9",
+          "distance": 1.6
         },
         {
-          "to": "f3_r5",
-          "distance": 3.9
-        },
-        {
-          "to": "f3_c3",
-          "distance": 3.7
-        }
-      ]
-    },
-    {
-      "id": "f3_r6",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 3",
-      "type": "office",
-      "x": 0.6,
-      "y": 0.1,
-      "edges": [
-        {
-          "to": "f3_c3",
-          "distance": 3.9
+          "to": "f3_c44",
+          "distance": 4.4
         }
       ]
     },
@@ -2562,35 +2352,16 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.6,
-      "y": 0.18,
+      "x": 0.7811,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_c2",
-          "distance": 3.7
+          "to": "f3_c28",
+          "distance": 2.1
         },
         {
-          "to": "f3_r6",
-          "distance": 3.9
-        },
-        {
-          "to": "f3_c4",
-          "distance": 3.7
-        }
-      ]
-    },
-    {
-      "id": "f3_r7",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 4",
-      "type": "office",
-      "x": 0.525,
-      "y": 0.1,
-      "edges": [
-        {
-          "to": "f3_c4",
-          "distance": 3.9
+          "to": "f3_c6",
+          "distance": 1.3
         }
       ]
     },
@@ -2600,35 +2371,16 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.525,
-      "y": 0.18,
+      "x": 0.7811,
+      "y": 0.8802,
       "edges": [
         {
-          "to": "f3_c3",
-          "distance": 3.7
+          "to": "f3_elev",
+          "distance": 2.2
         },
         {
-          "to": "f3_r7",
-          "distance": 3.9
-        },
-        {
-          "to": "f3_c5",
-          "distance": 3.7
-        }
-      ]
-    },
-    {
-      "id": "f3_r8",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 5",
-      "type": "office",
-      "x": 0.45,
-      "y": 0.1,
-      "edges": [
-        {
-          "to": "f3_c5",
-          "distance": 3.9
+          "to": "f3_c40",
+          "distance": 3.1
         }
       ]
     },
@@ -2638,39 +2390,20 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.45,
-      "y": 0.18,
+      "x": 0.7811,
+      "y": 0.7863,
       "edges": [
         {
-          "to": "f3_c4",
-          "distance": 3.7
+          "to": "f3_c35",
+          "distance": 3.4
         },
         {
-          "to": "f3_r8",
-          "distance": 3.9
+          "to": "f3_c40",
+          "distance": 1.5
         },
         {
-          "to": "f3_c6",
-          "distance": 3.7
-        },
-        {
-          "to": "f3_r33",
-          "distance": 5.0
-        }
-      ]
-    },
-    {
-      "id": "f3_r9",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 6",
-      "type": "office",
-      "x": 0.375,
-      "y": 0.1,
-      "edges": [
-        {
-          "to": "f3_c6",
-          "distance": 3.9
+          "to": "f3_c41",
+          "distance": 5.4
         }
       ]
     },
@@ -2680,35 +2413,20 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.375,
-      "y": 0.18,
+      "x": 0.7811,
+      "y": 0.1996,
       "edges": [
         {
-          "to": "f3_c5",
-          "distance": 3.7
+          "to": "f3_c3",
+          "distance": 1.3
         },
         {
-          "to": "f3_r9",
-          "distance": 3.9
+          "to": "f3_c30",
+          "distance": 5.9
         },
         {
-          "to": "f3_c7",
-          "distance": 3.4
-        }
-      ]
-    },
-    {
-      "id": "f3_r10",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 7",
-      "type": "office",
-      "x": 0.305,
-      "y": 0.1,
-      "edges": [
-        {
-          "to": "f3_c7",
-          "distance": 3.9
+          "to": "f3_c47",
+          "distance": 2.9
         }
       ]
     },
@@ -2718,35 +2436,16 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.305,
-      "y": 0.18,
+      "x": 0.9116,
+      "y": 0.1996,
       "edges": [
         {
-          "to": "f3_c6",
-          "distance": 3.4
+          "to": "f3_r42_d",
+          "distance": 0.3
         },
         {
-          "to": "f3_tl",
-          "distance": 4.6
-        },
-        {
-          "to": "f3_r10",
-          "distance": 3.9
-        }
-      ]
-    },
-    {
-      "id": "f3_r11",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 8",
-      "type": "office",
-      "x": 0.29,
-      "y": 0.385,
-      "edges": [
-        {
-          "to": "f3_c8",
-          "distance": 4.0
+          "to": "f3_c47",
+          "distance": 3.5
         }
       ]
     },
@@ -2756,35 +2455,16 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.21,
-      "y": 0.37,
+      "x": 0.0699,
+      "y": 0.7532,
       "edges": [
         {
-          "to": "f3_r11",
-          "distance": 4.0
+          "to": "f3_r43_d",
+          "distance": 1.7
         },
         {
-          "to": "f3_c21",
-          "distance": 4.9
-        },
-        {
-          "to": "f3_c22",
-          "distance": 2.4
-        }
-      ]
-    },
-    {
-      "id": "f3_r12",
-      "buildingId": "it_college",
-      "floor": 3,
-      "name": "مكتب 9",
-      "type": "office",
-      "x": 0.29,
-      "y": 0.47,
-      "edges": [
-        {
-          "to": "f3_c9",
-          "distance": 4.0
+          "to": "f3_c48",
+          "distance": 4.4
         }
       ]
     },
@@ -2794,35 +2474,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.21,
-      "y": 0.45,
+      "x": 0.2026,
+      "y": 0.7532,
       "edges": [
         {
-          "to": "f3_r12",
-          "distance": 4.0
+          "to": "f3_c17",
+          "distance": 1.8
         },
         {
-          "to": "f3_c10",
-          "distance": 3.9
+          "to": "f3_c2",
+          "distance": 1.6
         },
         {
-          "to": "f3_c22",
-          "distance": 1.5
+          "to": "f3_c48",
+          "distance": 2.1
         }
       ]
     },
     {
-      "id": "f3_r13",
+      "id": "f3_r4",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 10",
+      "name": "مكتب د. اسماء النوايسه",
       "type": "office",
-      "x": 0.29,
-      "y": 0.555,
+      "x": 0.1176,
+      "y": 0.6872,
       "edges": [
         {
+          "to": "f3_r4_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r4_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.1616,
+      "y": 0.6872,
+      "edges": [
+        {
+          "to": "f3_r4",
+          "distance": 2.2
+        },
+        {
           "to": "f3_c10",
-          "distance": 4.1
+          "distance": 2.0
         }
       ]
     },
@@ -2832,35 +2531,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.21,
-      "y": 0.53,
+      "x": 0.2026,
+      "y": 0.6872,
       "edges": [
         {
-          "to": "f3_c9",
-          "distance": 3.9
+          "to": "f3_r4_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_r13",
-          "distance": 4.1
+          "to": "f3_c18",
+          "distance": 2.8
         },
         {
-          "to": "f3_c11",
-          "distance": 4.9
+          "to": "f3_c17",
+          "distance": 1.4
         }
       ]
     },
     {
-      "id": "f3_r14",
+      "id": "f3_r5",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 11",
+      "name": "مكتب د. معاذ الحجايا",
       "type": "office",
-      "x": 0.29,
-      "y": 0.655,
+      "x": 0.1176,
+      "y": 0.6075,
       "edges": [
         {
+          "to": "f3_r5_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r5_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.1616,
+      "y": 0.6075,
+      "edges": [
+        {
+          "to": "f3_r5",
+          "distance": 2.2
+        },
+        {
           "to": "f3_c11",
-          "distance": 4.1
+          "distance": 2.0
         }
       ]
     },
@@ -2870,35 +2588,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.21,
-      "y": 0.63,
+      "x": 0.2026,
+      "y": 0.6075,
       "edges": [
         {
-          "to": "f3_c10",
-          "distance": 4.9
+          "to": "f3_r5_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_r14",
-          "distance": 4.1
+          "to": "f3_c19",
+          "distance": 3.2
         },
         {
-          "to": "f3_c23",
-          "distance": 1.0
+          "to": "f3_c18",
+          "distance": 1.1
         }
       ]
     },
     {
-      "id": "f3_r15",
+      "id": "f3_r6",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 12",
+      "name": "مكتب د. خالد الطراونه",
       "type": "office",
-      "x": 0.71,
-      "y": 0.37,
+      "x": 0.1176,
+      "y": 0.529,
       "edges": [
         {
+          "to": "f3_r6_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r6_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.1616,
+      "y": 0.529,
+      "edges": [
+        {
+          "to": "f3_r6",
+          "distance": 2.2
+        },
+        {
           "to": "f3_c12",
-          "distance": 4.6
+          "distance": 2.0
         }
       ]
     },
@@ -2908,35 +2645,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.4,
+      "x": 0.2026,
+      "y": 0.529,
       "edges": [
         {
-          "to": "f3_r15",
-          "distance": 4.6
+          "to": "f3_r6_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_c15",
-          "distance": 2.4
+          "to": "f3_c20",
+          "distance": 2.9
         },
         {
-          "to": "f3_c16",
-          "distance": 1.0
+          "to": "f3_c19",
+          "distance": 0.6
         }
       ]
     },
     {
-      "id": "f3_r16",
+      "id": "f3_r7",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 13",
+      "name": "مكتب د. نجود المعايطة",
       "type": "office",
-      "x": 0.71,
-      "y": 0.445,
+      "x": 0.1176,
+      "y": 0.463,
       "edges": [
         {
+          "to": "f3_r7_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r7_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.1616,
+      "y": 0.463,
+      "edges": [
+        {
+          "to": "f3_r7",
+          "distance": 2.2
+        },
+        {
           "to": "f3_c13",
-          "distance": 4.6
+          "distance": 2.0
         }
       ]
     },
@@ -2946,35 +2702,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.47,
+      "x": 0.2026,
+      "y": 0.463,
       "edges": [
         {
-          "to": "f3_r16",
-          "distance": 4.6
+          "to": "f3_r7_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_c16",
-          "distance": 2.4
+          "to": "f3_c21",
+          "distance": 3.9
         },
         {
-          "to": "f3_c17",
-          "distance": 1.5
+          "to": "f3_c20",
+          "distance": 0.3
         }
       ]
     },
     {
-      "id": "f3_r17",
+      "id": "f3_r8",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 14",
+      "name": "مكتب د. احمد الطراونه",
       "type": "office",
-      "x": 0.71,
-      "y": 0.525,
+      "x": 0.1176,
+      "y": 0.3832,
       "edges": [
         {
+          "to": "f3_r8_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r8_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.1616,
+      "y": 0.3832,
+      "edges": [
+        {
+          "to": "f3_r8",
+          "distance": 2.2
+        },
+        {
           "to": "f3_c14",
-          "distance": 4.5
+          "distance": 2.0
         }
       ]
     },
@@ -2984,35 +2759,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.54,
+      "x": 0.2026,
+      "y": 0.3832,
       "edges": [
         {
-          "to": "f3_r17",
-          "distance": 4.5
+          "to": "f3_r8_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_c17",
-          "distance": 1.9
+          "to": "f3_c15",
+          "distance": 4.1
         },
         {
-          "to": "f3_c18",
-          "distance": 1.5
+          "to": "f3_c21",
+          "distance": 0.1
         }
       ]
     },
     {
-      "id": "f3_r18",
+      "id": "f3_r9",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 15",
+      "name": "مكتب د. عمر لصاصمه",
       "type": "office",
-      "x": 0.885,
-      "y": 0.32,
+      "x": 0.1176,
+      "y": 0.2999,
       "edges": [
         {
+          "to": "f3_r9_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r9_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.1616,
+      "y": 0.2999,
+      "edges": [
+        {
+          "to": "f3_r9",
+          "distance": 2.2
+        },
+        {
           "to": "f3_c15",
-          "distance": 4.4
+          "distance": 2.0
         }
       ]
     },
@@ -3022,35 +2816,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.35,
+      "x": 0.2026,
+      "y": 0.2999,
       "edges": [
         {
-          "to": "f3_c12",
-          "distance": 2.4
+          "to": "f3_r9_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_tr",
-          "distance": 8.3
+          "to": "f3_c16",
+          "distance": 3.3
         },
         {
-          "to": "f3_r18",
-          "distance": 4.4
+          "to": "f3_c14",
+          "distance": 4.1
         }
       ]
     },
     {
-      "id": "f3_r19",
+      "id": "f3_r10",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 16",
+      "name": "مكتب د. حياه ضمور",
       "type": "office",
-      "x": 0.885,
-      "y": 0.39,
+      "x": 0.1176,
+      "y": 0.233,
       "edges": [
         {
+          "to": "f3_r10_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r10_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.1616,
+      "y": 0.233,
+      "edges": [
+        {
+          "to": "f3_r10",
+          "distance": 2.2
+        },
+        {
           "to": "f3_c16",
-          "distance": 4.4
+          "distance": 2.0
         }
       ]
     },
@@ -3060,35 +2873,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.42,
+      "x": 0.2026,
+      "y": 0.233,
       "edges": [
         {
-          "to": "f3_c12",
-          "distance": 1.0
+          "to": "f3_r10_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_c13",
-          "distance": 2.4
+          "to": "f3_c1",
+          "distance": 2.9
         },
         {
-          "to": "f3_r19",
-          "distance": 4.4
+          "to": "f3_c15",
+          "distance": 3.3
         }
       ]
     },
     {
-      "id": "f3_r20",
+      "id": "f3_r11",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 17",
+      "name": "مكتب د. علي شديفات",
       "type": "office",
-      "x": 0.885,
-      "y": 0.46,
+      "x": 0.2866,
+      "y": 0.7155,
       "edges": [
         {
+          "to": "f3_r11_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r11_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.2437,
+      "y": 0.7155,
+      "edges": [
+        {
+          "to": "f3_r11",
+          "distance": 2.1
+        },
+        {
           "to": "f3_c17",
-          "distance": 4.6
+          "distance": 2.0
         }
       ]
     },
@@ -3098,35 +2930,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.5,
+      "x": 0.2026,
+      "y": 0.7155,
       "edges": [
         {
-          "to": "f3_c13",
-          "distance": 1.5
+          "to": "f3_r11_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_c14",
-          "distance": 1.9
+          "to": "f3_c10",
+          "distance": 1.4
         },
         {
-          "to": "f3_r20",
-          "distance": 4.6
+          "to": "f3_c9",
+          "distance": 1.8
         }
       ]
     },
     {
-      "id": "f3_r21",
+      "id": "f3_r12",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب 18",
+      "name": "مكتب د. نديم العضايله",
       "type": "office",
-      "x": 0.885,
-      "y": 0.55,
+      "x": 0.2866,
+      "y": 0.6298,
       "edges": [
         {
+          "to": "f3_r12_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r12_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.2437,
+      "y": 0.6298,
+      "edges": [
+        {
+          "to": "f3_r12",
+          "distance": 2.1
+        },
+        {
           "to": "f3_c18",
-          "distance": 4.3
+          "distance": 2.0
         }
       ]
     },
@@ -3136,35 +2987,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.57,
+      "x": 0.2026,
+      "y": 0.6298,
       "edges": [
         {
-          "to": "f3_c14",
-          "distance": 1.5
+          "to": "f3_r12_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_r21",
-          "distance": 4.3
+          "to": "f3_c11",
+          "distance": 1.1
         },
         {
-          "to": "f3_c19",
-          "distance": 3.4
+          "to": "f3_c10",
+          "distance": 2.8
         }
       ]
     },
     {
-      "id": "f3_r22",
+      "id": "f3_r13",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "المدير الاداري",
+      "name": "مكتب د. عباده الحباشنه",
       "type": "office",
-      "x": 0.885,
-      "y": 0.62,
+      "x": 0.2866,
+      "y": 0.5411,
       "edges": [
         {
+          "to": "f3_r13_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r13_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.2437,
+      "y": 0.5411,
+      "edges": [
+        {
+          "to": "f3_r13",
+          "distance": 2.1
+        },
+        {
           "to": "f3_c19",
-          "distance": 4.3
+          "distance": 2.0
         }
       ]
     },
@@ -3174,35 +3044,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.64,
+      "x": 0.2026,
+      "y": 0.5411,
       "edges": [
         {
-          "to": "f3_c18",
-          "distance": 3.4
+          "to": "f3_r13_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_r22",
-          "distance": 4.3
+          "to": "f3_c12",
+          "distance": 0.6
         },
         {
-          "to": "f3_c25",
-          "distance": 2.9
+          "to": "f3_c11",
+          "distance": 3.2
         }
       ]
     },
     {
-      "id": "f3_r23",
+      "id": "f3_r14",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مساعد العميد",
+      "name": "مكتب د. زكريا الطراونه",
       "type": "office",
-      "x": 0.885,
-      "y": 0.71,
+      "x": 0.2866,
+      "y": 0.4687,
       "edges": [
         {
+          "to": "f3_r14_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r14_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.2437,
+      "y": 0.4687,
+      "edges": [
+        {
+          "to": "f3_r14",
+          "distance": 2.1
+        },
+        {
           "to": "f3_c20",
-          "distance": 4.6
+          "distance": 2.0
         }
       ]
     },
@@ -3212,35 +3101,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.75,
+      "x": 0.2026,
+      "y": 0.4687,
       "edges": [
         {
-          "to": "f3_br",
-          "distance": 1.9
+          "to": "f3_r14_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_r23",
-          "distance": 4.6
+          "to": "f3_c13",
+          "distance": 0.3
         },
         {
-          "to": "f3_c25",
-          "distance": 2.4
+          "to": "f3_c12",
+          "distance": 2.9
         }
       ]
     },
     {
-      "id": "f3_r24",
+      "id": "f3_r15",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "سكرتيرة القسم 1",
-      "type": "office",
-      "x": 0.12,
-      "y": 0.29,
+      "name": "مختبر ابحاث الامن السيبراني",
+      "type": "lab",
+      "x": 0.2866,
+      "y": 0.3836,
       "edges": [
         {
+          "to": "f3_r15_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r15_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.2437,
+      "y": 0.3836,
+      "edges": [
+        {
+          "to": "f3_r15",
+          "distance": 2.1
+        },
+        {
           "to": "f3_c21",
-          "distance": 4.5
+          "distance": 2.0
         }
       ]
     },
@@ -3250,35 +3158,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.21,
-      "y": 0.27,
+      "x": 0.2026,
+      "y": 0.3836,
       "edges": [
         {
-          "to": "f3_c8",
-          "distance": 4.9
+          "to": "f3_r15_d",
+          "distance": 2.0
         },
         {
-          "to": "f3_tl",
-          "distance": 4.4
+          "to": "f3_c14",
+          "distance": 0.1
         },
         {
-          "to": "f3_r24",
-          "distance": 4.5
+          "to": "f3_c13",
+          "distance": 3.9
         }
       ]
     },
     {
-      "id": "f3_r25",
+      "id": "f3_r16",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "رئيس قسم 1",
+      "name": "مكتب د. عفاف طريف",
       "type": "office",
-      "x": 0.12,
-      "y": 0.39,
+      "x": 0.2972,
+      "y": 0.108,
       "edges": [
         {
+          "to": "f3_r16_d",
+          "distance": 1.8
+        }
+      ]
+    },
+    {
+      "id": "f3_r16_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.2972,
+      "y": 0.1443,
+      "edges": [
+        {
+          "to": "f3_r16",
+          "distance": 1.8
+        },
+        {
           "to": "f3_c22",
-          "distance": 4.6
+          "distance": 1.4
         }
       ]
     },
@@ -3288,35 +3215,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.21,
-      "y": 0.42,
+      "x": 0.2972,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_c8",
-          "distance": 2.4
+          "to": "f3_r16_d",
+          "distance": 1.4
         },
         {
-          "to": "f3_c9",
-          "distance": 1.5
-        },
-        {
-          "to": "f3_r25",
+          "to": "f3_c1",
           "distance": 4.6
+        },
+        {
+          "to": "f3_c23",
+          "distance": 3.5
         }
       ]
     },
     {
-      "id": "f3_r26",
+      "id": "f3_r17",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "رئيس قسم 2",
+      "name": "مكتب د. ربا صعوب",
       "type": "office",
-      "x": 0.12,
-      "y": 0.615,
+      "x": 0.3694,
+      "y": 0.108,
       "edges": [
         {
+          "to": "f3_r17_d",
+          "distance": 1.8
+        }
+      ]
+    },
+    {
+      "id": "f3_r17_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.3694,
+      "y": 0.1443,
+      "edges": [
+        {
+          "to": "f3_r17",
+          "distance": 1.8
+        },
+        {
           "to": "f3_c23",
-          "distance": 4.7
+          "distance": 1.4
         }
       ]
     },
@@ -3326,35 +3272,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.21,
-      "y": 0.65,
+      "x": 0.3694,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_c11",
-          "distance": 1.0
+          "to": "f3_r17_d",
+          "distance": 1.4
         },
         {
-          "to": "f3_r26",
-          "distance": 4.7
+          "to": "f3_c22",
+          "distance": 3.5
         },
         {
           "to": "f3_c24",
-          "distance": 2.9
+          "distance": 3.5
         }
       ]
     },
     {
-      "id": "f3_r27",
+      "id": "f3_r18",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "سكرتيرة القسم 2",
+      "name": "مكتب د. معتز المبيضين",
       "type": "office",
-      "x": 0.12,
-      "y": 0.7,
+      "x": 0.4416,
+      "y": 0.108,
       "edges": [
         {
+          "to": "f3_r18_d",
+          "distance": 1.8
+        }
+      ]
+    },
+    {
+      "id": "f3_r18_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.4416,
+      "y": 0.1443,
+      "edges": [
+        {
+          "to": "f3_r18",
+          "distance": 1.8
+        },
+        {
           "to": "f3_c24",
-          "distance": 4.4
+          "distance": 1.4
         }
       ]
     },
@@ -3364,35 +3329,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.21,
-      "y": 0.71,
+      "x": 0.4416,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_bl",
-          "distance": 3.9
+          "to": "f3_r18_d",
+          "distance": 1.4
         },
         {
           "to": "f3_c23",
-          "distance": 2.9
+          "distance": 3.5
         },
         {
-          "to": "f3_r27",
-          "distance": 4.4
+          "to": "f3_c29",
+          "distance": 2.4
         }
       ]
     },
     {
-      "id": "f3_r28",
+      "id": "f3_r19",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "ديوان الكلية",
+      "name": "مكتب د. انس الكساسبه",
       "type": "office",
-      "x": 0.66,
-      "y": 0.69,
+      "x": 0.5138,
+      "y": 0.108,
       "edges": [
         {
+          "to": "f3_r19_d",
+          "distance": 1.8
+        }
+      ]
+    },
+    {
+      "id": "f3_r19_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.5138,
+      "y": 0.1443,
+      "edges": [
+        {
+          "to": "f3_r19",
+          "distance": 1.8
+        },
+        {
           "to": "f3_c25",
-          "distance": 6.9
+          "distance": 1.4
         }
       ]
     },
@@ -3402,35 +3386,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.8,
-      "y": 0.7,
+      "x": 0.5138,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_c19",
-          "distance": 2.9
+          "to": "f3_r19_d",
+          "distance": 1.4
         },
         {
-          "to": "f3_c20",
-          "distance": 2.4
+          "to": "f3_c29",
+          "distance": 1.1
         },
         {
-          "to": "f3_r28",
-          "distance": 6.9
+          "to": "f3_c26",
+          "distance": 3.5
         }
       ]
     },
     {
-      "id": "f3_r29",
+      "id": "f3_r20",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "اجتماعات العميد",
+      "name": "مكتب د. احمد العبادله",
       "type": "office",
-      "x": 0.3,
-      "y": 0.88,
+      "x": 0.586,
+      "y": 0.108,
       "edges": [
         {
+          "to": "f3_r20_d",
+          "distance": 1.8
+        }
+      ]
+    },
+    {
+      "id": "f3_r20_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.586,
+      "y": 0.1443,
+      "edges": [
+        {
+          "to": "f3_r20",
+          "distance": 1.8
+        },
+        {
           "to": "f3_c26",
-          "distance": 4.4
+          "distance": 1.4
         }
       ]
     },
@@ -3440,35 +3443,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.3,
-      "y": 0.79,
+      "x": 0.586,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_bl",
-          "distance": 4.4
+          "to": "f3_r20_d",
+          "distance": 1.4
         },
         {
-          "to": "f3_r29",
-          "distance": 4.4
+          "to": "f3_c25",
+          "distance": 3.5
         },
         {
           "to": "f3_c27",
-          "distance": 5.4
+          "distance": 3.5
         }
       ]
     },
     {
-      "id": "f3_r30",
+      "id": "f3_r21",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "سكرتيرة العميد",
+      "name": "مكتب د. محمد العبادي",
       "type": "office",
-      "x": 0.41,
-      "y": 0.89,
+      "x": 0.6582,
+      "y": 0.108,
       "edges": [
         {
+          "to": "f3_r21_d",
+          "distance": 1.8
+        }
+      ]
+    },
+    {
+      "id": "f3_r21_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.6582,
+      "y": 0.1443,
+      "edges": [
+        {
+          "to": "f3_r21",
+          "distance": 1.8
+        },
+        {
           "to": "f3_c27",
-          "distance": 4.9
+          "distance": 1.4
         }
       ]
     },
@@ -3478,35 +3500,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.41,
-      "y": 0.79,
+      "x": 0.6582,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_c26",
-          "distance": 5.4
+          "to": "f3_r21_d",
+          "distance": 1.4
         },
         {
-          "to": "f3_r30",
-          "distance": 4.9
+          "to": "f3_c26",
+          "distance": 3.5
         },
         {
           "to": "f3_c28",
-          "distance": 10.3
+          "distance": 3.9
         }
       ]
     },
     {
-      "id": "f3_r31",
+      "id": "f3_r22",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "مكتب العميد",
+      "name": "مكتب د. سليمان الشوره",
       "type": "office",
-      "x": 0.57,
-      "y": 0.88,
+      "x": 0.7374,
+      "y": 0.108,
       "edges": [
         {
+          "to": "f3_r22_d",
+          "distance": 1.8
+        }
+      ]
+    },
+    {
+      "id": "f3_r22_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.7374,
+      "y": 0.1443,
+      "edges": [
+        {
+          "to": "f3_r22",
+          "distance": 1.8
+        },
+        {
           "to": "f3_c28",
-          "distance": 5.0
+          "distance": 1.4
         }
       ]
     },
@@ -3516,35 +3557,54 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.62,
-      "y": 0.79,
+      "x": 0.7374,
+      "y": 0.1738,
       "edges": [
         {
+          "to": "f3_r22_d",
+          "distance": 1.4
+        },
+        {
           "to": "f3_c27",
-          "distance": 10.3
+          "distance": 3.9
         },
         {
-          "to": "f3_r31",
-          "distance": 5.0
-        },
-        {
-          "to": "f3_c29",
-          "distance": 6.4
+          "to": "f3_c3",
+          "distance": 2.1
         }
       ]
     },
     {
-      "id": "f3_r32",
+      "id": "f3_r23",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "انتظار",
-      "type": "office",
-      "x": 0.75,
-      "y": 0.88,
+      "name": "المكتبة",
+      "type": "service",
+      "x": 0.4905,
+      "y": 0.2675,
       "edges": [
         {
+          "to": "f3_r23_d",
+          "distance": 3.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r23_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.4905,
+      "y": 0.2037,
+      "edges": [
+        {
+          "to": "f3_r23",
+          "distance": 3.1
+        },
+        {
           "to": "f3_c29",
-          "distance": 4.4
+          "distance": 1.5
         }
       ]
     },
@@ -3554,20 +3614,533 @@
       "floor": 3,
       "name": "ممر",
       "type": "corridor",
-      "x": 0.75,
-      "y": 0.79,
+      "x": 0.4905,
+      "y": 0.1738,
       "edges": [
         {
-          "to": "f3_br",
+          "to": "f3_r23_d",
+          "distance": 1.5
+        },
+        {
+          "to": "f3_c24",
           "distance": 2.4
         },
         {
-          "to": "f3_c28",
-          "distance": 6.4
+          "to": "f3_c25",
+          "distance": 1.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r24",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب د. غيث المحادين",
+      "type": "office",
+      "x": 0.8646,
+      "y": 0.3206,
+      "edges": [
+        {
+          "to": "f3_r24_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r24_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.8208,
+      "y": 0.3206,
+      "edges": [
+        {
+          "to": "f3_r24",
+          "distance": 2.1
         },
         {
+          "to": "f3_c30",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c30",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.3206,
+      "edges": [
+        {
+          "to": "f3_r24_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c6",
+          "distance": 5.9
+        },
+        {
+          "to": "f3_c36",
+          "distance": 2.5
+        }
+      ]
+    },
+    {
+      "id": "f3_r25",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب د. حمزه عيال سلمان",
+      "type": "office",
+      "x": 0.8646,
+      "y": 0.3952,
+      "edges": [
+        {
+          "to": "f3_r25_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r25_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.8208,
+      "y": 0.3952,
+      "edges": [
+        {
+          "to": "f3_r25",
+          "distance": 2.1
+        },
+        {
+          "to": "f3_c31",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c31",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.3952,
+      "edges": [
+        {
+          "to": "f3_r25_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c36",
+          "distance": 1.2
+        },
+        {
+          "to": "f3_c37",
+          "distance": 2.4
+        }
+      ]
+    },
+    {
+      "id": "f3_r26",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب د. مصطفى حماد",
+      "type": "office",
+      "x": 0.8646,
+      "y": 0.468,
+      "edges": [
+        {
+          "to": "f3_r26_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r26_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.8208,
+      "y": 0.468,
+      "edges": [
+        {
+          "to": "f3_r26",
+          "distance": 2.1
+        },
+        {
+          "to": "f3_c32",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c32",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.468,
+      "edges": [
+        {
+          "to": "f3_r26_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c37",
+          "distance": 1.2
+        },
+        {
+          "to": "f3_c38",
+          "distance": 2.4
+        }
+      ]
+    },
+    {
+      "id": "f3_r27",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب",
+      "type": "office",
+      "x": 0.8646,
+      "y": 0.5408,
+      "edges": [
+        {
+          "to": "f3_r27_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r27_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.8208,
+      "y": 0.5408,
+      "edges": [
+        {
+          "to": "f3_r27",
+          "distance": 2.1
+        },
+        {
+          "to": "f3_c33",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c33",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.5408,
+      "edges": [
+        {
+          "to": "f3_r27_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c38",
+          "distance": 1.2
+        },
+        {
+          "to": "f3_c34",
+          "distance": 3.6
+        }
+      ]
+    },
+    {
+      "id": "f3_r28",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب",
+      "type": "office",
+      "x": 0.8646,
+      "y": 0.6143,
+      "edges": [
+        {
+          "to": "f3_r28_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r28_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.8208,
+      "y": 0.6143,
+      "edges": [
+        {
+          "to": "f3_r28",
+          "distance": 2.1
+        },
+        {
+          "to": "f3_c34",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c34",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.6143,
+      "edges": [
+        {
+          "to": "f3_r28_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c33",
+          "distance": 3.6
+        },
+        {
+          "to": "f3_c39",
+          "distance": 1.8
+        }
+      ]
+    },
+    {
+      "id": "f3_r29",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب",
+      "type": "office",
+      "x": 0.8646,
+      "y": 0.7173,
+      "edges": [
+        {
+          "to": "f3_r29_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r29_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.8208,
+      "y": 0.7173,
+      "edges": [
+        {
+          "to": "f3_r29",
+          "distance": 2.1
+        },
+        {
+          "to": "f3_c35",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c35",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.7173,
+      "edges": [
+        {
+          "to": "f3_r29_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c39",
+          "distance": 3.2
+        },
+        {
+          "to": "f3_c5",
+          "distance": 3.4
+        }
+      ]
+    },
+    {
+      "id": "f3_r30",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب د. سائد القراله",
+      "type": "office",
+      "x": 0.6968,
+      "y": 0.3714,
+      "edges": [
+        {
+          "to": "f3_r30_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r30_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.7405,
+      "y": 0.3714,
+      "edges": [
+        {
+          "to": "f3_r30",
+          "distance": 2.1
+        },
+        {
+          "to": "f3_c36",
+          "distance": 2.0
+        }
+      ]
+    },
+    {
+      "id": "f3_c36",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.3714,
+      "edges": [
+        {
+          "to": "f3_r30_d",
+          "distance": 2.0
+        },
+        {
+          "to": "f3_c30",
+          "distance": 2.5
+        },
+        {
+          "to": "f3_c31",
+          "distance": 1.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r31",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب د. وفاء الطراونة",
+      "type": "office",
+      "x": 0.6968,
+      "y": 0.444,
+      "edges": [
+        {
+          "to": "f3_r31_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r31_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.7405,
+      "y": 0.444,
+      "edges": [
+        {
+          "to": "f3_r31",
+          "distance": 2.1
+        },
+        {
+          "to": "f3_c37",
+          "distance": 2.0
+        }
+      ]
+    },
+    {
+      "id": "f3_c37",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.444,
+      "edges": [
+        {
+          "to": "f3_r31_d",
+          "distance": 2.0
+        },
+        {
+          "to": "f3_c31",
+          "distance": 2.4
+        },
+        {
+          "to": "f3_c32",
+          "distance": 1.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r32",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب د. رافت مسعدين",
+      "type": "office",
+      "x": 0.6968,
+      "y": 0.5168,
+      "edges": [
+        {
+          "to": "f3_r32_d",
+          "distance": 2.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r32_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.7405,
+      "y": 0.5168,
+      "edges": [
+        {
           "to": "f3_r32",
-          "distance": 4.4
+          "distance": 2.1
+        },
+        {
+          "to": "f3_c38",
+          "distance": 2.0
+        }
+      ]
+    },
+    {
+      "id": "f3_c38",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.5168,
+      "edges": [
+        {
+          "to": "f3_r32_d",
+          "distance": 2.0
+        },
+        {
+          "to": "f3_c32",
+          "distance": 2.4
+        },
+        {
+          "to": "f3_c33",
+          "distance": 1.2
         }
       ]
     },
@@ -3575,14 +4148,56 @@
       "id": "f3_r33",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "المكتبة",
-      "type": "service",
-      "x": 0.5,
-      "y": 0.27,
+      "name": "مركز أبحاث وتطوير الذكاء الاصطناعي",
+      "type": "lab",
+      "x": 0.6593,
+      "y": 0.6509,
       "edges": [
         {
-          "to": "f3_c5",
-          "distance": 5.0
+          "to": "f3_r33_d",
+          "distance": 4.0
+        }
+      ]
+    },
+    {
+      "id": "f3_r33_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.7419,
+      "y": 0.6511,
+      "edges": [
+        {
+          "to": "f3_r33",
+          "distance": 4.0
+        },
+        {
+          "to": "f3_c39",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c39",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.6511,
+      "edges": [
+        {
+          "to": "f3_r33_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c34",
+          "distance": 1.8
+        },
+        {
+          "to": "f3_c35",
+          "distance": 3.2
         }
       ]
     },
@@ -3590,14 +4205,56 @@
       "id": "f3_r34",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "اجتماعات الكلية",
-      "type": "office",
-      "x": 0.92,
-      "y": 0.89,
+      "name": "قاعة متعددة الاغراض",
+      "type": "room",
+      "x": 0.8917,
+      "y": 0.8759,
       "edges": [
         {
-          "to": "f3_br2",
-          "distance": 5.9
+          "to": "f3_r34_d",
+          "distance": 4.3
+        }
+      ]
+    },
+    {
+      "id": "f3_r34_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.8263,
+      "y": 0.8167,
+      "edges": [
+        {
+          "to": "f3_r34",
+          "distance": 4.3
+        },
+        {
+          "to": "f3_c40",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_c40",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.7811,
+      "y": 0.8167,
+      "edges": [
+        {
+          "to": "f3_r34_d",
+          "distance": 2.2
+        },
+        {
+          "to": "f3_c5",
+          "distance": 1.5
+        },
+        {
+          "to": "f3_c4",
+          "distance": 3.1
         }
       ]
     },
@@ -3605,14 +4262,56 @@
       "id": "f3_r35",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "حمامات",
+      "name": "غرفة خدمات",
       "type": "service",
-      "x": 0.1,
-      "y": 0.1,
+      "x": 0.6713,
+      "y": 0.87,
       "edges": [
         {
-          "to": "f3_tl",
-          "distance": 6.6
+          "to": "f3_r35_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r35_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.6713,
+      "y": 0.8258,
+      "edges": [
+        {
+          "to": "f3_r35",
+          "distance": 2.2
+        },
+        {
+          "to": "f3_c41",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c41",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.6713,
+      "y": 0.7863,
+      "edges": [
+        {
+          "to": "f3_r35_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c42",
+          "distance": 5.9
+        },
+        {
+          "to": "f3_c5",
+          "distance": 5.4
         }
       ]
     },
@@ -3620,13 +4319,55 @@
       "id": "f3_r36",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "حمامات",
-      "type": "service",
-      "x": 0.93,
-      "y": 0.1,
+      "name": "ديوان الكلية",
+      "type": "office",
+      "x": 0.5514,
+      "y": 0.87,
       "edges": [
         {
-          "to": "f3_east",
+          "to": "f3_r36_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r36_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.5514,
+      "y": 0.8258,
+      "edges": [
+        {
+          "to": "f3_r36",
+          "distance": 2.2
+        },
+        {
+          "to": "f3_c42",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c42",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.5514,
+      "y": 0.7863,
+      "edges": [
+        {
+          "to": "f3_r36_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c45",
+          "distance": 0.6
+        },
+        {
+          "to": "f3_c41",
           "distance": 5.9
         }
       ]
@@ -3635,14 +4376,375 @@
       "id": "f3_r37",
       "buildingId": "it_college",
       "floor": 3,
-      "name": "حمامات",
-      "type": "service",
-      "x": 0.06,
-      "y": 0.88,
+      "name": "مكتب العميد",
+      "type": "office",
+      "x": 0.4194,
+      "y": 0.87,
       "edges": [
         {
-          "to": "f3_bl2",
-          "distance": 6.0
+          "to": "f3_r37_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r37_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.4194,
+      "y": 0.8258,
+      "edges": [
+        {
+          "to": "f3_r37",
+          "distance": 2.2
+        },
+        {
+          "to": "f3_c43",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c43",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.4194,
+      "y": 0.7863,
+      "edges": [
+        {
+          "to": "f3_r37_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c46",
+          "distance": 0.1
+        },
+        {
+          "to": "f3_c45",
+          "distance": 5.9
+        }
+      ]
+    },
+    {
+      "id": "f3_r38",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "سكرتيرة العميد",
+      "type": "office",
+      "x": 0.2922,
+      "y": 0.87,
+      "edges": [
+        {
+          "to": "f3_r38_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r38_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.2922,
+      "y": 0.8258,
+      "edges": [
+        {
+          "to": "f3_r38",
+          "distance": 2.2
+        },
+        {
+          "to": "f3_c44",
+          "distance": 1.9
+        }
+      ]
+    },
+    {
+      "id": "f3_c44",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.2922,
+      "y": 0.7863,
+      "edges": [
+        {
+          "to": "f3_r38_d",
+          "distance": 1.9
+        },
+        {
+          "to": "f3_c2",
+          "distance": 4.4
+        },
+        {
+          "to": "f3_c46",
+          "distance": 6.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r39",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "مكتب د. عوني حموري",
+      "type": "office",
+      "x": 0.5395,
+      "y": 0.7001,
+      "edges": [
+        {
+          "to": "f3_r39_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r39_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.5395,
+      "y": 0.7455,
+      "edges": [
+        {
+          "to": "f3_r39",
+          "distance": 2.2
+        },
+        {
+          "to": "f3_c45",
+          "distance": 2.0
+        }
+      ]
+    },
+    {
+      "id": "f3_c45",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.5395,
+      "y": 0.7863,
+      "edges": [
+        {
+          "to": "f3_r39_d",
+          "distance": 2.0
+        },
+        {
+          "to": "f3_c43",
+          "distance": 5.9
+        },
+        {
+          "to": "f3_c42",
+          "distance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "f3_r40",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "رئيس قسم علم الحاسوب",
+      "type": "office",
+      "x": 0.4181,
+      "y": 0.7001,
+      "edges": [
+        {
+          "to": "f3_r40_d",
+          "distance": 2.2
+        }
+      ]
+    },
+    {
+      "id": "f3_r40_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.4181,
+      "y": 0.7455,
+      "edges": [
+        {
+          "to": "f3_r40",
+          "distance": 2.2
+        },
+        {
+          "to": "f3_c46",
+          "distance": 2.0
+        }
+      ]
+    },
+    {
+      "id": "f3_c46",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.4181,
+      "y": 0.7863,
+      "edges": [
+        {
+          "to": "f3_r40_d",
+          "distance": 2.0
+        },
+        {
+          "to": "f3_c44",
+          "distance": 6.2
+        },
+        {
+          "to": "f3_c43",
+          "distance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "f3_r41",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "حمامات",
+      "type": "service",
+      "x": 0.0972,
+      "y": 0.1103,
+      "edges": [
+        {
+          "to": "f3_r41_d",
+          "distance": 4.7
+        }
+      ]
+    },
+    {
+      "id": "f3_r41_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.1706,
+      "y": 0.1738,
+      "edges": [
+        {
+          "to": "f3_r41",
+          "distance": 4.7
+        },
+        {
+          "to": "f3_c1",
+          "distance": 1.6
+        }
+      ]
+    },
+    {
+      "id": "f3_r42",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "حمامات",
+      "type": "service",
+      "x": 0.9134,
+      "y": 0.1107,
+      "edges": [
+        {
+          "to": "f3_r42_d",
+          "distance": 4.0
+        }
+      ]
+    },
+    {
+      "id": "f3_r42_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.9116,
+      "y": 0.1933,
+      "edges": [
+        {
+          "to": "f3_r42",
+          "distance": 4.0
+        },
+        {
+          "to": "f3_c7",
+          "distance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "f3_r43",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "حمامات",
+      "type": "service",
+      "x": 0.0699,
+      "y": 0.8759,
+      "edges": [
+        {
+          "to": "f3_r43_d",
+          "distance": 4.3
+        }
+      ]
+    },
+    {
+      "id": "f3_r43_d",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "باب",
+      "type": "corridor",
+      "x": 0.0699,
+      "y": 0.7877,
+      "edges": [
+        {
+          "to": "f3_r43",
+          "distance": 4.3
+        },
+        {
+          "to": "f3_c8",
+          "distance": 1.7
+        }
+      ]
+    },
+    {
+      "id": "f3_c47",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.8398,
+      "y": 0.1996,
+      "edges": [
+        {
+          "to": "f3_stairsA",
+          "distance": 4.8
+        },
+        {
+          "to": "f3_c6",
+          "distance": 2.9
+        },
+        {
+          "to": "f3_c7",
+          "distance": 3.5
+        }
+      ]
+    },
+    {
+      "id": "f3_c48",
+      "buildingId": "it_college",
+      "floor": 3,
+      "name": "ممر",
+      "type": "corridor",
+      "x": 0.1602,
+      "y": 0.7532,
+      "edges": [
+        {
+          "to": "f3_stairsB",
+          "distance": 6.7
+        },
+        {
+          "to": "f3_c8",
+          "distance": 4.4
+        },
+        {
+          "to": "f3_c9",
+          "distance": 2.1
         }
       ]
     }
